@@ -12,8 +12,9 @@ const png = (w, h) => {
   b.writeUInt32BE(h, 20);
   return b;
 };
-const doc = (path, body, { title = `Page ${path}`, about = `All about ${path} on a test site`, canonical = path, extra = '' } = {}) =>
-  `<!doctype html><html lang="en"><head>${title && `<title>${title}</title>`}<meta name="description" content="${about}"><link rel="canonical" href="https://s-natt.dev${canonical}"><meta property="og:title" content="x"><meta property="og:description" content="x"><meta property="og:image" content="https://s-natt.dev/og/home.png"><meta property="og:image:alt" content="x"><meta name="twitter:card" content="x"><link rel="stylesheet" href="/_astro/a.123.css">${extra}</head><body><header>San Saelek</header><main><h1>${path}</h1>${body}</main></body></html>`;
+const doc = (path, body, { title = path === '/' ? 'San Saelek' : `Page ${path} · San Saelek`, data = '', about = `All about ${path} on a test site`, canonical = path, extra = '' } = {}) =>
+  `<!doctype html><html lang="en"><head>${title && `<title>${title}</title>`}<meta name="description" content="${about}"><link rel="canonical" href="https://s-natt.dev${canonical}"><meta property="og:title" content="x"><meta property="og:description" content="x"><meta property="og:image" content="https://s-natt.dev/og/home.png"><meta property="og:image:alt" content="x"><meta name="twitter:card" content="x"><link rel="stylesheet" href="/_astro/a.123.css">${extra}${data && `<script type="application/ld+json">${data}</script>`}</head><body><header>San Saelek</header><main><h1>${path}</h1>${body}</main></body></html>`;
+const PERSON = { '@context': 'https://schema.org', '@type': 'Person', '@id': 'https://s-natt.dev/#san', name: 'San Saelek', url: 'https://s-natt.dev/', sameAs: ['https://example.com/san'] };
 const FORM = '<form name="contact" method="POST" action="/thanks/"><input type="hidden" name="form-name" value="contact"><p hidden><input name="bot-field"></p><input name="name"><textarea name="message"></textarea><button>Send</button></form>';
 
 /** Fault -> the check that has to catch it. */
@@ -71,6 +72,14 @@ export const FAULTS = {
   'too many requests': 'try-later',
   'a link with a draft’s address': 'draft-post',
   'a draft’s summary': 'draft-post',
+  'an old browser title': 'title-form',
+  'more than a name on the home tab': 'title-form',
+  'the 404 page has an old title': 'title-form',
+  'a job title in the code': 'structured-data',
+  'structured data that can’t be read': 'structured-data',
+  'home doesn’t say who San is': 'structured-data',
+  'the feed has an old name': 'feed',
+  'a line that praises San': 'wording',
 };
 /** The same, for a run with --rate. */
 export const RATE_FAULT = 'no rate limit';
@@ -87,6 +96,7 @@ export async function startFakeDeploy(fault = '') {
   if (is('the review build')) pages['/work/'] = '<p class="draft">Not cleared yet: only in this review build</p>';
   if (is('form without a trap')) pages['/about/'] = FORM.replace(/<p hidden>.*?<\/p>/, '');
   if (is('form without a name')) pages['/about/'] = FORM.replace('name="contact" ', '');
+  if (is('a line that praises San')) pages['/work/'] = 'I’m a quick <b>learner</b>.';
   const files = {
     '/_astro/a.123.css': ['text/css', 'body{}'],
     '/_astro/talk.123.css': ['text/css', 'p{}'],
@@ -96,15 +106,21 @@ export async function startFakeDeploy(fault = '') {
     '/robots.txt': ['text/plain', `User-agent: *\n${is('robots.txt shuts everyone out') ? 'Disallow: /' : 'Allow: /'}\n\nSitemap: https://s-natt.dev/sitemap-index.xml\n`],
     '/favicon.ico': is('a page instead of favicon.ico') ? ['text/html', '<h1>Hello</h1>'] : ['image/x-icon', Buffer.from([0, 0, 1, 0, 1, 0])],
     '/apple-touch-icon.png': ['image/png', png(is('a small phone icon') ? 57 : 180, is('a small phone icon') ? 57 : 180)],
-    '/rss.xml': ['application/xml', '<rss></rss>'],
+    '/rss.xml': ['application/xml', `<rss><channel><title>${is('the feed has an old name') ? 'A feed' : 'San Saelek'}</title></channel></rss>`],
   };
   const slide = (n) => {
     const t = doc(`/national-coding-day/${n === 'start' ? '' : `${n}/`}`, `${n}<link href="/_astro/talk.123.css">${is('an old talk fault') && n === '25' ? '<a href="/national-coding-day/26">next</a>' : ''}`);
     return is('a slide without a preview') && n === '9' ? t.replace(/<meta property="og:image" [^>]*>/, '') : t;
   };
+  const who = JSON.stringify(PERSON);
   const heads = {
+    '/': { data: is('home doesn’t say who San is') ? '' : who, ...(is('more than a name on the home tab') && { title: 'San Saelek · Somebody' }) },
+    '/about/': { data: who },
+    ...(is('an old browser title') && { '/work/': { title: 'Work | San Saelek' } }),
+    ...(is('a job title in the code') && { '/work/': { data: JSON.stringify({ ...PERSON, jobTitle: 'Something' }) } }),
+    ...(is('structured data that can’t be read') && { '/work/': { data: '{"@type":' } }),
     ...(is('a page without a title') && { '/work/': { title: '' } }),
-    ...(is('two pages with one description') && { '/work/': { about: 'The same words' }, '/about/': { about: 'The same words' } }),
+    ...(is('two pages with one description') && { '/work/': { about: 'The same words' }, '/about/': { about: 'The same words', data: who } }),
     ...(is('a wrong canonical address') && { '/work/': { canonical: '/' } }),
   };
   const counted = [];
@@ -164,7 +180,7 @@ export async function startFakeDeploy(fault = '') {
         if (file && is('no policy at index.html')) policy = '';
         if (path === '/' && !file) {
           if (req.headers['if-none-match'] === '"one"' && !is('an unchanged page sent again')) return res.writeHead(304, head).end();
-          return send(200, 'text/html; charset=utf-8', doc(path, pages[path]), { 'content-security-policy': policy, etag: '"one"' });
+          return send(200, 'text/html; charset=utf-8', doc(path, pages[path], heads[path]), { 'content-security-policy': policy, etag: '"one"' });
         }
         return page(doc(path, pages[path], heads[path]), policy);
       }
@@ -178,7 +194,7 @@ export async function startFakeDeploy(fault = '') {
     }
     const twice = is('two policies on a missing slide') && path.startsWith('/national-coding-day/');
     const kept404 = is('a missing file kept for a year') && path.startsWith('/_astro/');
-    const own = doc('Nothing here', '', { extra: `<meta http-equiv="Content-Security-Policy" content="${POLICY}">` });
+    const own = doc('Nothing here', '', { title: is('the 404 page has an old title') ? 'Nothing here' : 'Nothing here · San Saelek', extra: `<meta http-equiv="Content-Security-Policy" content="${POLICY}">` });
     return send(is('the 404 page answers 200') ? 200 : 404, 'text/html; charset=utf-8', is('someone else’s 404 page') ? `<meta http-equiv="Content-Security-Policy" content="${POLICY}"><h1>Page not found</h1>` : own, { ...(twice && { 'content-security-policy': POLICY }), ...(kept404 && { 'cache-control': 'public, max-age=31536000, immutable' }) });
   });
   await new Promise((r) => server.listen(0, r));

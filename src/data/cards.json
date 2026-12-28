@@ -1,0 +1,62 @@
+{
+  "home": {
+    "title": "I’m San.<br>I go looking for what the numbers hide.",
+    "line": "Things I took apart, what I found, and free tools to check for yourself.",
+    "picture": "name"
+  },
+  "work": {
+    "title": "Problems I’ve worked on",
+    "line": "Each one started with a question.",
+    "picture": "shed"
+  },
+  "triage": {
+    "title": "Decide what the agent may touch",
+    "line": "Sort by rule first. The agent only sees the cases that need code.",
+    "picture": "gate"
+  },
+  "tools": {
+    "title": "Free tools",
+    "line": "No accounts. Your data stays in your browser.",
+    "picture": "sliders"
+  },
+  "lit-algo": {
+    "title": "lit-algo: is this result real?",
+    "line": "Or luck, or a peek at the answers? Check it on your own data.",
+    "picture": "leak"
+  },
+  "grind-house": {
+    "title": "grind-house",
+    "line": "A small AI in your browser checks one point at a time and shows the line behind each match.",
+    "picture": "lines"
+  },
+  "writing": {
+    "title": "Writing",
+    "line": "What I learned, set out so you can try it too.",
+    "picture": "signal"
+  },
+  "research": {
+    "title": "The average hides the problem",
+    "line": "Half of these visits are quick. The last few are a different world.",
+    "picture": "tail"
+  },
+  "thai": {
+    "title": "Fixing typos in Thai search",
+    "line": "One wrong character can hide the word you meant.",
+    "picture": "thai"
+  },
+  "live": {
+    "title": "This site, watched live",
+    "line": "A promise, how I’d know if I broke it, and what I’d change as more people came.",
+    "picture": "pulse"
+  },
+  "about": {
+    "title": "How I got here",
+    "line": "Find out what’s really happening before touching anything.",
+    "picture": "land"
+  },
+  "talk": {
+    "title": "Web performance in UI framework era",
+    "line": "National Coding Day, 2023. 25 slides that are also a web app.",
+    "picture": "bundles"
+  }
+}

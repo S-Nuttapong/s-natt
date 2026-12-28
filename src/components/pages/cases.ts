@@ -19,16 +19,12 @@ export function rows(cases: Case[]): Case[] {
   return [...cases.slice(0, after), SORTER_ROW, ...cases.slice(after)];
 }
 
-/** The intro and the search description promise only what the stories in this build really hold. */
+const START = 'Each one started with a question. Open the story under it for who needed it';
+
+/** The intro and the search description promise only what every story in this build really holds. */
 export function describe(cases: Pick<Case, 'id'>[], stories: Record<string, StoryText>): { intro: string; description: string } {
-  if (cases.every((c) => stories[c.id]?.idea && stories[c.id]?.unsure))
-    return {
-      intro: 'Open the story under it for why somebody needed it, what made it hard, and what I still don’t know.',
-      description: 'What each problem was, what changed, and why somebody needed it solved.',
-    };
-  const some = cases.some((c) => stories[c.id]?.idea);
-  return {
-    intro: some ? 'Open the story under it for why somebody needed it and, where I can say more, how I solved it.' : 'Open the story under it for why somebody needed it.',
-    description: 'What each problem was, and why somebody needed it solved.',
-  };
+  const whole = cases.every((c) => stories[c.id]?.hard && stories[c.id]?.unsure);
+  return whole
+    ? { intro: `${START}, what made it hard, and what I still don’t know.`, description: 'What each problem was, what changed, and why somebody needed it solved.' }
+    : { intro: `${START} and why.`, description: 'What each problem was, and why somebody needed it solved.' };
 }

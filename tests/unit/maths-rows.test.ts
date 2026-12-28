@@ -15,6 +15,7 @@ describe('leak finder', () => {
     const r = findLeaks(TRAIN, TEST);
     expect(r).toMatchObject({ exact: 1, near: 1, test: 4, header: true });
     expect(r.matches.map((m) => [m.kind, m.testLine, m.trainLine])).toEqual([['copy', 2, 4], ['near', 4, 3]]);
+    expect(r.matches.map((m) => m.text)).toEqual(['B07,46,217,5200', 'A13,40,195,3300']);
   });
   it('sees through quotes, case, spaces and Windows line ends', () => expect(findLeaks('"Smith, J",1,2\r\nx,3,4', 'smith,1,2\n"SMITH, J" , 1,2').exact).toBe(1));
   it('doesn’t confuse a quoted comma with two values', () => expect(findLeaks('"a,b",1', 'a,b,1').exact).toBe(0));

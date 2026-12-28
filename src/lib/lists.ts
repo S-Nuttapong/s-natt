@@ -24,7 +24,7 @@ export const tools: ListItem[] = [
 
 const elsewhere: ListItem[] = [
   { kind: 'Talk', title: 'Web performance in UI framework era', href: '/national-coding-day/', text: 'National Coding Day, 2023. 25 slides that are also a web app.', badge: 'Slides' },
-  { kind: 'Guide', title: 'Detecting One Punch Man heroes on Android', href: 'https://medium.com/@nuttapong_s/google-colab-guide-detecting-badass-one-punch-man-heroes-on-android-333c9d4149', text: 'How I trained an object detector on Colab, in 2019.', badge: 'Medium' },
+  { kind: 'Guide', title: 'Detecting One Punch Man heroes on Android', href: 'https://medium.com/@nuttapong_s/google-colab-guide-detecting-badass-one-punch-man-heroes-on-android-333c9d4149', text: 'How I taught a phone to spot cartoon heroes, in 2019.', badge: 'Medium' },
 ];
 
 /** The order posts appear in, by the number at the start of the file name. */

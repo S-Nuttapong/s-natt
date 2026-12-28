@@ -33,6 +33,8 @@ test('leak finder: finds the copy and shows pasted HTML as text', async ({ page 
 
 test('luck check: 88% with 200 models, 1.0% with one', async ({ page }) => {
   const d = await demo(page, 'luck-check');
+  await expect(d.locator('[data-text]')).toContainText('about 62%'); // what the home page says about 100 guessers
+  await d.locator('input').first().fill('200');
   await expect(big(d)).toHaveText('88% of the time');
   await d.locator('input').first().fill('1');
   await expect(big(d)).toHaveText('1.0% of the time');

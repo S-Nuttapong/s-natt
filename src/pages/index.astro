@@ -3,13 +3,13 @@ import Layout from '../layouts/Layout.astro';
 import List from '../components/List.astro';
 import DotStory from '../components/home/DotStory.astro';
 import Method from '../components/home/Method.astro';
+import Questions from '../components/home/Questions.astro';
 import Results from '../components/home/Results.astro';
 import { tools, writing } from '../lib/lists';
 import { person } from '../lib/person';
 
 const latest = (await writing()).slice(0, 3);
 const hasPost = latest.some((i) => i.href.startsWith('/writing/'));
-const INTERESTS = ['Low-level systems', 'Climate and farming data', 'Quantitative finance', 'System design', 'Reliability'];
 const website = {
   '@type': 'WebSite',
   '@id': 'https://s-natt.dev/#site',
@@ -21,8 +21,8 @@ const website = {
 ---
 
 <Layout
-  title="San Saelek, senior software engineer"
-  description="I’m San, a senior software engineer. How I work, how I tackle a problem with no recipe, and free tools that run in your browser."
+  title="San Saelek"
+  description="Things I took apart, what I found, and free tools to check for yourself."
   data={[person, website]}
 >
   <DotStory />
@@ -30,8 +30,8 @@ const website = {
   <Method />
   <div class="b pale">
     <div class="in">
-      <h2>Free to use</h2>
-      <p class="lead">I build these on my own time. They run in your browser, and they cost nothing.</p>
+      <h2>Things I built so you can check too</h2>
+      <p class="lead">Made on my own time. They run in your browser, and they cost nothing.</p>
       <List items={tools} />
     </div>
   </div>
@@ -41,14 +41,7 @@ const website = {
       <List items={latest} />
     </div>
   </div>
-  <div class="b hot">
-    <div class="in">
-      <h2>Where I want to take this</h2>
-      <p class="fields sp">{INTERESTS.map((i) => <><span>{i}</span> </>)}</p>
-      <p class="lead">They look unrelated. To me each one is a noisy system, a tight budget, and a question you can test.</p>
-      <p class="row sp"><a class="btn" href="/research/">What I’m asking next</a> <a class="btn" href="/about/#write">Write to me</a></p>
-    </div>
-  </div>
+  <Questions />
 </Layout>
 
 <script>

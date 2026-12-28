@@ -4,7 +4,7 @@
 //
 //   node scripts/qa/sheets.mjs <folder or url> [--name=public|review] [--route=/work/] [--width=390]
 //                              [--theme=dark] [--state=pages,open,story,reduced,nojs,menu,focus]
-//                              [--jobs=5] [--fresh]
+//                              [--jobs=5] [--fresh] [--reference=file.html]
 //
 // States: pages (stories closed), open (every story open), story (the seven scenes at home), reduced
 // (the scenes with reduced motion), nojs (JavaScript off), menu (the phone menu), focus (what the
@@ -12,7 +12,7 @@
 // which is private. --fresh takes its pictures again.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
@@ -20,7 +20,8 @@ import { args, findRoutes, HEIGHT, list, LOST, openPage, openSite, OUT, pickRout
 
 const flags = args();
 if (!flags._[0]) usage(import.meta.url);
-const REFERENCE = join(PRIVATE, 'reference.html');
+// The updated prototype, when there is one. --reference=<file> compares with another.
+const REFERENCE = typeof flags.reference === 'string' ? resolve(flags.reference) : [join(PRIVATE, 'update-2/reference.html'), join(PRIVATE, 'reference.html')].find(existsSync) ?? '';
 if (!existsSync(REFERENCE)) {
   console.log('sheets: the prototype is private and not on this computer, so there is nothing to compare with. Skipped.');
   process.exit(0);

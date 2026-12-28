@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { finish, send, step, toDot } from '../../src/scripts/story-dots';
+import { SEED, SHARE } from '../../src/demos/leak';
+import { leakTest } from '../../src/lib/maths/leak';
+import { guessers } from '../../src/lib/maths/luck';
+import { batch, FIRST_BATCH, route } from '../../src/lib/maths/triage';
 import { WORDS } from '../../src/scripts/story-ink';
 import { frame, noise, shapes, word, type Area, type Ink, type Spot } from '../../src/scripts/story-shapes';
 
@@ -104,5 +108,14 @@ describe('story dots', () => {
     finish(dots);
     expect(step(dots, undefined)).toBe(false);
     expect(dots.map(({ x, y }) => [x, y])).toEqual(shapes.land(1000, area).map(({ x, y }) => [x, y]));
+  });
+});
+
+describe('the last band of the home page', () => {
+  it('quotes the numbers a visitor sees when the demos open', () => {
+    const tasks = batch(FIRST_BATCH);
+    expect(Math.max(...guessers(100))).toBe(62);
+    expect([tasks.filter((t) => route(t).lane !== 'ai').length, tasks.length]).toEqual([7, 9]);
+    expect(Math.round(leakTest(SEED, SHARE).score)).toBe(80);
   });
 });

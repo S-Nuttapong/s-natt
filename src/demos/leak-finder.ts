@@ -2,8 +2,9 @@ import { escapeHtml, find, number } from '../lib/dom';
 import { findLeaks, type LeakReport, MAX_ROWS } from '../lib/maths/rows';
 import { counter } from './shared';
 
-export const TRAIN = 'farm,rain_mm,temp,yield\nA12,812,27.4,3.1\nA13,640,28.9,2.2\nB07,905,26.8,3.6\nB08,711,28.1,2.7\nC21,560,29.5,1.9';
-export const TEST = 'farm,rain_mm,temp,yield\nB07,905,26.8,3.6\nC22,698,28.0,2.6\nA13,640,28.9,2.3\nD02,830,27.1,3.2';
+/** Invented birds. One test row is an exact copy of a training row, and one differs in a single value. */
+export const TRAIN = 'bird,beak_mm,wing_mm,weight_g\nA12,39,181,3750\nA13,40,195,3250\nB07,46,217,5200\nB08,50,196,3900\nC21,37,185,3400';
+export const TEST = 'bird,beak_mm,wing_mm,weight_g\nB07,46,217,5200\nC22,48,210,4600\nA13,40,195,3300\nD02,42,190,3950';
 const SHOWN = 100;
 const LONG = 240;
 

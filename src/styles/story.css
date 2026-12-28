@@ -17,19 +17,19 @@
 .story li > div {
   max-width: 720px;
 }
+.story h1 span {
+  display: block;
+  text-wrap: balance;
+}
 .story h1 {
   font-size: clamp(40px, 5.6vw, 80px);
+  /* Breaks after "what", so "hide." is never alone on a line. */
+  max-width: 10.5em;
 }
 .story h2 {
   font-size: clamp(32px, 4.4vw, 60px);
 }
-.story .when {
-  font: 600 18px var(--h);
-  color: var(--hott);
-  margin-bottom: 10px;
-  display: block;
-}
-.story .btn.o {
+.story .btn {
   display: inline-flex;
   align-items: center;
 }
@@ -112,9 +112,6 @@
       font-size: 17px;
       margin-top: 10px;
     }
-    .story .when {
-      margin-bottom: 4px;
-    }
     .story .cap {
       font-size: 14px;
       line-height: 1.4;
@@ -125,8 +122,11 @@
     }
     .story .btn,
     .story .btn.o {
-      padding: 8px 9px;
-      font-size: 15px;
+      padding: 8px;
+      font-size: 14px;
+    }
+    .story .row {
+      gap: 8px;
     }
   }
 
@@ -134,7 +134,7 @@
   @media (max-width: 820px) and (orientation: portrait), (max-width: 560px) {
     .story {
       --beside: 0;
-      --picture: calc(var(--tall) * 0.48);
+      --picture: calc(var(--tall) * 0.46);
     }
     .story canvas {
       z-index: 1;
@@ -154,13 +154,28 @@
     .story a {
       scroll-margin-top: calc(var(--picture) - 3px);
     }
-    /* A small phone needs the room for words. */
+    /* Small enough for "I go looking for what" on one line, which keeps the buttons on the first screen. */
+    .story h1 {
+      font-size: clamp(26px, 9.1vw, 46px);
+    }
     @media (max-height: 700px) {
       .story {
         --picture: calc(var(--tall) * 0.42);
       }
       .story .sp {
         margin-top: 18px;
+      }
+    }
+    @media (max-height: 600px) {
+      .story {
+        --picture: calc(var(--tall) * 0.36);
+      }
+    }
+    @media (max-width: 340px) {
+      .story .btn,
+      .story .btn.o {
+        padding: 8px 9px;
+        font-size: 15px;
       }
     }
   }

@@ -33,7 +33,6 @@ export interface Scene extends Marked {
   text: string;
   href: string;
   link: string;
-  date: string;
 }
 export interface Method extends Marked {
   name: string;
@@ -59,12 +58,14 @@ interface Site {
   review: boolean;
   shown: string[];
   home: HomeResult[];
-  /** Where the results happened. Only when one with a number is shown. */
-  employers?: string;
+  /** Where the results on the home page happened. */
+  employers: string;
   cases: Case[];
-  scenes: Record<'web-perf' | 'sorting' | 'unused-code', Scene>;
+  scenes: Record<'web-perf' | 'unused-code', Scene>;
   method: Record<'web-perf' | 'signups', Method>;
-  research: Record<'web-perf' | 'sorting', { done: string } & Marked>;
+  research: Record<'web-perf', Scene>;
+  /** The home page's question about averages. */
+  question: Record<'web-perf', { text: string; href: string } & Marked>;
   pages: { 'web-perf'?: PerfPage };
   stories: Record<string, StoryText>;
   links: ProfileLink[];

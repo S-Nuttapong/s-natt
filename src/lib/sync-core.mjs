@@ -86,11 +86,12 @@ export function buildSite({ review, facts, stories, full, open }) {
     waiting: review ? [] : facts.facts.filter((f) => f.cleared && f.patterns.length && !cases.some((c) => c.id === f.id)).map((f) => f.id),
     shown: facts.facts.filter((f) => shows(f.id) && full[f.id]).map((f) => f.id),
     home,
-    ...(home.some((h) => h.big) && full.employers && { employers: full.employers }),
+    employers: home.some((h) => h.big) ? full.employers : open.employers,
     cases,
     scenes: parts('scene'),
     method: parts('method'),
     research: parts('research'),
+    question: parts('question'),
     pages: parts('page'),
     // An uncleared story that no page shows is left out altogether.
     stories: Object.fromEntries(

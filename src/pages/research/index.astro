@@ -9,49 +9,48 @@ import { site } from '../../lib/site';
 
 const REPO = 'https://github.com/S-Nuttapong/s-natt';
 const script = (file: string) => `${REPO}/blob/master/experiments/${file}`;
-const { research } = site;
+const slowest = site.research['web-perf'];
 
 // Each experiment links to its post when this build has one, and to its script when it doesn’t.
 const experiments = await Promise.all(
   [
-    { post: 2, text: 'What common imports really cost', file: 'bundle-test.mjs' },
-    { post: 4, text: 'How many answers you need before trusting an AEO result', file: 'stats.py' },
+    { post: 2, text: 'How much code one borrowed function really adds', file: 'bundle-test.mjs' },
+    { post: 4, text: 'How many AI answers to check before you believe a change', file: 'stats.py' },
     { post: 5, text: 'How far a leak inflates a score', file: 'stats.py' },
   ].map(async (e) => ({ ...e, href: (await postHref(e.post)) ?? script(e.file) })),
 );
 ---
 
-<Layout title="Systems you can trust at their worst" description="What I’m asking about rare failures, what I’ve done so far, and a published paper on Thai search." og="research">
+<Layout title="Research" description="Drag a chart to see who the average hides. Three questions I asked, what I found, and a published paper on Thai search." og="research">
   <div class="b" style="padding-bottom:0">
     <div class="in g2">
-      <h1>Systems you can trust at their worst</h1>
+      <h1>The average hides the problem</h1>
       <div class="p">
-        <p class="lead" style="margin-top:0">I want to understand why systems fail in the rare cases, and to build ones whose worst case is known.</p>
-        <p>I’ve worked on web systems, AI tools and language search. They kept leading me to the same place: the average hides the problem.</p>
+        <p class="lead" style="margin-top:0">Drag the line. Half of these visits are quick. The last few are a different world, and somebody is living in it.</p>
+        <p>My work on slow pages started at the right-hand end of a chart like this one.</p>
       </div>
     </div>
   </div>
   <SlowTail />
   <div class="b hot">
     <div class="in">
-      <h2>What I’m asking, and what I’ve done about it</h2>
+      <h2>What I asked, and what I found</h2>
       <div class="g3 sp">
         <div>
           <h3>Where does the time go in the slowest runs?</h3>
-          <p><b>Done:</b> {research['web-perf'].done}</p>
-          <Draft when={research['web-perf'].draft} />
-          <p style="margin-top:12px"><b>Next:</b> a low-latency engine in C++20, with P50 and P99 published on every commit. Planned, not built.</p>
+          <p>{slowest.text}</p>
+          <Draft when={slowest.draft} />
+          <p style="margin-top:12px"><a href={slowest.href}>{slowest.link}</a></p>
         </div>
         <div>
-          <h3>How far can you trust an AI agent?</h3>
-          <p><b>Done:</b> {research['sorting'].done}</p>
-          <Draft when={research['sorting'].draft} />
-          <p style="margin-top:12px"><b>Next:</b> measuring how often an agent fails, and how, when it runs on a small local model.</p>
+          <h3>How much should you hand to an AI?</h3>
+          <p>Only what plain rules can’t settle. What a rule can settle is cheaper, faster and easier to check without one.</p>
+          <p style="margin-top:12px"><a href="/work/agent-triage/">Try the sorting yourself</a></p>
         </div>
         <div>
           <h3>Which results survive a rebuild?</h3>
-          <p><b>Done:</b> 16 published studies taken on, each with a recorded verdict.</p>
-          <p style="margin-top:12px"><b>Next:</b> a public checklist of the errors that made weak results look strong.</p>
+          <p>Of 16 studies taken on, one looks promising, ten are parked and five are dead. Each has a written verdict in my notes, and the dead ones count too.</p>
+          <p style="margin-top:12px"><a href="/tools/lit-algo/">Try simple versions of the checks</a></p>
         </div>
       </div>
     </div>

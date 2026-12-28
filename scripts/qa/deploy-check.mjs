@@ -1,10 +1,11 @@
 // Tests a deployed site from the outside, with plain requests: every page and the 26 addresses of
 // the 2023 talk, with and without the slash and as index.html; titles, descriptions, canonical
-// addresses and share pictures; true 404s; security headers and exactly one content policy
+// addresses, structured data and share pictures; true 404s; security headers and exactly one content policy
 // everywhere, with model hosts only where the model runs; caching; robots.txt and icons; redirects
 // and HEAD; the contact form's HTML; and the counting addresses with good, bad and oversized input.
-// It also reads every page for uncleared facts, drafts, notes and sample numbers. Those patterns are
-// private; without them that part is skipped and says so.
+// It also reads every page for uncleared facts, drafts, notes and sample numbers, and hands the pages
+// to San's own check of the wording. Those patterns and that check are private; without them that
+// part is skipped and says so.
 //
 //   node scripts/qa/deploy-check.mjs <url> [--rate] [--send-form] [--count] [--json=file]
 //
@@ -17,7 +18,11 @@
 // runs. A 429 is reported as "try-later" and fails: that part wasn't checked.
 // A folder or a local server works too. What only the real host does is then a note, not a fault.
 // Exit code 2 means the address asks for a login, so nothing was checked.
-import { args, findRoutes, LOST, openSite, plain, pool, privateRules, Report, usage } from './lib.mjs';
+import { spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { args, findRoutes, LOST, openSite, plain, pool, PRIVATE, privateRules, Report, ROOT, usage } from './lib.mjs';
 
 const flags = args();
 if (!flags._[0]) usage(import.meta.url);
@@ -123,6 +128,8 @@ function head(route, t, { old = false } = {}) {
   const meta = (k) => top.match(new RegExp(`<meta[^>]+(?:name|property)="${k}"[^>]*?content="([^"]*)"`))?.[1]?.trim() ?? '';
   const title = top.match(/<title>([^<]*)<\/title>/)?.[1].trim() ?? '';
   check(title.length > 3, 'head', route, 'has no title');
+  // The site's name alone at home, and after the page's own name everywhere else.
+  if (!old && title) check(route === '/' ? title === 'San Saelek' : /^[^|]+ · San Saelek$/.test(title), 'title-form', route, `the browser title is “${title}”, needs ${route === '/' ? '“San Saelek”' : '“<page name> · San Saelek”'}`);
   check(meta('description').length > 10, 'head', route, 'has no description');
   // The slides share one description. Every other page needs its own.
   for (const [k, v] of [['title', title], ...(old ? [] : [['description', meta('description')]])]) {
@@ -138,6 +145,33 @@ function head(route, t, { old = false } = {}) {
 }
 const images = new Map();
 
+/** What search engines are told in code. Every block has to be readable, and says who San is by name and links only. */
+function structured(route, t) {
+  const people = [];
+  const look = (v) => {
+    if (!v || typeof v !== 'object') return;
+    if ([v['@type']].flat().includes('Person')) people.push(v);
+    Object.values(v).forEach(look);
+  };
+  for (const [, code] of t.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/gi)) {
+    let block;
+    try {
+      block = JSON.parse(code);
+    } catch {
+      report.fail('structured-data', route, `can’t be read: ${code.slice(0, 60)}`);
+      continue;
+    }
+    check(/^https?:\/\/schema\.org\/?$/.test(block['@context']) && Boolean(block['@type'] ?? block['@graph']), 'structured-data', route, 'a block has no @context or no @type');
+    look(block);
+  }
+  // A co-author is a person too, but only San has an address on this site.
+  const san = people.filter((p) => String(p['@id'] ?? p.url ?? '').startsWith(HOME));
+  if (route === '/' || route === '/about/') check(san.some((p) => p.name && p.sameAs?.length), 'structured-data', route, 'doesn’t say who San is, with a name and profile links');
+  if (route === '/about/') return;
+  const extra = [...new Set(san.flatMap((p) => Object.keys(p)))].filter((k) => !['@context', '@type', '@id', 'name', 'alternateName', 'url', 'sameAs'].includes(k));
+  check(!extra.length, 'structured-data', route, `says more about San than a name and links: ${extra.join(', ')}`);
+}
+
 const html = new Map();
 await pool(pages, 4, async (route) => {
   const r = route === '/' ? first : await ask(route);
@@ -151,6 +185,7 @@ await pool(pages, 4, async (route) => {
   if (!/thanks/.test(route)) check(!/<meta name="?robots"? content="?noindex/.test(r.text), 'review-build', route, 'tells search engines to stay away');
   words(route, r.text);
   head(route, r.text);
+  structured(route, r.text);
   if (LIVE) check(!/noindex/i.test(r.headers.get('x-robots-tag') ?? ''), 'review-build', route, 'a header tells search engines to stay away');
   if (!site.local) check(/br|gzip|zstd/.test(r.headers.get('content-encoding') ?? 'gone'), 'compression', route, 'is sent without compression');
 });
@@ -267,6 +302,7 @@ check(apple.status === 200 && pixels(apple.bytes) === '180×180', 'icon', '/appl
 
 const feed = await ask('/rss.xml');
 check(feed.status === 200 && /<rss|<feed/.test(feed.text), 'feed', '/rss.xml', `answered ${at(feed)}`);
+check(/<channel>\s*<title>San Saelek<\/title>/.test(feed.text), 'feed', '/rss.xml', `is called “${feed.text.match(/<title>([^<]*)/)?.[1] ?? ''}”, needs “San Saelek”`);
 words('/rss.xml', feed.text);
 
 /* ---------- a true 404 ---------- */
@@ -280,6 +316,8 @@ for (const path of [LOST, '/national-coding-day/0/', '/national-coding-day/26/',
   const c = r.headers.get('cache-control') ?? '';
   check(!/immutable/.test(c) && !(Number(c.match(/max-age=(\d+)/)?.[1]) > 3600), 'cache', path, `a missing address may be kept: “${c}”`);
   if (path !== LOST) continue;
+  html.set('/404.html', r.text);
+  check(/ · San Saelek<\/title>/.test(r.text), 'title-form', path, 'the browser title doesn’t end in “ · San Saelek”');
   check(/<main/.test(r.text) && /San Saelek/.test(r.text), 'not-found', path, 'doesn’t show the site’s own page');
   security(path, r);
 }
@@ -305,6 +343,9 @@ for (const [route, t] of withForm) {
       onePolicy(action, r);
       security(action, r);
       words(action, r.text);
+      structured(action, r.text);
+      html.set(action, r.text);
+      check(/ · San Saelek<\/title>/.test(r.text), 'title-form', action, 'the browser title doesn’t end in “ · San Saelek”');
       check(/noindex/.test(r.text), 'form', action, 'can turn up in search results');
     }
   }
@@ -317,6 +358,26 @@ for (const [route, t] of withForm) {
     const r = await ask(action ?? route, { method: 'POST', body, headers: { 'content-type': 'application/x-www-form-urlencoded' } });
     check([200, 302, 303].includes(r.status), 'form', route, `sending a message answered ${at(r)}`);
   } else report.note('not-run', route, 'sending a message (needs --send-form)');
+}
+
+/* ---------- the wording ---------- */
+// San's own check reads a folder. The pages fetched above go into a temporary one, so it judges what
+// the address really sends.
+const wording = join(process.env.QA_PRIVATE ?? PRIVATE, 'update-2/check-copy.mjs');
+if (!existsSync(wording)) report.note('skipped', 'private', 'the check of the wording is not on this computer');
+else {
+  const folder = mkdtempSync(join(tmpdir(), 's-natt-pages-'));
+  for (const [route, text] of html) {
+    const f = join(folder, route.endsWith('/') ? `${route}index.html` : route);
+    mkdirSync(dirname(f), { recursive: true });
+    writeFileSync(f, text);
+  }
+  const r = spawnSync(process.execPath, [wording, folder], { cwd: ROOT, encoding: 'utf8' });
+  rmSync(folder, { recursive: true, force: true });
+  const lines = `${r.stdout}${r.stderr}`.trim().split('\n').filter(Boolean);
+  if (r.status === 0) report.ok(html.size);
+  else for (const l of lines) report.fail('wording', `/${l.match(/^([\w./-]*?)(?:index\.html)?: /)?.[1] ?? ''}`, l.replace(/^[\w./-]+: /, ''));
+  if (r.status !== 0 && !lines.length) report.fail('wording', '/', `the check stopped with ${r.status ?? r.signal}`);
 }
 
 /* ---------- counting ---------- */

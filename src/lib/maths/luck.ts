@@ -33,6 +33,19 @@ export function luckChance(models: number, questions: number, score: number): nu
   return one >= 1 ? 1 : -Math.expm1(models * Math.log1p(-one));
 }
 
+/** The best score, in percent, that `models` guessers reach or beat at least half the time. */
+export function typicalBest(models: number, questions: number): number {
+  let log = -questions * Math.LN2;
+  let tail = 0;
+  // From a perfect score down, adding up the chance that one guesser does at least this well.
+  for (let right = questions; right > 0; right--) {
+    tail += Math.exp(log);
+    if (tail >= 1 || -Math.expm1(models * Math.log1p(-tail)) >= 0.5) return (100 * right) / questions;
+    log += Math.log(right / (questions - right + 1));
+  }
+  return 0;
+}
+
 export const MAX_MODELS = 1e9;
 export const MAX_QUESTIONS = 100_000;
 

@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { aeoSize } from '../../src/demos/aeo-size';
+import { SEED, SHARE } from '../../src/demos/leak';
+import { luckResult } from '../../src/demos/luck-check';
 import { lanesHtml, opening } from '../../src/demos/triage';
 import { answersNeeded, aeoProblem, noiseGap, percentText, SIZES } from '../../src/lib/maths/aeo';
 import { DOT_ORDER, slowPages } from '../../src/lib/maths/fanout';
 import { lcp, PARTS, seconds } from '../../src/lib/maths/lcp';
 import { gridPath, leakTest, QUESTIONS, tally } from '../../src/lib/maths/leak';
-import { atLeast, chanceText, guessers, luckAdvice, luckChance, luckProblem } from '../../src/lib/maths/luck';
+import { atLeast, chanceText, guessers, luckAdvice, luckChance, luckProblem, typicalBest } from '../../src/lib/maths/luck';
 import { quantile, servers } from '../../src/lib/maths/percentile';
 import { batch, FIRST_BATCH, nextSeed, route, RULES } from '../../src/lib/maths/triage';
 
@@ -53,6 +55,18 @@ describe('luck', () => {
     for (const [m, q, s, box] of [[NaN, 100, 62, 0], [0, 100, 62, 0], [-5, 100, 62, 0], [1.5, 100, 62, 0], [1e12, 100, 62, 0], [200, NaN, 62, 1], [200, 1e9, 62, 1], [200, 100, NaN, 2], [200, 100, -1, 2], [200, 100, 150, 2]] as const) expect(luckProblem(m, q, s)?.box).toBe(box);
     expect(luckProblem(200, 100, 62)).toBeUndefined();
   });
+  it('says what the best of 100 guessers typically scores, as the home page does', () => {
+    expect(typicalBest(100, 100)).toBe(62);
+    expect(luckResult(100, 100, 62).text).toContain('The best of 100 pure guessers typically scores about 62%.');
+    expect(luckResult(1, 100, 62).text).toContain('One pure guesser typically scores about 50%.');
+  });
+  it('finds the typical best score where half the winners reach it', () => {
+    for (const [m, q] of [[1, 100], [10, 100], [200, 100], [1000, 100], [7, 13], [1e9, 5000], [3, 100_000], [1, 1], [1e9, 1]] as const) {
+      const best = typicalBest(m, q);
+      expect(luckChance(m, q, best)).toBeGreaterThanOrEqual(0.5 - 1e-6);
+      if (best < 100) expect(luckChance(m, q, best + 100 / q)).toBeLessThan(0.5);
+    }
+  });
   it('best of many guessers is about 62% for 100', () => {
     const best = (n: number): number => mean(Array.from({ length: 60 }, (_, i) => Math.max(...guessers(n, i))));
     expect(best(100)).toBeGreaterThan(61);
@@ -69,6 +83,10 @@ describe('leak', () => {
   it('60% leaked averages about 80%', () => expect(Math.abs(mean(Array.from({ length: 200 }, (_, i) => leakTest(i + 1, 60).score)) - 80)).toBeLessThan(1.5));
   it('everything leaked gives 100%', () => {
     for (let i = 1; i < 30; i++) expect(leakTest(i, 100).score).toBe(100);
+  });
+  it('opens on the true averages', () => {
+    expect(SHARE).toBe(60);
+    expect([0, SHARE, 100].map((share) => leakTest(SEED, share).score)).toEqual([50, 80, 100]);
   });
   it('counts every square once', () => {
     const { cells } = leakTest(7, 60);
@@ -131,6 +149,11 @@ describe('work sorter', () => {
   });
   it('always gives the agent something to do', () => {
     for (let s = FIRST_BATCH, i = 0; i < 200; i++) expect(batch((s = nextSeed(s))).some((p) => route(p).lane === 'ai')).toBe(true);
+  });
+  it('opens with 7 of 9 that don’t need an agent, as the home page says', () => {
+    const first = batch(FIRST_BATCH);
+    expect(first).toHaveLength(9);
+    expect(first.filter((p) => route(p).lane === 'ai')).toHaveLength(2);
   });
   it('opens with something in every lane', () => expect(new Set(batch(FIRST_BATCH).map((p) => route(p).lane)).size).toBe(4));
 });

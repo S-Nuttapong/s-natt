@@ -1,5 +1,5 @@
-import { find, findAll } from '../lib/dom';
-import { chanceText, luckAdvice, luckChance, luckProblem } from '../lib/maths/luck';
+import { find, findAll, number } from '../lib/dom';
+import { chanceText, luckAdvice, luckChance, luckProblem, typicalBest } from '../lib/maths/luck';
 import { boxValue, counter, markBox, speaker } from './shared';
 
 /** `wrong` is the box to fix, when there is one. */
@@ -7,9 +7,10 @@ export function luckResult(models: number, questions: number, score: number): { 
   const problem = luckProblem(models, questions, score);
   if (problem) return { big: 'No answer yet', text: problem.text, wrong: problem.box };
   const p = luckChance(models, questions, score);
+  const best = `${Number(typicalBest(models, questions).toFixed(1))}%`;
   return {
     big: `${chanceText(p)} of the time`,
-    text: `That’s how often pure guessing would do at least this well. ${luckAdvice(p)} Assumes yes-or-no questions, half of them yes, and models that guess independently.`,
+    text: `That’s how often pure guessing would do at least this well. ${models === 1 ? 'One pure guesser' : `The best of ${number(models)} pure guessers`} typically scores about ${best}. ${luckAdvice(p)} Assumes yes-or-no questions, half of them yes, and models that guess independently.`,
   };
 }
 

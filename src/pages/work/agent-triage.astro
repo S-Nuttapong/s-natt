@@ -33,7 +33,7 @@ const argument = await postHref(6);
         {
           shows('sorting') && (
             <>
-              <Draft when={site.research['sorting'].draft} />
+              <Draft when={site.cases.find((c) => c.id === 'sorting')?.draft} />
               <Story id="sorting" />
             </>
           )

@@ -1,0 +1,48 @@
+---
+import Draft from '../Draft.astro';
+import { SEED, SHARE } from '../../demos/leak';
+import { postHref } from '../../lib/lists';
+import { leakTest } from '../../lib/maths/leak';
+import { guessers } from '../../lib/maths/luck';
+import { batch, FIRST_BATCH, route } from '../../lib/maths/triage';
+import { LIMIT_AT } from '../../lib/counting/budget';
+import { site } from '../../lib/site';
+import { fromChart } from '../pages/loads';
+
+// These numbers come from the demos they link to, so the two can't disagree.
+const best = Math.max(...guessers(100));
+const tasks = batch(FIRST_BATCH);
+const settled = tasks.filter((t) => route(t).lane !== 'ai').length;
+const fooled = Math.round(leakTest(SEED, SHARE).score);
+
+const questions: { ask: string; text: string; href: string; draft?: boolean }[] = [
+  { ask: 'Who is the average hiding?', ...site.question['web-perf'], text: fromChart(site.question['web-perf'].text) },
+  { ask: 'Would luck have done as well?', text: `Give 100 pure guessers a 100-question yes-or-no test. The best one scores about ${best}%.`, href: '/tools/lit-algo/#luck-title' },
+  { ask: 'Is this one problem, or two?', text: 'Slow tools and heavy apps had different causes.', href: '/work/#unused-code' },
+  { ask: 'What should it never touch?', text: `In this demo, ${settled} jobs of ${tasks.length} don’t need an AI at all.`, href: '/work/agent-triage/' },
+  { ask: 'What breaks first?', text: `By my sums, this site’s contact form, at ${LIMIT_AT.messages.toLocaleString('en')} visits a month. Drag further to see what’s next.`, href: '/live/' },
+  {
+    ask: 'How would I know if I’m wrong?',
+    text: `I built a model that scores ${fooled}% and knows nothing. It had seen most of the answers.`,
+    href: (await postHref(5)) ?? '/tools/lit-algo/',
+  },
+];
+---
+
+<div class="b hot">
+  <div class="in">
+    <h2>Questions I keep asking</h2>
+    <p class="lead">Each one leads to a case or a demo you can try.</p>
+    <ul class="qs sp">
+      {
+        questions.map((q) => (
+          <li>
+            <a href={q.href}>{q.ask}</a>
+            <p>{q.text}</p>
+            <Draft when={q.draft} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</div>

@@ -22,7 +22,11 @@ const pages = new Map(
     .map((f) => {
       const html = readFileSync(f, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
       const route = `/${relative(dir, f).replace(/index\.html$/, '')}`;
-      return [route, { html, ids: new Set([...html.matchAll(/\s(?:id|name)=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)].map((m) => decode(m[1] ?? m[2] ?? m[3]))) }];
+      // An anchor is an id. A name counts only on a link: the name of a form field leads nowhere.
+      const ids = [...html.matchAll(/<(\w+)\b([^>]*)>/g)].flatMap(([, tag, rest]) =>
+        [...rest.matchAll(/\s(id|name)=(?:"([^"]+)"|'([^']+)'|([^\s>]+))/g)].filter((m) => m[1] === 'id' || tag === 'a').map((m) => decode(m[2] ?? m[3] ?? m[4])),
+      );
+      return [route, { html, ids: new Set(ids), twice: ids.filter((id, i) => ids.indexOf(id) !== i) }];
     }),
 );
 
@@ -31,8 +35,9 @@ const outside = new Map(); // address -> pages that use it
 const WAITING = /^https:\/\/github\.com\/S-Nuttapong\/s-natt\/(?:blob|tree)\/master\/(experiments(?:\/[^?#]*)?)$/;
 const redirects = existsSync(join(dir, '_redirects')) ? readFileSync(join(dir, '_redirects'), 'utf8').split('\n').map((l) => l.trim().split(/\s+/)[0]).filter((l) => l?.startsWith('/')) : [];
 
-for (const [route, { html }] of pages) {
+for (const [route, { html, twice }] of pages) {
   const old = TALK.test(route);
+  if (!old) for (const id of new Set(twice)) report.fail('double-id', route, `two elements are called “${id}”, so a link to it may land on the wrong one`);
   const found = [];
   const body = html.replace(/<script(?![^>]*\bsrc=)[\s\S]*?<\/script>/gi, ' ');
   for (const m of body.matchAll(/<(\w+)\b([^>]*)>/g))

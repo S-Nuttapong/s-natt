@@ -4,16 +4,17 @@ import { person } from '../../lib/person';
 import { site } from '../../lib/site';
 
 const linkedIn = site.links.find((l) => l.name === 'LinkedIn')?.url;
-const data = { '@type': 'ProfilePage', url: 'https://s-natt.dev/about/', name: 'About San Saelek', mainEntity: person };
+const data = { '@type': 'ProfilePage', url: 'https://s-natt.dev/about/', name: 'About San Saelek', mainEntity: { ...person, jobTitle: 'Senior software engineer' } };
 ---
 
-<Layout title="The longer version" description="Who San Saelek is, where he has worked and studied, and how to write to him." og="about" type="profile" data={data}>
+<Layout title="About" description="Who San Saelek is, where he has worked and studied, and how to write to him." og="about" type="profile" data={data}>
   <div class="b">
     <div class="in g2">
-      <h1>The longer version</h1>
+      <h1>How I got here</h1>
       <div class="p">
         <p class="lead" style="margin-top:0">I’m Nuttapong Saelek. Most people call me San.</p>
-        <p>I studied electrical engineering, moved into language processing, and stayed for the web. Today I build AI tools and study how things fail.</p>
+        <p>I’ve started from zero more than once: circuits, then Thai text, then online stores, then a phone app, then AI tools. The subject keeps changing. The first step doesn’t. Find out what’s really happening before touching anything.</p>
+        <p>I still like the part where I don’t understand it yet.</p>
         <dl class="time sp">
           <dt>2023 to 2026</dt>
           <dd>EarnIn, frontend engineer, then senior software engineer</dd>

@@ -4,7 +4,7 @@ import Still from './Still.astro';
 import { MAX_MODELS, MAX_QUESTIONS } from '../lib/maths/luck';
 import { luckResult } from './luck-check';
 
-const [MODELS, QUESTIONS, SCORE] = [200, 100, 62];
+const [MODELS, QUESTIONS, SCORE] = [100, 100, 62];
 const r = luckResult(MODELS, QUESTIONS, SCORE);
 ---
 
@@ -16,7 +16,7 @@ const r = luckResult(MODELS, QUESTIONS, SCORE);
     <div><label for="luck-score">Best score, %</label><input id="luck-score" type="number" inputmode="decimal" value={SCORE} min="0" max="100" step="any" aria-describedby="luck-help" autocomplete="off" /></div>
   </div>
   <p class="big sp" data-big>{r.big}</p>
-  <p class="cap hold" style="--n:5;--l:3;--s:3;--m:5" id="luck-help" data-text>{r.text}</p>
+  <p class="cap hold" style="--n:6;--l:4;--s:4;--m:6" id="luck-help" data-text>{r.text}</p>
   <p class="sr" role="status"></p>
 </div>
 <script>

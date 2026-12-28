@@ -9,7 +9,8 @@ const ci = Boolean(process.env['CI']);
 
 export default defineConfig({
   testDir: 'tests/e2e',
-  outputDir: 'node_modules/.cache/e2e/results',
+  // By port, so two runs at once don't delete each other's files.
+  outputDir: `node_modules/.cache/e2e/results-${port}`,
   reporter: ci ? [['github'], ['list'], ['html', { open: 'never', outputFolder: 'node_modules/.cache/e2e/report' }]] : 'list',
   fullyParallel: true,
   forbidOnly: ci,
@@ -21,5 +22,5 @@ export default defineConfig({
     { name: 'firefox', use: devices['Desktop Firefox'] },
     { name: 'webkit', use: devices['Desktop Safari'] },
   ],
-  webServer: { command: `node scripts/serve.mjs ${dir} ${port}`, url: `http://localhost:${port}/`, reuseExistingServer: !ci },
+  webServer: { command: `node scripts/serve.mjs ${dir} ${port}`, url: `http://localhost:${port}/`, reuseExistingServer: false },
 });

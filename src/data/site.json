@@ -33,6 +33,7 @@
       "text": "When a release check is slow, I find out what everyone is waiting for."
     }
   ],
+  "employers": "From my time at EarnIn.",
   "cases": [
     {
       "id": "web-perf",
@@ -44,8 +45,8 @@
     {
       "id": "unused-code",
       "title": "Code nobody used",
-      "what": "Online stores were sending shoppers code that never ran.",
-      "result": "I took it out, then gave a talk about how.",
+      "what": "Online stores were sending shoppers code that never ran, and the tools for building them were slow.",
+      "result": "It looked like one problem. It was two, with different causes. I took the unused code out, then gave a talk about how.",
       "href": "/national-coding-day/"
     },
     {
@@ -63,8 +64,8 @@
     {
       "id": "release-check",
       "title": "Waiting is a bug too",
-      "what": "A safety check that holds up everybody’s finished work.",
-      "result": "When a safety check is slow, I find out what everyone is waiting for."
+      "what": "A safety check before each release, holding up everybody’s finished work.",
+      "result": "When a release check is slow, I find out what everyone is waiting for."
     },
     {
       "id": "tool-launch",
@@ -81,22 +82,14 @@
   ],
   "scenes": {
     "web-perf": {
-      "text": "The average visit can look fine while the slowest tenth waits. I learned to look there first.",
+      "text": "An average can look fine while one visit in ten crawls. I start with that one.",
       "href": "/research/#percentile",
-      "link": "See how they hide",
-      "date": "Later"
-    },
-    "sorting": {
-      "text": "Now I build AI tools, and the first question is what they’re allowed to touch.",
-      "href": "/work/agent-triage/",
-      "link": "Sort some work for an agent",
-      "date": "Now"
+      "link": "Drag the chart"
     },
     "unused-code": {
-      "text": "Five store apps were shipping code nobody used. I took it out, then gave a talk about how.",
+      "text": "Five store apps were too heavy, and the fix on the table aimed at the wrong cause. Finding the right one took measuring two problems apart.",
       "href": "/national-coding-day/",
-      "link": "Click through the talk",
-      "date": "After that"
+      "link": "See how to drop unused code, slide by slide"
     }
   },
   "method": {
@@ -112,37 +105,42 @@
     "web-perf": {
       "name": "A slow site",
       "steps": [
-        "Why do some people wait so long when the average looks fine?",
-        "The page is too heavy, or it comes from too far away.",
-        "Change one of them, then watch the slowest tenth instead of the average.",
-        "The average hides the people who wait, so I measure them on their own."
+        "Who is waiting, when the average looks fine?",
+        "A few people, for much longer than everyone else.",
+        "Look at the slowest tenth on its own, instead of the average.",
+        "In <a href=\"/research/#percentile\">a simulated chart you can drag</a>, the average is {average} seconds. The slowest tenth take {tail} or longer."
       ]
     }
   },
   "research": {
     "web-perf": {
-      "done": "learned to measure the slowest visits on their own, because the average hides them."
-    },
-    "sorting": {
-      "done": "a demo that sorts work by plain rules, so an agent gets only what the rules can’t settle."
+      "text": "Not where the average points. Look at the slowest tenth on its own, because the average alone won’t show you who’s in it.",
+      "href": "#percentile",
+      "link": "Drag the chart"
+    }
+  },
+  "question": {
+    "web-perf": {
+      "text": "In this simulated chart, the average is {average} seconds. The slowest tenth take {tail} or longer.",
+      "href": "/research/#percentile"
     }
   },
   "pages": {},
   "stories": {
     "web-perf": {
-      "need": "Many people arrive on a phone with a weak connection. If the page takes too long, they close it before they’ve read a word. <a href=\"https://web.dev/learn/performance/why-speed-matters\">The BBC found</a> it lost another 10% of its visitors for every extra second. For a company that meets its customers through a website, a slow page is a locked door."
+      "need": "Many people arrive on a phone with a weak connection. If the page takes too long, they close it before they’ve read a word. <a href=\"https://web.dev/learn/performance/why-speed-matters\">The BBC found</a> it lost another 10% of its visitors for every extra second. When the page is the only way in, a slow one is a locked door."
     },
     "signups": {
-      "need": "People trying a new app have questions, and a sign-up form can’t answer them. If the answer isn’t there, they leave, and the company never learns what they wanted to know."
+      "need": "People trying a new app have questions, and a sign-up form can’t answer them. If the answer isn’t there, they leave, and nobody learns what they wanted to know."
     },
     "release-check": {
       "need": "Changes to software can’t reach users until automatic checks say they’re safe. When a check gets stuck, everyone’s finished changes wait behind it."
     },
     "ios": {
-      "need": "A company can see where people give up on signing up to its app, but not why. The quickest way to find out is to ask, inside the app, at that moment."
+      "need": "You can see where people give up on signing up to an app. You can’t see why. The quickest way to find out is to ask, inside the app, at that moment."
     },
     "search-growth": {
-      "need": "Someone who searches for a company by name already knows it. The people it hasn’t met search for their problem instead. If search engines can’t tell what your pages are about, those people never find you."
+      "need": "People search for their problem, not for the name of whoever could help. If a search engine can’t tell what a page is about, those people never find it."
     },
     "tool-launch": {
       "need": "Teams need small computer tools, like a page that sorts survey answers. Making one is quick. Putting it online safely and passing a security review is not, so even a small idea costs a lot."
@@ -153,7 +151,7 @@
     "lit-algo": {
       "need": "People act on published studies. They fund them, build on them and spend years extending them. If the result came from a mistake, all of that is wasted.",
       "hard": "A broken result looks just like a good one. The score is high, the paper is tidy, and the mistake hides in how it was tested.",
-      "idea": "Rebuild it from nothing, then try to break it. Two questions catch a lot: did the computer see the answers early, and would luck have done as well?",
+      "idea": "Rebuild it, then try to break it. Two questions catch a lot: did the computer see the answers early, and would luck have done as well?",
       "changed": "I’ve taken on 16 studies. One looks promising, 10 are parked, most because I can’t tell yet, and 5 are dead: I’ve stopped working on them. Simple versions of my checks are now free tools."
     },
     "grind-house": {
@@ -169,7 +167,7 @@
       "changed": "Our study shows which fixes help a search and which can hurt it. Using several together, with the best suggestions first, helped."
     },
     "aeo": {
-      "need": "Companies want AI assistants to recommend them, and plenty of people sell advice on how. But ask an assistant the same thing twice and the answer can change, so luck is easy to mistake for success.",
+      "need": "Plenty of people sell advice on how to get an AI assistant to mention you. But ask an assistant the same thing twice and the answer can change, so luck is easy to mistake for success.",
       "hard": "Luck is bigger than most people expect. Say an assistant mentions you 20% of the time. Check 50 answers before a change and 50 after, and a gap of five points or more shows up more than half the time, even when nothing changed.",
       "idea": "Treat it like a trial. Decide how many answers to count before anyone looks, and compare with something you left alone.",
       "changed": "A calculator that tells you how many answers you need before you believe a result."

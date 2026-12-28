@@ -13,20 +13,9 @@ const OUT = join(ROOT, 'public/og');
 const LIMIT = 100_000;
 
 /** name: [title, line under it, picture]. Public words only. */
-const IMAGES = {
-  home: ['I’m San, a senior software engineer.', 'I like problems nobody has a recipe for.', 'name'],
-  work: ['Problems I’ve worked on', 'What each problem was, and why somebody needed it solved.', 'shed'],
-  triage: ['Decide what the agent may touch', 'Sort by rule first. The agent only sees the cases that need code.', 'gate'],
-  tools: ['Free tools', 'No accounts. Your data stays in your browser.', 'sliders'],
-  'lit-algo': ['lit-algo: is this result real?', 'Or luck, or a peek at the answers? Check it on your own data.', 'leak'],
-  'grind-house': ['grind-house', 'A small AI in your browser checks one point at a time and shows the line behind each match.', 'lines'],
-  writing: ['Writing', 'What I learned, set out so you can try it too.', 'signal'],
-  research: ['Systems you can trust at their worst', 'The average hides the problem.', 'tail'],
-  thai: ['Fixing typos in Thai search', 'One wrong character can hide the word you meant.', 'thai'],
-  live: ['This site, watched live', 'A promise, how I’d know if I broke it, and what I’d change as more people came.', 'pulse'],
-  about: ['The longer version', 'Who I am, and how to write to me.', 'land'],
-  talk: ['Web performance in UI framework era', 'National Coding Day, 2023. 25 slides that are also a web app.', 'bundles'],
-};
+// The words also describe the pictures in each page's head, so they live in one file.
+const CARDS = JSON.parse(readFileSync(new URL('../src/data/cards.json', import.meta.url), 'utf8'));
+const IMAGES = Object.fromEntries(Object.entries(CARDS).map(([name, c]) => [name, [c.title, c.line, c.picture]]));
 
 const font = (file) => `url(data:font/woff2;base64,${readFileSync(join(ROOT, 'src/assets/fonts', file)).toString('base64')})`;
 const THAI = 'unicode-range:U+0E00-0E7F,U+200C-200D,U+25CC';
@@ -38,10 +27,11 @@ const page = ([title, line]) => `<!doctype html><html lang="en"><meta charset="u
 body{width:1200px;height:630px;background:#fff;color:#17120f;position:relative;overflow:hidden}
 canvas{position:absolute;left:0;top:0}
 div{position:absolute;left:64px;top:64px;bottom:60px;width:500px;display:flex;flex-direction:column}
+h1 span{display:block;text-wrap:balance}
 h1{font:600 64px/1.06 Bai;letter-spacing:-.015em;text-wrap:balance}
 p{font:400 28px/1.4 Anuphan;color:#5e534d;margin-top:24px;text-wrap:pretty}
 b{font:600 28px/1 Bai;margin-top:auto;padding-top:22px;border-top:6px solid #ff5426;width:260px}
-</style><canvas width="1200" height="630"></canvas><div><h1>${title}</h1><p>${line}</p><b>s-natt.dev</b></div></html>`;
+</style><canvas width="1200" height="630"></canvas><div><h1>${title.replace(/<br>(.*)/, (_, rest) => `<span>${rest}</span>`)}</h1><p>${line}</p><b>s-natt.dev</b></div></html>`;
 
 /** Runs in the page. The shapes are the ones the home story draws, plus a few for the tools. */
 async function draw(kind) {

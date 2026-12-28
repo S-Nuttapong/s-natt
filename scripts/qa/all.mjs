@@ -13,7 +13,7 @@ const skip = list(flags.skip, []);
 const port = flags.port ?? 4417;
 
 const steps = [
-  ...['size', 'links', 'audit', 'a11y', 'controls'].map((t) => [t, 'public', open]),
+  ...['size', 'links', 'deploy-check', 'audit', 'a11y', 'controls'].map((t) => [t, 'public', open]),
   ...(review ? ['audit', 'a11y', 'controls', 'links'].map((t) => [t, 'review', review]) : []),
   ['e2e', 'public', open],
   // Alone and before the pictures, so nothing else uses the processor.

@@ -1,6 +1,7 @@
 ---
 import Draft from '../Draft.astro';
 import { site, type Method } from '../../lib/site';
+import { fromChart } from '../pages/loads';
 
 const STEPS = ['The question', 'My guess', 'The test', 'What I learned'];
 
@@ -12,7 +13,7 @@ const problems: Method[] = [
       'How do you get an AI assistant to recommend you? Nobody agrees.',
       'The popular advice says to add machine-readable labels.',
       'Compare changed pages with untouched ones, over enough answers to rule out luck.',
-      'In <a href="https://ahrefs.com/blog/schema-ai-citations/">one large public test</a>, labels barely moved anything on pages AI already quoted. So I measure before I follow advice.',
+      'In <a href="https://ahrefs.com/blog/schema-ai-citations/">a large public test by Ahrefs</a>, labels barely moved anything on pages AI already quoted. So I measure before I follow advice.',
     ],
   },
   site.method.signups,
@@ -21,7 +22,7 @@ const problems: Method[] = [
     steps: [
       'Does this result hold up?',
       'It should, if the method is all there.',
-      'Rebuild it from scratch, then ask: did the computer see the answers early, and would luck do as well?',
+      'Rebuild it, then ask: did the computer see the answers early, and would luck do as well?',
       '16 taken on. One still looks promising.',
     ],
   },
@@ -30,10 +31,10 @@ const problems: Method[] = [
 
 <div class="b">
   <div class="in">
-    <h2>How I work on something with no recipe</h2>
+    <h2>Four questions that needed a test</h2>
     <div class="pick">
-      <p class="lead m">Pick a problem.</p>
-      <div class="row sp" id="problems" role="group" aria-label="Problems">
+      <p class="lead m">Pick one. See the guess, the test and what was left.</p>
+      <div class="row sp" id="problems" role="group" aria-label="Questions">
         {problems.map((p, i) => <button class="o" type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{p.name}</button>)}
       </div>
     </div>
@@ -47,7 +48,7 @@ const problems: Method[] = [
               {p.steps.map((text, k) => (
                 <li>
                   <h3>{STEPS[k]}</h3>
-                  <p set:html={text} />
+                  <p set:html={fromChart(text)} />
                 </li>
               ))}
             </ol>

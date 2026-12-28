@@ -217,6 +217,8 @@ if (wanted('links')) {
     '/good/': page(`<a href="/#main">Home</a><a href="${out}/200">Fine</a><a href="/site.css">A file</a>`),
     '/broken/': a('/not-here/'),
     '/anchor/': a('/good/#nowhere'),
+    '/field/': page('<a href="/field/#email">A link</a><input name="email">'),
+    '/twice/': page('<p id="here">One</p><p id="here">Two</p>'),
     '/slash/': a('/good'),
     '/mail/': a('mailto:someone@example.com'),
     '/empty/': a('#'),
@@ -228,7 +230,7 @@ if (wanted('links')) {
   });
   const r = await run('links', [dir]);
   server.close();
-  judge('links', r, { '/broken/': 'broken', '/anchor/': 'no-anchor', '/slash/': 'no-slash', '/mail/': 'contact-link', '/empty/': 'empty-link', '/picture/': 'broken', '/outside/': 'outside', '/repo/': 'outside' }, ['/', '/good/', '/blocked/', '/waiting/']);
+  judge('links', r, { '/broken/': 'broken', '/anchor/': 'no-anchor', '/field/': 'no-anchor', '/twice/': 'double-id', '/slash/': 'no-slash', '/mail/': 'contact-link', '/empty/': 'empty-link', '/picture/': 'broken', '/outside/': 'outside', '/repo/': 'outside' }, ['/', '/good/', '/blocked/', '/waiting/']);
   // Before master is pushed GitHub answers 404 here, and afterwards 200. Neither may be mislabelled.
   const mine = r.outside?.find((o) => o.url.endsWith('experiments/README.md'));
   tell('links', mine?.verdict === (mine?.status === 200 ? 'passed' : 'waiting for master'), `an experiment that isn’t on master yet is “waiting for master” (GitHub answered ${mine?.status})`);
@@ -243,6 +245,15 @@ if (wanted('deploy')) {
   mkdirSync(join(secret, 'posts'), { recursive: true });
   writeFileSync(join(secret, 'facts.json'), JSON.stringify({ facts: [{ id: 'llamas', cleared: false, patterns: ['\\b42 llamas\\b'] }] }));
   writeFileSync(join(secret, 'posts/01-x.md'), '---\ntitle: A draft about llamas\nslug: a-draft\nsummary: What nobody tells you about llamas.\nreviewed: false\n---\nThis is the first line of a draft that nobody has approved yet, so it must not appear anywhere.\n');
+  // It stands in for San's check of the wording, and is called the same way.
+  mkdirSync(join(secret, 'update-2'));
+  writeFileSync(
+    join(secret, 'update-2/check-copy.mjs'),
+    `import { readFileSync, readdirSync } from 'node:fs';
+const bad = readdirSync(process.argv[2], { recursive: true }).filter((f) => f.endsWith('.html') && /quick learner/.test(readFileSync(process.argv[2] + '/' + f, 'utf8').replace(/<[^>]+>/g, '')));
+console.log(bad.map((f) => f + ': praise').join('\\n') || 'fine');
+process.exit(bad.length ? 1 : 0);`,
+  );
   const env = { QA_PRIVATE: secret, QA_AS_DEPLOY: '1' };
   const good = await startFakeDeploy();
   const fine = await run('deploy-check', [good.url], env);
@@ -254,6 +265,13 @@ if (wanted('deploy')) {
   const local = await run('deploy-check', [bare.url], { QA_PRIVATE: secret });
   bare.close();
   tell('deploy', local.code === 0 && local.notes.some((n) => n.check === 'local-server'), 'turns host-only faults into notes on a local server');
+  // The real check, when it is here, has to catch the same line at an address.
+  if (existsSync(join(PRIVATE, 'update-2/check-copy.mjs'))) {
+    const s = await startFakeDeploy('a line that praises San');
+    const r = await run('deploy-check', [s.url], { QA_AS_DEPLOY: '1' });
+    s.close();
+    tell('deploy', r.problems.some((p) => p.check === 'wording' && p.where === '/work/'), 'San’s own check of the wording reads a deployed address');
+  }
   for (const [fault, want] of [['', 0], [RATE_FAULT, 1]]) {
     const s = await startFakeDeploy(fault);
     const r = await run('deploy-check', [s.url, '--rate=0.05'], env);
@@ -312,6 +330,12 @@ if (wanted('e2e')) {
     edit(join(copy, 'about/index.html'), /<h1/, '<img src="/gone.png" alt=""><h1');
     edit(join(copy, 'work/index.html'), /<details/, '<details open');
     for (const f of walk(join(copy, '_astro')).filter((f) => f.endsWith('.js'))) if (/ each time`/.test(readFileSync(f, 'utf8'))) edit(f, / each time`/g, ' for each`');
+    edit(join(copy, 'tools/index.html'), / · San Saelek<\/title>/, ' | San Saelek</title>');
+    edit(join(copy, 'live/index.html'), /<\/head>/, '<script type="application/ld+json">{"jobTitle":"x"}</script></head>');
+    edit(join(copy, 'index.html'), /<h2>What should it never touch\?/, '<h2>2019: what should it never touch?');
+    edit(join(copy, 'index.html'), /href="\/work\/#unused-code"/, 'href="/work/#gone"');
+    edit(join(copy, 'index.html'), /\d jobs of 9/, '1 jobs of 9');
+    edit(join(copy, 'tools/lit-algo/index.html'), /B07,46,217,5200/g, (m, at, s) => (s.indexOf(m) === at ? 'B07,46,217,5201' : 'B07,46,218,5200'));
     edit(join(copy, '404.html'), /class="btn o"/, 'class="btn"');
     edit(join(copy, 'tools/lit-algo/index.html'), /This needs JavaScript to respond\./, '');
     const out = await new Promise((done) => {
@@ -323,7 +347,7 @@ if (wanted('e2e')) {
     });
     const failed = out.text.slice(out.text.lastIndexOf(' failed\n') - 10);
     tell('e2e', out.code === 1, 'exits with 1 when something is wrong');
-    for (const [what, name] of [['a missing slide', 'all 26 slides'], ['an old slide fault', 'the arrows lead'], ['a missing picture', '/about/ opens'], ['a story that opens by itself', 'a story opens and closes'], ['a wrong answer', 'AEO size'], ['a second main button on the 404 page', 'an unknown address'], ['a demo that doesn’t say it needs JavaScript', 'every demo says']]) tell('e2e', failed.includes(name), `catches ${what}`);
+    for (const [what, name] of [['a missing slide', 'all 26 slides'], ['an old slide fault', 'the arrows lead'], ['a missing picture', '/about/ opens'], ['a story that opens by itself', 'a story opens and closes'], ['a wrong answer', 'AEO size'], ['a second main button on the 404 page', 'an unknown address'], ['a demo that doesn’t say it needs JavaScript', 'every demo says'], ['an old browser title', 'browser titles'], ['a job title in the code', 'structured data gives'], ['a year in the story', 'no years and no job title'], ['a question that leads nowhere', 'six questions'], ['a number that isn’t the demo’s', 'the numbers under the questions'], ['birds without their copy', 'the birds hold']]) tell('e2e', failed.includes(name), `catches ${what}`);
     const healthy = !failed.includes('/tools/ opens');
     tell('e2e', healthy, `healthy pages still pass${healthy ? '' : `\n${failed}`}`);
   }

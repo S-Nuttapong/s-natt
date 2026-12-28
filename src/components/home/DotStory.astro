@@ -3,47 +3,55 @@ import Draft from '../Draft.astro';
 import { site } from '../../lib/site';
 import '../../styles/story.css';
 
-const { 'unused-code': shed, 'web-perf': tail, sorting: gate } = site.scenes;
+const { 'unused-code': shed, 'web-perf': tail } = site.scenes;
 
 /** The words of each scene. `note` explains the picture, `picture` describes it for people who can't see it. */
 const scenes = [
   {
     id: 'signal',
-    date: 'Until 2020',
-    title: 'It started with signals',
-    text: 'I trained as an electrical engineer at Khon Kaen University. One habit stuck with me: measure first, then argue.',
+    title: 'Is anything really there?',
+    text: 'I rebuild published results to see if they hold. Sixteen taken on so far. One still looks promising.',
+    href: '/tools/lit-algo/',
+    link: 'Check a result of your own',
     picture: 'The dots draw an orange wave running through scattered black dots.',
   },
   {
     id: 'thai',
-    date: '2020',
-    title: 'Then language',
-    text: 'Thai has no spaces between words, so one typo can hide the word you meant. I co-wrote a paper on fixing that.',
+    title: 'One wrong letter',
+    text: 'Thai has no spaces between words, so one slip can hide the word you meant. I helped work out which fixes help, and which can make it worse.',
     href: '/research/thai-query-correction/',
-    link: 'Try the typo fixer',
+    link: 'Break a word and see',
     note: 'This is the Thai word for “typo”, with a typo in it. The orange letter is wrong.',
     picture: 'The dots draw the Thai word for a typo. Its last letter is wrong, and orange: ก, from the key next to the right one, ด.',
   },
-  { id: 'shed', title: 'Then the web', ...shed, picture: 'The dots draw a tidy black block, and an orange pile that has fallen off it.' },
+  {
+    id: 'shed',
+    title: 'The obvious fix was the wrong one',
+    ...shed,
+    picture: 'The dots draw a tidy black block, and an orange pile that has fallen off it.',
+  },
   {
     id: 'tail',
-    title: 'Then scale',
+    title: 'The people an average hides',
     ...tail,
-    picture: 'The dots draw a chart of visits. Most are quick and stack up high. The slowest tenth make a long, low orange tail.',
     note: 'Taller means more visits. Orange is the slowest tenth. A sketch, not measured data.',
+    picture: 'The dots draw a chart of visits. Most are quick and stack up high. The slowest tenth make a long, low orange tail.',
   },
   {
     id: 'gate',
-    title: 'Then AI',
-    ...gate,
-    picture: 'The dots draw a crowd passing through a gate and leaving in three lanes. Only the thin middle lane is orange.',
+    title: 'What should it never touch?',
+    text: 'An AI can fix code while you sleep. It can also break it. So before I switch one on, I decide which jobs never reach it.',
+    href: '/work/agent-triage/',
+    link: 'Sort some work for one',
     note: 'Everything meets the gate. Only the thin orange lane reaches the agent.',
+    picture: 'The dots draw a crowd passing through a gate and leaving in three lanes. Only the thin middle lane is orange.',
   },
   {
     id: 'land',
-    date: 'Next',
-    title: 'Same dots, new problem',
-    text: 'The field keeps changing. The way I work doesn’t: find the real question, test it, keep what survives.',
+    title: 'Don’t take my word for it',
+    text: 'Most of what’s here has a version you can try, break or check yourself.',
+    href: '/tools/',
+    link: 'Open the tools',
     picture: 'The dots draw open, rolling land, with orange on the high ground.',
   },
 ];
@@ -54,10 +62,10 @@ const scenes = [
   <ol>
     <li data-scene="name">
       <div>
-        <h1>I’m San, a senior software engineer.</h1>
-        <p class="lead">I like problems nobody has a recipe for. I learn what I need, build something real, and measure whether it worked.</p>
-        <p class="row sp"><a class="btn" href="/work/">See my work</a> <a class="btn o" href="#results">Skip the story</a></p>
-        <p class="cap">Scroll. The same 1,000 dots draw every picture.</p>
+        <h1>I’m San. <span>I go looking for what the numbers hide.</span></h1>
+        <p class="lead">An app full of code nobody ran. A result too good to be true. A wait that wasn’t where it seemed.</p>
+        <p class="row sp"><a class="btn" href="/work/">See what I found</a> <a class="btn o" href="#results">Skip the story</a></p>
+        <p class="cap">Or scroll. The same 1,000 dots draw every picture.</p>
         <p class="picture">The dots spell San.</p>
       </div>
     </li>
@@ -65,14 +73,11 @@ const scenes = [
       scenes.map((s) => (
         <li data-scene={s.id}>
           <div>
-            <p class="when">{/^\d{4}$/.test(s.date) ? <time>{s.date}</time> : s.date}</p>
             <h2>{s.title}</h2>
             <p class="lead">{s.text}</p>
-            {'href' in s && (
-              <p class="lead">
-                <a href={s.href}>{s.link}</a>
-              </p>
-            )}
+            <p class="lead">
+              <a href={s.href}>{s.link}</a>
+            </p>
             {'note' in s && <p class="cap">{s.note}</p>}
             <Draft when={'draft' in s && s.draft} />
             <p class="picture">{s.picture}</p>

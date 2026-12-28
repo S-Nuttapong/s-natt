@@ -13,7 +13,8 @@ const { id, short = false, more, about } = Astro.props;
 const story = site.stories[id];
 const parts = STORY_PARTS.filter(([k]) => story?.[k] && (!short || k === 'need' || k === 'idea'));
 const whole = Boolean(story?.idea);
-const label = short ? 'Why it mattered' : whole ? 'Why it was needed, and how I solved it' : 'Why it was needed';
+const solved = id === 'thai' ? 'what we found' : 'how I solved it'; // four of us wrote that paper
+const label = short ? 'Why it mattered' : whole ? `Why it was needed, and ${solved}` : 'Why it was needed';
 ---
 
 {

@@ -2,7 +2,8 @@ import { find, findAll } from '../lib/dom';
 import { type Cell, gridPath, leakTest, tally } from '../lib/maths/leak';
 import { counter, speaker } from './shared';
 
-export const SEED = 7;
+/** Picked to show the true averages: 50% with nothing leaked, and 80% with 60% leaked, as over many runs. */
+export const SEED = 120;
 export const SHARE = 60;
 
 export const leakText = (n: Record<Cell, number>): string =>

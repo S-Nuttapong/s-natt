@@ -23,4 +23,6 @@ const tallest = Math.max(...counts);
 /** Height of each bar in percent. The square root keeps rare loads visible. */
 export const heights = counts.map((c) => Math.max(0.6, Math.sqrt(c / tallest) * 100));
 export const average = loads.reduce((a, b) => a + b, 0) / LOADS;
+/** Fills in {average} and {tail} from the chart, so words elsewhere can't disagree with it. */
+export const fromChart = (text: string): string => text.replace('{average}', average.toFixed(1)).replace('{tail}', at(90).toFixed(1));
 export const beyond = loads.filter((v) => v >= END).length;

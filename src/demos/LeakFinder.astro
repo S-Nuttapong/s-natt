@@ -13,7 +13,7 @@ const report = findLeaks(TRAIN, TEST);
     <div><label for="leak-train">Training rows</label><textarea id="leak-train" rows="7" spellcheck="false" autocomplete="off">{TRAIN}</textarea></div>
     <div><label for="leak-test">Test rows</label><textarea id="leak-test" rows="7" spellcheck="false" autocomplete="off">{TEST}</textarea></div>
   </div>
-  <p class="row sp"><button type="button">Find leaks</button><span class="m">Up to 2,000 rows each. Nothing is uploaded.</span></p>
+  <p class="row sp"><button type="button">Find leaks</button><span class="m">The example birds are invented. Up to 2,000 rows each. Nothing is uploaded.</span></p>
   <div role="status" data-sum set:html={summaryHtml(report)} />
   <div data-list set:html={listHtml(report)} />
 </div>

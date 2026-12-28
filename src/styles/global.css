@@ -369,11 +369,47 @@ input[type="range"] {
   font-weight: 600;
   color: var(--hott);
 }
-.fields {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 34px;
-  font: 600 clamp(26px, 4vw, 52px)/1.25 var(--h);
+/* The questions on the home page: large links, with a line that draws itself. */
+.qs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(28px, 5vw, 72px);
+}
+.qs li {
+  border-top: 3px solid var(--on);
+  padding: 16px 0 26px;
+}
+.qs a {
+  font: 600 clamp(25px, 2.9vw, 38px)/1.12 var(--h);
+  letter-spacing: -0.015em;
+  text-decoration: none;
+  background: linear-gradient(var(--on), var(--on)) 0 100%/0 3px no-repeat;
+  transition: background-size 0.35s;
+}
+.qs a:hover,
+.qs a:focus-visible {
+  background-size: 100% 3px;
+}
+.qs li {
+  text-wrap: balance;
+}
+.qs p {
+  margin-top: 8px;
+  text-wrap: pretty;
+}
+/* Touch screens have no hover, so the line is always there. */
+@media (hover: none) {
+  .qs a {
+    background-size: 100% 2px;
+  }
+}
+.big + p:not(.cap) {
+  margin-top: 10px;
+}
+@media (max-width: 820px) {
+  .qs {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .hist {
   display: flex;
