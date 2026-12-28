@@ -1,7 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "npm ci --prefix ../.. --include=dev && node --test board.test.mjs recover.test.mjs && ../../node_modules/.bin/vite build --configLoader native"
+  command = "npm ci --prefix ../.. --include=dev && npm ci --include=dev && node --test board.test.mjs recover.test.mjs && ../../node_modules/.bin/vite build --configLoader native"
   publish = "dist"
 
 [build.environment]
