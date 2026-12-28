@@ -60,7 +60,7 @@ const json = (o: object) => JSON.stringify({ '@context': 'https://schema.org', .
     <meta property="og:image" content={new URL(`/og/${og}.png`, Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${card.title.replace('<br>', ' ')} ${card.line} Beside it, a picture made of dots.`} />
+    <meta property="og:image:alt" content={`${card.title.replace('<br>', ' ').replace(/([^.?!])$/, '$1.')} ${card.line} Beside it, a picture made of dots.`} />
     <meta name="twitter:card" content="summary_large_image" />
     {blocks.map((b) => <script is:inline type="application/ld+json" set:html={json(b)} />)}
     <slot name="head" />

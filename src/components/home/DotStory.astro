@@ -10,7 +10,7 @@ const scenes = [
   {
     id: 'signal',
     title: 'Is anything really there?',
-    text: 'I rebuild published results to see if they hold. Of sixteen so far, one looks promising, ten are parked and five are dead.',
+    text: 'I rebuild published results to see if they hold. Of sixteen taken on so far, one looks promising, ten are parked and five are dead.',
     href: '/tools/lit-algo/',
     link: 'Check a result of your own',
     picture: 'The dots draw an orange wave running through scattered black dots.',
@@ -64,6 +64,7 @@ const scenes = [
       <div>
         <h1>I’m San. <span>I go looking for what the numbers hide.</span></h1>
         <p class="lead">{site.opening.text}</p>
+        <Draft when={site.opening.draft} />
         <p class="row sp"><a class="btn" href="/work/">See what I found</a> <a class="btn o" href="#results">Skip the story</a></p>
         <p class="cap">Or scroll. The same 1,000 dots draw every picture.</p>
         <p class="picture">The dots spell San.</p>

@@ -105,8 +105,8 @@
   },
   "research": {
     "web-perf": {
-      "ask": "How much can one borrowed function add to a page?",
-      "text": "{whole}KB when the whole library comes along, {one}KB when only the function does. I built the smallest file I could, both ways, and measured it.",
+      "ask": "How much code can one borrowed function bring along?",
+      "text": "For one small function from lodash: {whole}KB when the whole library comes along, {one}KB when only the function does, before compression. I built a one-line file both ways and measured it.",
       "href": "https://github.com/S-Nuttapong/s-natt/blob/master/experiments/bundle-test.mjs",
       "link": "Run the test yourself"
     }
@@ -118,7 +118,7 @@
     }
   },
   "opening": {
-    "text": "An app full of code nobody ran. A result too good to be true. An average that left somebody out."
+    "text": "An app full of code nobody ran. A result too good to be true. An average that hid somebody."
   },
   "pages": {},
   "stories": {
@@ -135,7 +135,7 @@
       "need": "You can see where people give up on signing up to an app. You can’t see why. The quickest way to find out is to ask, inside the app, at that moment."
     },
     "search-growth": {
-      "need": "People search for their problem, not for the name of whoever could help. If a search engine can’t tell what a page is about, those people never find it."
+      "need": "Many people search for their problem, not for the name of whoever could help. If a search engine can’t tell what a page is about, they may never find it."
     },
     "tool-launch": {
       "need": "Teams need small computer tools, like a page that sorts survey answers. Making one is quick. Putting it online safely and passing a security review is not, so even a small idea costs a lot."
