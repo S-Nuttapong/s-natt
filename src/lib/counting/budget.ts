@@ -17,6 +17,15 @@ export const TOTAL_CALLS = 180;
  */
 export const VISIT = { pages: 3, calls: 3, KB: 107 };
 
+// Cold files, including the model worker but not externally hosted weights.
+// Sum each build's individually gzipped files, rounded up to the next KB.
+const TOOL_KB = { studies: 82, jobs: 2216 };
+export function combinedBudget(visits: number): string {
+  const calls = visits * (VISIT.calls + 2);
+  const traffic = visits * (VISIT.KB + TOOL_KB.studies + TOOL_KB.jobs) / 1e6;
+  return `If each visitor also runs lit-algo and grind-house once, that’s ${calls.toLocaleString('en')} of ${PLAN.edgeCalls.toLocaleString('en')} calls and about ${traffic.toLocaleString('en', { maximumFractionDigits: 1 })} of ${PLAN.trafficGB} GB across all three sites.`;
+}
+
 /** The small AI model on the grind-house page, and the GitHub file it needs. */
 export const MODEL_MB = 454;
 /** A guess, and the page says so. */

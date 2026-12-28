@@ -1,0 +1,36 @@
+---
+import { site } from '../lib/site';
+const { home = false } = Astro.props;
+const lessons = site.cases.flatMap((item) => item.lessons ?? [])
+  .filter((row) => site.postUrls[row.post])
+  .sort((a, b) => a.order - b.order);
+---
+{lessons.length > 0 && (
+  <section class:list={['b', { hot: !home }]}>
+    <div class="in">
+      <h2>What the data talked me out of</h2>
+      <div class="sp">
+        <div class="lesson headings" aria-hidden="true"><p>I thought</p><p>The data said</p><p>So</p></div>
+        {lessons.map((row) => (
+          <div class="lesson">
+            <p><b>I thought</b>{row.thought}</p>
+            <p class="res"><b>The data said</b>{row.evidence}</p>
+            <p><b>So</b>{row.decision} <a href={site.postUrls[row.post]}>The whole story</a></p>
+          </div>
+        ))}
+      </div>
+      {home && <p class="sp"><a class="btn" href="/work/">See the work behind these</a></p>}
+    </div>
+  </section>
+)}
+<style>
+  .lesson { display:grid; grid-template-columns:1fr 1.15fr 1fr; gap:6px clamp(20px,3vw,48px); border-top:2px solid; padding:18px 0 22px }
+  .headings { border:0; padding:0 0 8px; font-weight:600 }
+  .lesson b { display:none }
+  .res { margin:0 }
+  @media(max-width:760px){
+    .lesson { grid-template-columns:minmax(0,1fr); gap:10px }
+    .headings { display:none }
+    .lesson b { display:block; font-size:15px }
+  }
+</style>

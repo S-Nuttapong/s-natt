@@ -1,5 +1,5 @@
 import { speaker } from '../demos/shared';
-import { PROMISE, growth, visitsAt } from '../lib/counting/budget.ts';
+import { PROMISE, combinedBudget, growth, visitsAt } from '../lib/counting/budget.ts';
 import { SMALL, type Stats } from '../lib/counting/stats.ts';
 import { TOOL_NAMES, type ToolId } from '../lib/counting/tools.ts';
 import { find, findAll, number } from '../lib/dom';
@@ -98,6 +98,7 @@ const slider = find<HTMLInputElement>('#vs');
 slider.addEventListener('input', () => {
   const visits = visitsAt(Number(slider.value));
   const g = growth(visits);
+  put('combined', combinedBudget(visits));
   slider.setAttribute('aria-valuetext', g.visits);
   put('vn', g.visits);
   put('ve', g.rate);

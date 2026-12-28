@@ -2,15 +2,28 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Layout from '../../layouts/Layout.astro';
 import Body from '../../components/posts/Body.astro';
-import { getPosts, minutes } from '../../lib/lists';
+import { getPosts } from '../../lib/lists';
+import { metadata, readingTime } from '../../components/posts/meta';
 import { person } from '../../lib/person';
 
 // With no reviewed posts this returns an empty list, and no page is built.
-export const getStaticPaths = (async () => (await getPosts()).map((post) => ({ params: { slug: post.data.slug }, props: { post } }))) satisfies GetStaticPaths;
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  const ordered = posts.map(({ data: { slug, title } }) => ({ slug, title, ...metadata(slug) }))
+    .sort((a, b) => a.number - b.number);
+  return posts.map((post) => {
+    const { slug } = post.data;
+    const { series } = metadata(slug);
+    const siblings = series ? ordered.filter((p) => p.series === series) : [];
+    const index = siblings.findIndex((p) => p.slug === slug);
+    return { params: { slug }, props: { post, previous: siblings[index - 1], next: siblings[index + 1] } };
+  });
+}) satisfies GetStaticPaths;
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-const { post } = Astro.props;
+const { post, previous, next } = Astro.props;
 const { title, summary, topic, slug, published, reviewed } = post.data;
+const { series, tools, draft } = metadata(slug);
 const url = new URL(`/writing/${slug}/`, Astro.site).href;
 const day = published?.toISOString().slice(0, 10);
 
@@ -34,11 +47,32 @@ const article = {
       <h1 style={`view-transition-name:t-${slug}`}>{title}</h1>
       <p class="lead">{summary}</p>
       <p class="m">
-        {topic}, {minutes(post.body)} minute read{published && <>, <time datetime={day}>{published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></>}
+        {topic}, {readingTime(post.body, slug)} minute read{published && <>, <time datetime={day}>{published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></>}
       </p>
-      {!reviewed && <p class="draft">Not reviewed yet: only in this review build</p>}
+      {tools && <p class="m tools"><strong>Tools:</strong> {tools}</p>}
+      {draft && <p class="draft">{reviewed ? 'Fact not cleared yet' : 'Not reviewed yet'}: only in this review build</p>}
       <Body post={post} />
+      {(previous || next) && (
+        <nav class="siblings" aria-label={series}>
+          <strong>{series}</strong>
+          {previous && <a rel="prev" href={`/writing/${previous.slug}/`}>Previous: {previous.title}</a>}
+          {next && <a rel="next" href={`/writing/${next.slug}/`}>Next: {next.title}</a>}
+        </nav>
+      )}
       <p class="sp"><a class="btn" href="/writing/">All writing</a></p>
     </article>
   </div>
 </Layout>
+
+<style>
+  .tools { margin-top: 4px; }
+  .siblings {
+    display: grid;
+    gap: 8px;
+    margin: 44px 0 0;
+    border-top: 2px solid currentColor;
+    padding-top: 18px;
+    overflow: visible;
+  }
+  .siblings a { padding: 0; border: 0; text-decoration: underline; white-space: normal; }
+</style>

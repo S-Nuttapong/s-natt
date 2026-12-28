@@ -4,10 +4,14 @@ import DotPicture from '../../components/pages/DotPicture.astro';
 import type { Picture } from '../../components/pages/dots';
 import Draft from '../../components/Draft.astro';
 import Story from '../../components/Story.astro';
+import Lessons from '../../components/Lessons.astro';
+import WorkChart from '../../components/WorkChart.astro';
 import Layout from '../../layouts/Layout.astro';
 import { site, withNotes } from '../../lib/site';
 
 const cases = rows(site.cases);
+const firsts = [...site.firsts, ...['ios', 'sorting'].flatMap((id) => cases.find((item) => item.id === id)?.first ?? [])];
+const hasLessons = cases.some((item) => item.lessons?.length);
 const { intro, description } = describe(cases, site.stories);
 
 /** Carries a title across to the page it opens. */
@@ -23,14 +27,18 @@ const PICTURES: Record<string, Picture> = { 'web-perf': 'tail', sorter: 'gate', 
       <div class="g2">
         <h1>Problems I’ve worked on</h1>
         <div>
-          <p class="lead" style="margin-top:0">{intro}</p>
+          <p class="lead" style="margin-top:0">{cases.filter((c) => c.chart).length > 1 ? 'Each one started with something that didn’t add up. The charts are the real results. Open the story under each for who needed it, what made it hard, and what I still don’t know.' : intro}</p>
           <p class="sp needs-js"><button type="button" class="o" id="open-all">Open every story</button></p>
         </div>
       </div>
-      <div class="sp" id="cases">
+    </div>
+  </div>
+  <Lessons />
+  <div class:list={['b', { continuous: !hasLessons }]}>
+    <div class="in" id="cases">
         {
           cases.map((c) => {
-            const scene = c.href ? PICTURES[c.id] : undefined;
+            const scene = c.href && !c.chart ? PICTURES[c.id] : undefined;
             return (
               <section class="case" id={c.id}>
                 <div>
@@ -45,19 +53,32 @@ const PICTURES: Record<string, Picture> = { 'web-perf': 'tail', sorter: 'gate', 
                 </div>
                 <div>
                   <p>{c.what}</p>
-                  <p class="res" set:html={withNotes(c.result)} />
+                  <p class={site.shown.includes(c.id) ? 'big' : 'res'} set:html={withNotes(c.result)} />
+                  <WorkChart item={c} />
+                  {c.tools && <p class="m used">Used: {c.tools}</p>}
                   <Story id={c.id} about={c.title} />
                 </div>
               </section>
             );
           })
         }
+    </div>
+  </div>
+  <div class="b pale">
+    <div class="in">
+      <h2>Things I’d never done before</h2>
+      <div class="g4 sp firsts">
+        {firsts.map((item) => <div><p class="m">{item.year}</p><h3>{item.title}</h3><p set:html={item.body} /></div>)}
       </div>
     </div>
   </div>
 </Layout>
 
 <style>
+  .continuous { padding-top:0 }
+  .case > div { min-width:0 }
+  .used, .case .big { margin-top:12px }
+  .firsts h3 { margin:4px 0 8px }
   @media (scripting: none) {
     .needs-js {
       display: none;

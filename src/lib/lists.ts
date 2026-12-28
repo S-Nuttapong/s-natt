@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { REVIEW } from './site';
+import sites from '../data/tool-sites.json';
 
 export interface ListItem {
   kind: string;
@@ -15,8 +16,8 @@ export interface ListItem {
 }
 
 export const tools: ListItem[] = [
-  { kind: 'Research', title: 'lit-algo', href: '/tools/lit-algo/', text: 'Is a result real, or luck, or a peek at the answers? Check your own data.', badge: 'Works now', story: 'lit-algo', morph: 'lit-algo' },
-  { kind: 'AI', title: 'grind-house', href: '/tools/grind-house/', text: 'A small AI in your browser checks a request against what you have, one point at a time.', badge: 'Use a computer', story: 'grind-house', morph: 'grind-house' },
+  { kind: 'Research', title: 'lit-algo', href: sites['lit-algo'] || '/tools/lit-algo/', text: 'Is a result real, or luck, or a peek at the answers? Check your own data.', badge: sites['lit-algo'] ? 'Its own site' : 'Works now', story: 'lit-algo', morph: 'lit-algo' },
+  { kind: 'AI', title: 'grind-house', href: sites['grind-house'] || '/tools/grind-house/', text: sites['grind-house'] ? 'Rank job posts against a profile. See the line behind each match and what’s missing.' : 'A small AI in your browser checks a request against what you have, one point at a time.', badge: sites['grind-house'] ? 'Its own site' : 'Use a computer', story: 'grind-house', morph: 'grind-house' },
   { kind: 'Language', title: 'Thai typo fixer', href: '/research/thai-query-correction/', text: 'Mistype a Thai word and see which corrections come back.', badge: 'Works now', story: 'thai', morph: 'thai' },
   { kind: 'Search', title: 'Is my AI result real?', href: '/tools/#aeo', text: 'How many AI answers to check before you believe a change.', badge: 'Works now', story: 'aeo' },
   { kind: 'Agents', title: 'Work sorter', href: '/work/agent-triage/', text: 'Sort made-up tasks by rule, and see which ones reach the AI agent.', badge: 'Works now', story: 'sorter', morph: 'triage' },
@@ -27,8 +28,7 @@ const elsewhere: ListItem[] = [
   { kind: 'Guide', title: 'Detecting One Punch Man heroes on Android', href: 'https://medium.com/@nuttapong_s/google-colab-guide-detecting-badass-one-punch-man-heroes-on-android-333c9d4149', text: 'How I taught a phone to spot cartoon heroes, in 2019.', badge: 'Medium' },
 ];
 
-/** The order posts appear in, by the number at the start of the file name. */
-const ORDER = [2, 3, 4, 1, 5, 6];
+/** The post number breaks ties when there is no publication date. */
 const postNumber = (p: CollectionEntry<'posts'>): number => Number(p.filePath?.match(/(\d+)-[^/]*$/)?.[1] ?? 99);
 
 export const minutes = (body = ''): number => Math.max(1, Math.round(body.split(/\s+/).length / 230));
@@ -36,7 +36,7 @@ export const minutes = (body = ''): number => Math.max(1, Math.round(body.split(
 /** Posts this build may show: reviewed ones, or all of them in the review build. */
 export async function getPosts(): Promise<CollectionEntry<'posts'>[]> {
   const all = await getCollection('posts', ({ data }) => REVIEW || data.reviewed);
-  return all.sort((a, b) => ORDER.indexOf(postNumber(a)) - ORDER.indexOf(postNumber(b)));
+  return all.sort((a, b) => (b.data.published?.getTime() ?? 0) - (a.data.published?.getTime() ?? 0) || postNumber(b) - postNumber(a));
 }
 
 /** Address of a post, or undefined when this build doesn't have it. Never link to a missing post. */

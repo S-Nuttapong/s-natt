@@ -9,6 +9,8 @@ import Luck from '../../demos/Luck.astro';
 import Percentile from '../../demos/Percentile.astro';
 import Triage from '../../demos/Triage.astro';
 import { splitPost } from './split';
+import { metadata } from './meta';
+import { layoutFigure } from '../../lib/figure';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -18,12 +20,51 @@ const { post } = Astro.props;
 // Importing a demo costs nothing: Astro adds its script only to pages where it is drawn.
 const demos = { lcp: Lcp, bundle: Bundle, percentile: Percentile, fanout: Fanout, aeo: Aeo, leak: Leak, luck: Luck, triage: Triage };
 const parts = splitPost(post.rendered?.html ?? '', post.data.slug, demos);
+const { figures } = metadata(post.data.slug);
 ---
 
 {
   parts.map((part) => {
-    if ('html' in part) return <Fragment set:html={part.html} />;
+    if ('html' in part) return <Fragment set:html={part.html.replace(/<(table|pre)>/g, '<$1 tabindex="0">')} />;
+    if ('figure' in part) {
+      const drawing = figures[part.figure];
+      if (!drawing) throw new Error('Missing drawing for this post.');
+      return (
+        <figure class="fig">
+          <div tabindex="0" role="region" aria-label={drawing.caption} set:html={layoutFigure(drawing.svg)} />
+          <figcaption>{drawing.caption}</figcaption>
+        </figure>
+      );
+    }
     const Demo = demos[part.demo];
     return <Demo />;
   })
 }
+
+<style>
+  .fig { margin: 30px 0; }
+  .fig > div { overflow-x: auto; }
+  .fig :global(svg) { display: block; width: 100%; min-width: 600px; height: auto; }
+  .fig :global(rect[fill-opacity="0.5"]) { fill-opacity: 0.65; }
+  figcaption { color: var(--mut); font-size: 15.5px; margin-top: 10px; max-width: 68ch; }
+  :global(.post > blockquote) {
+    margin: 18px 0;
+    border-left: 4px solid var(--hot);
+    padding: 4px 0 4px 20px;
+    font: 600 21px/1.35 var(--h);
+  }
+  :global(.post > table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 16px;
+  }
+  :global(.post > table :is(th, td)) {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 14px 10px 0;
+    border-top: 1px solid var(--line);
+    min-width: 120px;
+  }
+</style>

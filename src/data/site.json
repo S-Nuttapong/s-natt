@@ -33,6 +33,18 @@
       "text": "When a release check is slow, I find out what everyone is waiting for."
     }
   ],
+  "firsts": [
+    {
+      "year": "2019",
+      "title": "Teaching a phone to see",
+      "body": "Trained a model to spot cartoon heroes, got it running on Android, then <a href=\"https://medium.com/@nuttapong_s/google-colab-guide-detecting-badass-one-punch-man-heroes-on-android-333c9d4149\">wrote the guide</a> I’d wanted to read."
+    },
+    {
+      "year": "2020",
+      "title": "Thai text",
+      "body": "An intern in June. Co-author of a <a href=\"/research/thai-query-correction/\">published paper</a> in November."
+    }
+  ],
   "employers": "From my time at EarnIn, a US fintech.",
   "cases": [
     {
@@ -40,44 +52,51 @@
       "title": "The slowest visitors come first",
       "href": "/research/#percentile",
       "what": "Most visits to a site can be quick while a few people wait and wait.",
-      "result": "The average hides them, so I measure them on their own."
+      "result": "The average hides them, so I measure them on their own.",
+      "tools": "Next.js, Netlify, Datadog, Lighthouse CI, Chrome UX Report"
     },
     {
       "id": "unused-code",
       "title": "Code nobody used",
       "what": "Online stores were sending shoppers code that never ran, and the tools for building them were slow.",
       "result": "It looked like one problem. It was two, with different causes. I took the unused code out, then gave a talk about how.",
-      "href": "/national-coding-day/"
+      "href": "/national-coding-day/",
+      "tools": "Nx, tree-shaking"
     },
     {
       "id": "signups",
       "title": "Ask first, then build",
       "what": "An idea that sounded good. Would anyone use it?",
-      "result": "I put up a button that leads nowhere to see who wants the thing. Then I build it."
+      "result": "I put up a button that leads nowhere to see who wants the thing. Then I build it.",
+      "tools": "A button that led nowhere, then an AI chat"
     },
     {
       "id": "search-growth",
       "title": "Search that finds new people",
       "what": "People who don’t know a company search for their problem, not its name.",
-      "result": "I look for the visitors who weren’t already searching for the company by name."
+      "result": "I look for the visitors who weren’t already searching for the company by name.",
+      "tools": "Google Search Console, Ahrefs, structured data"
     },
     {
       "id": "release-check",
       "title": "Waiting is a bug too",
       "what": "A safety check before each release, holding up everybody’s finished work.",
-      "result": "When a release check is slow, I find out what everyone is waiting for."
+      "result": "When a release check is slow, I find out what everyone is waiting for.",
+      "tools": "GitHub Actions, Databricks SQL, Python"
     },
     {
       "id": "tool-launch",
       "title": "Shared ground to build on",
       "what": "Small tools for colleagues, each needing a safe place to run.",
-      "result": "Internal tools start from one platform, so nobody rebuilds the basics."
+      "result": "Internal tools start from one platform, so nobody rebuilds the basics.",
+      "tools": "Next.js, Cloudflare Workers, Okta"
     },
     {
       "id": "ios",
       "title": "iPhone, learned on the job",
       "what": "Something for iPhone, which I’d never built for.",
-      "result": "What I built went to real users."
+      "result": "What I built went to real users.",
+      "tools": "iOS"
     }
   ],
   "scenes": {
@@ -123,61 +142,61 @@
   "pages": {},
   "stories": {
     "web-perf": {
-      "need": "Many people arrive on a phone with a weak connection. If the page takes too long, they close it before they’ve read a word. <a href=\"https://web.dev/learn/performance/why-speed-matters\">The BBC found</a> it lost another 10% of its visitors for every extra second. When the page is the only way in, a slow one is a locked door."
+      "need": "Many people arrive on a phone with a weak connection. If the page takes too long, they close it before they’ve read a word. <a href=\"https://web.dev/learn/performance/why-speed-matters\">The BBC found</a> it lost another 10% of its visitors for every extra second. For a company that meets its customers through a website, a slow page is a locked door."
     },
     "signups": {
-      "need": "People trying a new app have questions, and a sign-up form can’t answer them. If the answer isn’t there, they leave, and nobody learns what they wanted to know."
+      "need": "People trying a new money app have questions, and a sign-up form can’t answer them. If the answer isn’t there, they leave, and the company never learns what they wanted to know."
     },
     "release-check": {
-      "need": "Changes to software can’t reach users until automatic checks say they’re safe. When a check gets stuck, everyone’s finished changes wait behind it."
+      "need": "New work can’t reach users until a set of automatic checks says it’s safe. When that check hangs, everybody’s finished work waits behind it."
     },
     "ios": {
-      "need": "You can see where people give up on signing up to an app. You can’t see why. The quickest way to find out is to ask, inside the app, at that moment."
+      "need": "Numbers show where people give up on signing up. They never say why. The quickest way to find out is to ask, inside the app, at that moment."
     },
     "search-growth": {
-      "need": "Many people search for their problem, not for the name of whoever could help. If a search engine can’t tell what a page is about, they may never find it."
+      "need": "Someone who searches for a company by name already knows it. The people it hasn’t met search for their problem instead. If search engines can’t tell what your pages are about, those people never find you."
     },
     "tool-launch": {
-      "need": "Teams need small computer tools, like a page that sorts survey answers. Making one is quick. Putting it online safely and passing a security review is not, so even a small idea costs a lot."
+      "need": "Teams need small tools of their own, like a dashboard or a survey reader. Writing one is quick. Hosting it safely and passing a security review is not, so even a small idea carried a big cost."
     },
     "unused-code": {
-      "need": "A shopper’s phone has to download and read everything a store sends before the store works properly. Code (its instructions) that never runs costs them time and data, and gives nothing back."
+      "need": "A shopper’s phone has to download and read everything a store sends before the store works properly. Code that never runs costs them time and data, and gives nothing back."
     },
     "lit-algo": {
-      "need": "People act on published studies. They fund them, build on them and spend years extending them. If the result came from a mistake, all of that is wasted.",
-      "hard": "A broken result looks just like a good one. The score is high, the paper is tidy, and the mistake hides in how it was tested.",
-      "idea": "Rebuild it, then try to break it. Two questions catch a lot: did the computer see the answers early, and would luck have done as well?",
-      "changed": "I’ve taken on 16 studies. One looks promising, 10 are parked, most because I can’t tell yet, and 5 are dead: I’ve stopped working on them. Simple versions of my checks are now free tools."
+      "need": "People act on published results. They fund them, build on them and spend years extending them. If the result came from a mistake, all of that is wasted.",
+      "hard": "A broken result looks just like a good one. The score is high, the paper is tidy, and the mistake hides in how the data was split.",
+      "idea": "Rebuild it from nothing, then try to kill it. Two questions catch a lot: did the model see the answers early, and would luck have done as well?",
+      "changed": "Of 16 studies rebuilt, one still looks promising. The checks I used are now free tools that work on anyone’s data."
     },
     "grind-house": {
-      "need": "Say an event sends you a long list of what it wants from a stall. Checking what you can offer is slow by eye, and it’s easy to miss a line.",
-      "hard": "The same thing can be written in many different ways, so searching for a word isn’t enough. An AI can see past the wording, but it can also say yes with nothing to back it up.",
-      "idea": "Split the request into single points and ask about one at a time. The AI has to copy out the line it relied on, and ordinary code checks that the line is really there.",
-      "changed": "For each match you can see the line the AI leaned on, and judge it for yourself. It runs in your browser, with no account, and what you type stays with you."
+      "need": "Most AI tools send what you type to somebody else’s computer, and somebody has to pay for that computer.",
+      "hard": "A model small enough to run in your browser makes a lot of mistakes.",
+      "idea": "Ask it one small question at a time, and check each answer with ordinary code before trusting it.",
+      "changed": "An AI tool with no account, no server and no bill."
     },
     "thai": {
-      "need": "Thai has no spaces between words, so a computer has to guess where each one ends. One wrong letter can break the guess, and a search at work may miss the document you need.",
-      "hard": "Well-known methods fix words that sound alike. In business searches, that barely helped.",
-      "idea": "Test the methods side by side on business searches, then sort their suggestions, best first.",
-      "changed": "Our study shows which fixes help a search and which can hurt it. Using several together, with the best suggestions first, helped."
+      "need": "Thai has no spaces between words, so a computer has to guess where each one ends. One wrong letter breaks the guess, and the document you need at work never comes up.",
+      "hard": "Well-known methods fix words that sound alike. At work, people mostly just hit the wrong key.",
+      "idea": "Test the methods side by side on business searches, then combine the ones that help.",
+      "changed": "We published which fixes help and which make search worse. Combining several correctors and ranking their suggestions again worked better."
     },
     "aeo": {
-      "need": "Plenty of people sell advice on how to get an AI assistant to mention you. But ask an assistant the same thing twice and the answer can change, so luck is easy to mistake for success.",
-      "hard": "Luck is bigger than most people expect. Say an assistant mentions you 20% of the time. Check 50 answers before a change and 50 after, and a gap of five points or more shows up more than half the time, even when nothing changed.",
-      "idea": "Treat it like a trial. Decide how many answers to count before anyone looks, and compare with something you left alone.",
+      "need": "Companies want AI assistants to recommend them, and plenty of people sell advice on how. But ask an assistant the same thing twice and the answer can change, so luck is easy to mistake for success.",
+      "hard": "The noise is bigger than most people expect. With 50 answers in each group, a gap of five points shows up more than half the time even when nothing changed.",
+      "idea": "Treat it like a medical trial. Two groups, and a fixed number of answers before anyone looks.",
       "changed": "A calculator that tells you how many answers you need before you believe a result."
     },
     "sorter": {
-      "need": "Teams are quick to hand work to AI agents, which are programs that act on their own. An agent costs money, takes time and can be wrong.",
+      "need": "Teams are handing work to AI agents quickly, and an agent costs money, takes time and can be wrong.",
       "hard": "It’s tempting to send it everything, because that’s easier than deciding.",
       "idea": "Sort with plain rules first. The agent gets only what the rules can’t settle.",
-      "changed": "I made a demo you can try. It shows which rule sends each made-up task where."
+      "changed": "A demo you can argue with. The packages in it are invented."
     },
     "live": {
-      "need": "People can only count on a free tool if it still works next month. Most side projects break quietly, and nobody notices.",
+      "need": "A free tool only helps if it still works next month. Most side projects break quietly, and nobody notices.",
       "hard": "With few visitors, one bad day can look like a disaster or like nothing at all.",
-      "idea": "Watch what a visitor would feel, not how busy the machine is. Work out what will break first, before it does.",
-      "changed": "About once an hour, a test tries every tool but the AI one. I also promise a fast page. Once I’ve counted enough visits, you can see here if I keep my word."
+      "idea": "Watch what a visitor would feel, not how busy the machine is. Decide what breaks first before it breaks.",
+      "changed": "You can see on this page whether I’m keeping the promise."
     }
   },
   "links": [
@@ -211,5 +230,7 @@
       "sameAs": false,
       "note": "The paper's page"
     }
-  ]
+  ],
+  "postUrls": {},
+  "postMeta": {}
 }

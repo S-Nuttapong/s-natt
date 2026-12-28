@@ -91,7 +91,7 @@ for (const [route, { html, twice }] of pages) {
 
 /* ---------- outside ---------- */
 
-const AGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36';
+const AGENT = 'S-Natt-Link-Checker/1.0 (+https://s-natt.dev/)';
 // 202 and 418 are what some publishers answer to a robot instead of the page.
 const TURNED_AWAY = [202, 401, 403, 405, 406, 418, 429, 451, 503, 999];
 

@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Story from '../components/Story.astro';
-import { PLAN, PROMISE, STAGES, TOTAL_CALLS, VISIT, growth, visitsAt } from '../lib/counting/budget.ts';
+import { PLAN, PROMISE, STAGES, TOTAL_CALLS, VISIT, combinedBudget, growth, visitsAt } from '../lib/counting/budget.ts';
 import { WINDOW } from '../lib/counting/stats.ts';
 
 const START = 5;
@@ -56,6 +56,8 @@ const now = growth(visits);
         <noscript><p class="sp"><b>With {now.visits} visitors a month:</b></p></noscript>
         <p class="big" id="ve">{now.rate}</p>
         <p class="cap">Average counting calls a second. <span id="use">{now.use}</span> <span id="due">{now.due}</span></p>
+        <p class="sp" id="combined">{combinedBudget(visits)}</p>
+        <p class="cap">That estimate adds one counting call per tool and both full builds, compressed, with nothing cached. The model weights come from another host.</p>
       </div>
       <ul class="stack" id="vk">
         {STAGES.map((s) => <li class:list={{ on: visits >= s.at }} data-at={s.at}><h3>{s.title}</h3><p>{s.text}</p></li>)}

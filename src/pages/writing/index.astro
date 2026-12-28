@@ -1,11 +1,29 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import List from '../../components/List.astro';
-import { getPosts, writing } from '../../lib/lists';
+import { getPosts, writing, type ListItem } from '../../lib/lists';
+import { metadata, readingTime } from '../../components/posts/meta';
 
 const posts = await getPosts();
-const moves = posts.length > 0 && posts.every((p) => p.body?.includes('{{demo:'));
-const intro = posts.length === 0 ? 'What I learned, set out so you can try it too. Click through the talk, or follow the guide.' : `Things I tested, and what I got wrong.${moves ? ' Every post has something you can move.' : ''}`;
+const items = await writing();
+const groups = new Map<string, ListItem[]>();
+const ordered = [...posts].sort((a, b) => metadata(a.data.slug).number - metadata(b.data.slug).number);
+for (const { data: { slug }, body } of ordered) {
+  const { series, draft } = metadata(slug);
+  const item = items.find((i) => i.morph === slug);
+  if (!item) throw new Error('Missing writing entry.');
+  const key = series ?? '';
+  if (!groups.has(key)) groups.set(key, []);
+  groups.get(key)!.push({ ...item, draft: Boolean(draft), badge: `${readingTime(body, slug)} min` });
+}
+const more = [...(groups.get('') ?? []), ...items.filter((item) => !item.morph)];
+groups.delete('');
+if (groups.size) groups.set('And more', more);
+const moves = posts.every((p) => p.body?.includes('{{demo:'));
+const intro = !posts.length
+  ? 'What I learned, set out so you can try it too. Click through the talk, or follow the guide.'
+  : groups.size ? 'One idea in each post, with the numbers. Company details are covered in black.'
+  : `Things I tested, and what I got wrong.${moves ? ' Every post has something you can move.' : ''}`;
 ---
 
 <Layout title="Writing" description={intro} og="writing">
@@ -13,8 +31,26 @@ const intro = posts.length === 0 ? 'What I learned, set out so you can try it to
     <div class="in">
       <h1>Writing</h1>
       <p class="lead">{intro}</p>
-      <h2 class="sr">Everything I’ve written</h2>
-      <List items={await writing()} />
+      {groups.size ? (
+        <div class="sp">
+          {[...groups].map(([series, entries]) => (
+            <section>
+              <h2>{series}</h2>
+              <List items={entries} />
+            </section>
+          ))}
+        </div>
+      ) : (
+        <>
+          <h2 class="sr">Everything I’ve written</h2>
+          <List items={more} />
+        </>
+      )}
     </div>
   </div>
 </Layout>
+
+<style>
+  section + section { margin-top: 56px; }
+  section :global(.list) { margin-top: 18px; }
+</style>

@@ -21,6 +21,11 @@ export interface HomeResult extends Marked {
   title: string;
   text: string;
 }
+interface First {
+  year: string;
+  title: string;
+  body: string;
+}
 export interface Case extends Marked {
   id: string;
   title: string;
@@ -28,6 +33,11 @@ export interface Case extends Marked {
   where?: string;
   what: string;
   result: string;
+  tools?: string;
+  chart?: string;
+  caption?: string;
+  first?: First;
+  lessons?: { post: number; order: number; thought: string; evidence: string; decision: string }[];
 }
 export interface Scene extends Marked {
   text: string;
@@ -61,6 +71,8 @@ interface Site {
   /** Where the results on the home page happened. */
   employers: string;
   cases: Case[];
+  firsts: First[];
+  postUrls: Record<number, string>;
   scenes: Record<'web-perf' | 'unused-code', Scene>;
   method: { 'web-perf'?: Method; signups: Method };
   research: Record<'web-perf', Scene & { ask: string }>;

@@ -1,4 +1,4 @@
-export type Part<Name extends string> = { html: string } | { demo: Name };
+export type Part<Name extends string> = { html: string } | { demo: Name } | { figure: string };
 
 const SITE = 'https://s-natt.dev';
 
@@ -18,19 +18,21 @@ const siteLinks = (html: string): string =>
 const plainHeadings = (html: string): string => html.replace(/<(h[1-6]) id="[^"]*"/g, '<$1');
 
 /**
- * Cuts a rendered post at its demos. In Markdown, a demo is `{{demo:name}}` on a line of its own.
+ * Cuts a rendered post at standalone demo and figure markers.
  * An unknown name, or one in the middle of a sentence, stops the build instead of reaching a reader.
  */
 export function splitPost<Name extends string>(html: string, slug: string, demos: Record<Name, unknown>): Part<Name>[] {
   const isDemo = (name: string): name is Name => Object.hasOwn(demos, name);
   if (!html.trim()) throw new Error(`Post "${slug}" has no text.`);
-  return html.split(/(<p>\{\{demo:[^}]*\}\}<\/p>)/).flatMap((piece): Part<Name>[] => {
+  return html.split(/(<p>\{\{(?:demo|fig):[^}]*\}\}<\/p>)/).flatMap((piece): Part<Name>[] => {
+    const figure = piece.match(/^<p>\{\{fig:([a-z0-9-]+)\}\}<\/p>$/)?.[1];
+    if (figure) return [{ figure }];
     const name = piece.match(/^<p>\{\{demo:([^}]*)\}\}<\/p>$/)?.[1];
     if (name !== undefined) {
       if (!isDemo(name)) throw new Error(`Post "${slug}" asks for a demo called "${name}". The demos are: ${Object.keys(demos).join(', ')}.`);
       return [{ demo: name }];
     }
-    if (piece.includes('{{')) throw new Error(`Post "${slug}" has a demo that isn't on a line of its own.`);
+    if (piece.includes('{{')) throw new Error(`Post "${slug}" needs a valid marker on a line of its own.`);
     return piece.trim() ? [{ html: siteLinks(plainHeadings(piece)) }] : [];
   });
 }

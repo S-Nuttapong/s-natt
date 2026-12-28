@@ -74,7 +74,7 @@ export function buildSite({ review, facts, stories, full, open }) {
   const parts = (part) =>
     Object.fromEntries(
       Object.keys({ ...full, ...open })
-        .filter((id) => !['order', 'about', 'employers'].includes(id))
+        .filter((id) => !['order', 'about', 'employers', 'firsts'].includes(id))
         .map((id) => [id, pick(id, part)])
         .filter(([, v]) => v !== undefined)
         .map(([id, v]) => [id, { ...v, ...draft(id) }]),
@@ -86,6 +86,7 @@ export function buildSite({ review, facts, stories, full, open }) {
     waiting: review ? [] : facts.facts.filter((f) => f.cleared && f.patterns.length && !cases.some((c) => c.id === f.id)).map((f) => f.id),
     shown: facts.facts.filter((f) => shows(f.id) && full[f.id]).map((f) => f.id),
     home,
+    firsts: open.firsts ?? [],
     employers: home.some((h) => h.big) ? full.employers : open.employers,
     cases,
     scenes: parts('scene'),

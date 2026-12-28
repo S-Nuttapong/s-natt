@@ -2,6 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import Draft from '../../components/Draft.astro';
 import Story from '../../components/Story.astro';
+import WorkChart from '../../components/WorkChart.astro';
 import Layout from '../../layouts/Layout.astro';
 import { postHref } from '../../lib/lists';
 import { site, withNotes } from '../../lib/site';
@@ -12,6 +13,7 @@ export const getStaticPaths = (() => (site.pages['web-perf'] ? [{ params: { stud
 const page = site.pages['web-perf'];
 if (!page) throw new Error('This page has no data in this build');
 const approach = await postHref(1);
+const result = site.cases.find((item) => item.id === 'web-perf');
 const lanes = [
   { name: 'Before', seconds: page.before },
   { name: 'After', seconds: page.after },
@@ -56,6 +58,7 @@ const lanes = [
     <div class="in g2">
       <h2>{page.heading}</h2>
       <div class="p">
+        {result && <WorkChart item={result} />}
         {page.body.map((p) => <p set:html={withNotes(p)} />)}
         {
           approach && (
