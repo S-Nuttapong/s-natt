@@ -2,7 +2,6 @@ import { PLAN, VISIT, TOOL_KB, VISITS_PER_MESSAGE } from '../counting/budget';
 import { MODELS, RUNTIME_MB } from '../../grind/models';
 import { answersNeeded } from '../maths/aeo';
 import { BREAKS_FROM, FIXED_SHARE } from '../maths/triage';
-import { limit } from '../../../sites/lit-algo/public/rows.mjs';
 import run from '../../../sites/grind-house/run.json';
 import measured from './measured.json';
 export { GUESS } from './guesses';
@@ -17,7 +16,6 @@ export const CODE = {
   smallMB: MODELS.small.mb,
   runtimeMB: RUNTIME_MB,
   boardSecondsPerPoint: elapsed / 1000 / requirements.length,
-  maxBytes: limit,
   thaiWords: measured.thaiWords,
   thaiNsPerWord: measured.thaiNsPerWord,
   answersEach: answersNeeded(0.2, 0.25),

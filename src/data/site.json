@@ -163,10 +163,10 @@
       "need": "A shopper’s phone has to download and read everything a store sends before the store works properly. Code that never runs costs them time and data, and gives nothing back."
     },
     "lit-algo": {
-      "need": "People act on published results. They fund them, build on them and spend years extending them. If the result came from a mistake, all of that is wasted.",
-      "hard": "A broken result looks just like a good one. The score is high, the paper is tidy, and the mistake hides in how the data was split.",
-      "idea": "Rebuild it from nothing, then try to kill it. Two questions catch a lot: did the model see the answers early, and would luck have done as well?",
-      "changed": "Of 16 studies rebuilt, one still looks promising. The checks I used are now free tools that work on anyone’s data."
+      "need": "A paper can make a striking claim. I want to know what happened when I tried to reproduce it.",
+      "hard": "Some results didn’t hold up. Others still need data, and I didn’t want to confuse those two outcomes.",
+      "idea": "I put the verdict first, then linked the original paper and the notes behind my decision.",
+      "changed": "You can search all 16 reports or filter by verdict. One looks promising, ten are parked and five are dead."
     },
     "grind-house": {
       "need": "Most AI tools send what you type to somebody else’s computer, and somebody has to pay for that computer.",

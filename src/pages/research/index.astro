@@ -1,4 +1,5 @@
 ---
+import { reports } from '../../lib/reports';
 import SlowTail from '../../components/pages/SlowTail.astro';
 import bundle from '../../data/bundle.json';
 import { paper } from '../../components/pages/paper';
@@ -54,8 +55,8 @@ const experiments = await Promise.all(
         </div>
         <div>
           <h3>Which results survive a rebuild?</h3>
-          <p>Of 16 studies taken on, one looks promising, ten are parked, most because I can’t tell yet, and five are dead. Each has a written verdict in my notes, and the dead ones count too.</p>
-          <p style="margin-top:12px"><a href="https://lit-algo-research-report.netlify.app/">Read the research reports</a> · <a href="https://lit-algo.netlify.app/">Try the checks</a></p>
+          <p>Of 16 studies taken on, one looks promising, ten are parked, most because I can’t tell yet, and five are dead. The reports show why.</p>
+          <p style="margin-top:12px"><a href={reports}>Read the Lit Algo reports</a></p>
         </div>
       </div>
     </div>

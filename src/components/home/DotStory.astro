@@ -1,4 +1,5 @@
 ---
+import { reports } from '../../lib/reports';
 import Draft from '../Draft.astro';
 import { site } from '../../lib/site';
 import '../../styles/story.css';
@@ -11,8 +12,8 @@ const scenes = [
     id: 'signal',
     title: 'Is anything really there?',
     text: 'I rebuild published results to see if they hold. Of sixteen taken on so far, one looks promising, ten are parked and five are dead.',
-    href: '/tools/lit-algo/',
-    link: 'Check a result of your own',
+    href: reports,
+    link: 'Read the 16 reports',
     picture: 'The dots draw an orange wave running through scattered black dots.',
   },
   {

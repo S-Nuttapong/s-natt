@@ -1,4 +1,5 @@
 ---
+import { reports } from '../../lib/reports';
 import Story from '../../components/Story.astro';
 import Leak from '../../demos/Leak.astro';
 import LeakFinder from '../../demos/LeakFinder.astro';
@@ -7,22 +8,22 @@ import Layout from '../../layouts/Layout.astro';
 import { webApp } from '../../demos/web-app';
 
 const data = webApp({
-  name: 'lit-algo',
+  name: 'Leak and luck checks',
   path: '/tools/lit-algo/',
   description: 'Finds test rows that also appear in the training rows, and works out how often guessing would match the best score.',
 });
 ---
 
-<Layout title="lit-algo" description="Check whether a result is real, or luck, or a peek at the answers. Paste your training and test rows, or see how often guessing would do just as well." og="lit-algo" data={data}>
+<Layout title="Leak and luck checks" description="Check whether a result is real, or luck, or a peek at the answers. Paste your training and test rows, or see how often guessing would do just as well." og="lit-algo" data={data}>
   <div class="b">
     <div class="in g2">
       <div>
-        <h1 style="view-transition-name:t-lit-algo">lit-algo: is this result real?</h1>
-        <p class="sp"><a href="https://lit-algo-research-report.netlify.app/">Read the reports</a> · <a href="https://lit-algo.netlify.app/">Try the six studies</a></p>
-        <p class="lead">I rebuild published studies in code to see which ones hold up. Of 16 taken on so far, 1 looks promising, 10 are parked, most because I can’t tell yet, and 5 are dead: I’ve stopped working on them. Simple versions of my checks are on this page.</p>
-        <p><a href="/systems/lit-algo/">See how it’s built</a></p>
-        <p class="p" style="margin-top:14px">A model is a program that learns from examples. If some of the test slips into those examples, that’s called a leak. The model has seen the answers, so its score looks better than it should.</p>
+        <h1 style="view-transition-name:t-lit-algo">Leak and luck checks</h1>
+        <p class="lead">Lit Algo is a collection of 16 research reports. Search by topic or filter by verdict to see what held up and what didn’t.</p>
+        <p class="row sp"><a class="btn" href={reports}>Read the reports</a> <a class="btn o" href="/systems/lit-algo/">System design</a></p>
         <Story id="lit-algo" />
+        <h2 class="sp">Two separate examples</h2>
+        <p class="p" style="margin-top:14px">A model is a program that learns from examples. If some of the test slips into those examples, that’s called a leak. The model has seen the answers, so its score looks better than it should.</p>
       </div>
       <Leak />
     </div>

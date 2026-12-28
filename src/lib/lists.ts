@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { REVIEW } from './site';
+import { reports } from './reports';
 import sites from '../data/tool-sites.json';
 
 export interface ListItem {
@@ -17,7 +18,7 @@ export interface ListItem {
 }
 
 export const tools: ListItem[] = [
-  { kind: 'Research', title: 'lit-algo', href: sites['lit-algo'], text: 'Is a result real, or luck, or a peek at the answers? Check your own data.', badge: 'Its own site', system: 'lit-algo', story: 'lit-algo', morph: 'lit-algo' },
+  { kind: 'Research', title: 'Lit Algo', href: reports, text: 'Search 16 research reports by topic or verdict. Compare each paper’s claim with what I found.', badge: 'Its own site', system: 'lit-algo', story: 'lit-algo', morph: 'lit-algo' },
   { kind: 'AI', title: 'grind-house', href: sites['grind-house'], text: 'Browse recent jobs and compare a listing or your own description with your résumé. Qwen runs in this tab.', badge: 'Its own site', system: 'grind-house', story: 'grind-house', morph: 'grind-house' },
   { kind: 'Language', title: 'Thai typo fixer', href: '/research/thai-query-correction/', text: 'Mistype a Thai word and see which corrections come back.', badge: 'Works now', system: 'thai-typo-fixer', story: 'thai', morph: 'thai' },
   { kind: 'Search', title: 'Is my AI result real?', href: '/tools/#aeo', text: 'How many AI answers to check before you believe a change.', badge: 'Works now', system: 'ai-result', story: 'aeo' },

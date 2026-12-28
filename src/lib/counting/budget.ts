@@ -23,7 +23,7 @@ export const TOOL_KB = { studies: 134, jobs: 2364 };
 export function combinedBudget(visits: number): string {
   const calls = visits * (VISIT.calls + 2);
   const traffic = visits * (VISIT.KB + TOOL_KB.studies + TOOL_KB.jobs) / 1e6;
-  return `If each visitor also runs lit-algo and grind-house once, that’s ${calls.toLocaleString('en')} of ${PLAN.edgeCalls.toLocaleString('en')} calls and about ${traffic.toLocaleString('en', { maximumFractionDigits: 1 })} of ${PLAN.trafficGB} GB across all three sites.`;
+  return `If each visitor also runs the older study checker and grind-house once, that’s ${calls.toLocaleString('en')} of ${PLAN.edgeCalls.toLocaleString('en')} calls and about ${traffic.toLocaleString('en', { maximumFractionDigits: 1 })} of ${PLAN.trafficGB} GB across all three sites.`;
 }
 
 /** The small AI model on the grind-house page, and the GitHub file it needs. */

@@ -20,8 +20,8 @@
     "picture": "sliders"
   },
   "lit-algo": {
-    "title": "lit-algo: is this result real?",
-    "line": "Or luck, or a peek at the answers? Check it on your own data.",
+    "title": "Leak and luck checks",
+    "line": "Look for repeated rows and see how often a guess would match a score.",
     "picture": "leak"
   },
   "grind-house": {
@@ -60,8 +60,8 @@
     "picture": "bundles"
   },
   "system-lit-algo": {
-    "title": "lit-algo",
-    "line": "System design: how it works today and what would change as it grows.",
+    "title": "Lit Algo",
+    "line": "How the report viewer filters papers in your browser.",
     "picture": "leak"
   },
   "system-grind-house": {

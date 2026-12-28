@@ -49,7 +49,7 @@ export default {
     {
       id: 'files', in: 'both', at: [0, 1], title: 'Site files', sub: 'Plain files, built once',
       later: { sub: 'A bigger traffic allowance' },
-      does: 'Every page is a finished file. The slider assumes each visitor also opens lit-algo and grind-house and runs each once, with nothing saved from last time.',
+      does: 'Every page is a finished file. The slider assumes each visitor also runs the older study checker and grind-house once, with nothing saved from last time.',
       why: `All three sites share the same allowance. I’d buy more traffic first, before about ${n(Math.floor((C.plan.trafficGB * 1e6) / kb))} visits a month.`,
       stops: 'Pages stop loading. The next test visit can report the outage.',
       files: ['astro.config.mjs', 'netlify.toml', 'src/lib/counting/budget.ts'],

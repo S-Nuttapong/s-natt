@@ -3,8 +3,8 @@
     "now":[[null,"page"],["files","form","stats","count"],[null,"store","totals","night"],["visit",null]],
     "later":[[null,"page2"],["files","inbox","count","stats"],["log",null,"roll","hours"],["visit","alarm"]]},
   "lit-algo":{
-    "now":[["site",null],["paste","luck","read","index","report","match"]],
-    "later":[["site","luck","pick","stream","piles","marks","match2","report"]]},
+    "now":[["list","filter","paper","matches"]],
+    "later":[["search","lookup","paper","page"]]},
   "grind-house":{
     "now":[["site",null],[null,"host"],["split",null,"qwen","cache","check","result"]],
     "later":[["qwen","check","split","result"],["door","answers","queue","check2","exam","gpu"]]},
