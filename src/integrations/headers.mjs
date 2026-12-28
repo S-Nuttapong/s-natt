@@ -1,6 +1,5 @@
 import { readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import sites from '../data/tool-sites.json' with { type: 'json' };
 
 /**
  * Writes `_headers` for Netlify after the build.
@@ -73,13 +72,6 @@ export default function headers() {
           out.push('');
         }
         await writeFile(join(dir.pathname, '_headers'), out.join('\n'));
-        const redirects = [];
-        for (const [name, origin] of Object.entries(sites)) {
-          if (!origin) continue; // Keep the local tool until its replacement has passed.
-          if (!/^https:\/\/[a-z0-9-]+\.netlify\.app$/.test(origin)) throw new Error(`Invalid site for ${name}`);
-          redirects.push(`/tools/${name}/ ${origin}/ 302!`);
-        }
-        if (redirects.length) await writeFile(join(dir.pathname, '_redirects'), redirects.join('\n') + '\n');
         logger.info(`_headers written for ${pages.length} pages`);
       },
     },

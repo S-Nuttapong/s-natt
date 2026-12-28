@@ -19,7 +19,7 @@ export const VISIT = { pages: 3, calls: 3, KB: 107 };
 
 // Cold files, including the model worker but not externally hosted weights.
 // Sum each build's individually gzipped files, rounded up to the next KB.
-const TOOL_KB = { studies: 134, jobs: 2241 };
+const TOOL_KB = { studies: 134, jobs: 2364 };
 export function combinedBudget(visits: number): string {
   const calls = visits * (VISIT.calls + 2);
   const traffic = visits * (VISIT.KB + TOOL_KB.studies + TOOL_KB.jobs) / 1e6;

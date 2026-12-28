@@ -16,8 +16,8 @@ export interface ListItem {
 }
 
 export const tools: ListItem[] = [
-  { kind: 'Research', title: 'lit-algo', href: sites['lit-algo'] || '/tools/lit-algo/', text: 'Is a result real, or luck, or a peek at the answers? Check your own data.', badge: sites['lit-algo'] ? 'Its own site' : 'Works now', story: 'lit-algo', morph: 'lit-algo' },
-  { kind: 'AI', title: 'grind-house', href: sites['grind-house'] || '/tools/grind-house/', text: sites['grind-house'] ? 'Rank job posts against a profile. See the line behind each match and what’s missing.' : 'A small AI in your browser checks a request against what you have, one point at a time.', badge: sites['grind-house'] ? 'Its own site' : 'Use a computer', story: 'grind-house', morph: 'grind-house' },
+  { kind: 'Research', title: 'lit-algo', href: 'https://lit-algo-research-report.netlify.app/', text: 'Read the research reports, then check a result of your own.', badge: 'Its own site', story: 'lit-algo', morph: 'lit-algo' },
+  { kind: 'AI', title: 'grind-house', href: sites['grind-house'], text: 'Browse recent jobs and compare a listing or your own description with your résumé. Qwen runs in this tab.', badge: 'Its own site', story: 'grind-house', morph: 'grind-house' },
   { kind: 'Language', title: 'Thai typo fixer', href: '/research/thai-query-correction/', text: 'Mistype a Thai word and see which corrections come back.', badge: 'Works now', story: 'thai', morph: 'thai' },
   { kind: 'Search', title: 'Is my AI result real?', href: '/tools/#aeo', text: 'How many AI answers to check before you believe a change.', badge: 'Works now', story: 'aeo' },
   { kind: 'Agents', title: 'Work sorter', href: '/work/agent-triage/', text: 'Sort made-up tasks by rule, and see which ones reach the AI agent.', badge: 'Works now', story: 'sorter', morph: 'triage' },
