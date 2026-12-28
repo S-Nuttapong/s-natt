@@ -1,0 +1,19 @@
+{
+  "this-site":{
+    "now":[[null,"page"],["files","form","stats","count"],[null,"store","totals","night"],["visit",null]],
+    "later":[[null,"page2"],["files","inbox","count","stats"],["log",null,"roll","hours"],["visit","alarm"]]},
+  "lit-algo":{
+    "now":[["site",null],["paste","luck","read","index","report","match"]],
+    "later":[["site","luck","pick","stream","piles","marks","match2","report"]]},
+  "grind-house":{
+    "now":[["site",null],[null,"host"],["split",null,"qwen","cache","check","result"]],
+    "later":[["qwen","check","split","result"],["door","answers","queue","check2","exam","gpu"]]},
+  "thai-typo-fixer":{
+    "now":[["box","tidy","rank","scan"],["open",null,"build","list"]],
+    "later":[["tidy","box","common","rank"],["seen","order","lookup","picks","exam","nightly"]]},
+  "ai-result":{
+    "now":[["boxes","hand"],["size","say","guard","luck"]],
+    "later":[["ask","moved"],["plan","test","queue","mention","askers","raw"],["ai",null]]},
+  "work-sorter":{
+    "now":[["make","why","rules","person","script","agent"]],
+    "later":[["arrive",null],["group","done","script","tests","rules","agents","people","record"]]}}

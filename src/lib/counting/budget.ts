@@ -15,11 +15,11 @@ export const TOTAL_CALLS = 180;
  * The heaviest three-page visit, leaving out the 2023 slides, before a tool is used, with nothing saved from last time.
  * Measured with `node scripts/visit/measure.mjs <address of a build>`. Run it again when pages change a lot.
  */
-export const VISIT = { pages: 3, calls: 3, KB: 107 };
+export const VISIT = { pages: 3, calls: 3, KB: 110 };
 
 // Cold files, including the model worker but not externally hosted weights.
 // Sum each build's individually gzipped files, rounded up to the next KB.
-const TOOL_KB = { studies: 134, jobs: 2364 };
+export const TOOL_KB = { studies: 134, jobs: 2364 };
 export function combinedBudget(visits: number): string {
   const calls = visits * (VISIT.calls + 2);
   const traffic = visits * (VISIT.KB + TOOL_KB.studies + TOOL_KB.jobs) / 1e6;

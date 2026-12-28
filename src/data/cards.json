@@ -58,5 +58,35 @@
     "title": "Web performance in UI framework era",
     "line": "National Coding Day, 2023. 25 slides that are also a web app.",
     "picture": "bundles"
+  },
+  "system-lit-algo": {
+    "title": "lit-algo",
+    "line": "System design: how it works today and what would change as it grows.",
+    "picture": "leak"
+  },
+  "system-grind-house": {
+    "title": "grind-house",
+    "line": "System design: how it works today and what would change as it grows.",
+    "picture": "lines"
+  },
+  "system-thai-typo-fixer": {
+    "title": "Thai typo fixer",
+    "line": "System design: how it works today and what would change as it grows.",
+    "picture": "thai"
+  },
+  "system-ai-result": {
+    "title": "Is my AI result real?",
+    "line": "System design: how it works today and what would change as it grows.",
+    "picture": "sliders"
+  },
+  "system-work-sorter": {
+    "title": "Work sorter",
+    "line": "System design: how it works today and what would change as it grows.",
+    "picture": "gate"
+  },
+  "system-this-site": {
+    "title": "This site",
+    "line": "System design: how it works today and what would change as it grows.",
+    "picture": "pulse"
   }
 }

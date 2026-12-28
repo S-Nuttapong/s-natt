@@ -43,6 +43,9 @@ export function nextSeed(seed: number): number {
   return seed;
 }
 
+export const FIXED_SHARE = 0.9;
+export const BREAKS_FROM = 0.72;
+
 /** Nine invented packages. About half need only a version bump. */
 export function batch(seed: number): Package[] {
   const u = rng(seed);
@@ -51,6 +54,6 @@ export function batch(seed: number): Package[] {
     .slice(0, 9)
     .map(({ name }) => {
       const x = u();
-      return { name, fixed: x < 0.9, nested: x >= 0.5 && x < 0.72, breaks: x >= 0.72 && x < 0.9 };
+      return { name, fixed: x < FIXED_SHARE, nested: x >= 0.5 && x < BREAKS_FROM, breaks: x >= BREAKS_FROM && x < FIXED_SHARE };
     });
 }

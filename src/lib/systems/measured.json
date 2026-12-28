@@ -1,0 +1,25 @@
+{
+  "thaiNsPerWord": 944.36,
+  "thaiWords": 23616,
+  "date": "2026-12-28",
+  "computer": "Apple M2 Max, macOS",
+  "browser": "Chromium 161.0.8219.4",
+  "inputs": "200 hand-entered Thai typos; same order at each CPU rate",
+  "method": "One validation pass, then suggest only. Mean per list entry includes length skips.",
+  "runs": [
+    {
+      "rate": 1,
+      "results": 504,
+      "totalMs": 1078.5,
+      "msPerQuery": 5.3925,
+      "nsPerWord": 228.341
+    },
+    {
+      "rate": 4,
+      "results": 504,
+      "totalMs": 4460.4,
+      "msPerQuery": 22.302,
+      "nsPerWord": 944.36
+    }
+  ]
+}

@@ -10,17 +10,19 @@ export interface ListItem {
   badge: string;
   /** Story id, shown closed under the item. */
   story?: string;
+  system?: string;
   /** Carries the title across to the page it opens. */
   morph?: string;
   draft?: boolean;
 }
 
 export const tools: ListItem[] = [
-  { kind: 'Research', title: 'lit-algo', href: 'https://lit-algo-research-report.netlify.app/', text: 'Read the research reports, then check a result of your own.', badge: 'Its own site', story: 'lit-algo', morph: 'lit-algo' },
-  { kind: 'AI', title: 'grind-house', href: sites['grind-house'], text: 'Browse recent jobs and compare a listing or your own description with your résumé. Qwen runs in this tab.', badge: 'Its own site', story: 'grind-house', morph: 'grind-house' },
-  { kind: 'Language', title: 'Thai typo fixer', href: '/research/thai-query-correction/', text: 'Mistype a Thai word and see which corrections come back.', badge: 'Works now', story: 'thai', morph: 'thai' },
-  { kind: 'Search', title: 'Is my AI result real?', href: '/tools/#aeo', text: 'How many AI answers to check before you believe a change.', badge: 'Works now', story: 'aeo' },
-  { kind: 'Agents', title: 'Work sorter', href: '/work/agent-triage/', text: 'Sort made-up tasks by rule, and see which ones reach the AI agent.', badge: 'Works now', story: 'sorter', morph: 'triage' },
+  { kind: 'Research', title: 'lit-algo', href: sites['lit-algo'], text: 'Is a result real, or luck, or a peek at the answers? Check your own data.', badge: 'Its own site', system: 'lit-algo', story: 'lit-algo', morph: 'lit-algo' },
+  { kind: 'AI', title: 'grind-house', href: sites['grind-house'], text: 'Browse recent jobs and compare a listing or your own description with your résumé. Qwen runs in this tab.', badge: 'Its own site', system: 'grind-house', story: 'grind-house', morph: 'grind-house' },
+  { kind: 'Language', title: 'Thai typo fixer', href: '/research/thai-query-correction/', text: 'Mistype a Thai word and see which corrections come back.', badge: 'Works now', system: 'thai-typo-fixer', story: 'thai', morph: 'thai' },
+  { kind: 'Search', title: 'Is my AI result real?', href: '/tools/#aeo', text: 'How many AI answers to check before you believe a change.', badge: 'Works now', system: 'ai-result', story: 'aeo' },
+  { kind: 'Agents', title: 'Work sorter', href: '/work/agent-triage/', text: 'Sort made-up tasks by rule, and see which ones reach the AI agent.', badge: 'Works now', system: 'work-sorter', story: 'sorter', morph: 'triage' },
+  { kind: 'This site', title: 'This site, watched live', href: '/live/', text: 'Counts what gets used without knowing who used it. See the numbers.', badge: 'Works now', system: 'this-site' },
 ];
 
 const elsewhere: ListItem[] = [

@@ -15,9 +15,13 @@ const { items } = Astro.props;
         <span class="m">{i.kind}</span>
         <div>
           <h3>
-            <a href={i.href} style={i.morph ? `view-transition-name:t-${i.morph}` : undefined}>{i.title}</a>
+            {i.system ? i.title : <a href={i.href} style={i.morph ? `view-transition-name:t-${i.morph}` : undefined}>{i.title}</a>}
           </h3>
           <p class="m">{i.text}</p>
+          {i.system && <p class="row two">
+            <a class="btn" href={i.href} style={i.morph ? `view-transition-name:t-${i.morph}` : undefined}>Demo<span class="sr"> of {i.title}</span></a>
+            <a class="btn o" href={`/systems/${i.system}/`}>System design<span class="sr"> of {i.title}</span></a>
+          </p>}
           {i.draft && <p class="draft">Not reviewed yet</p>}
           {i.story && <Story id={i.story} about={i.title} />}
         </div>
@@ -26,3 +30,7 @@ const { items } = Astro.props;
     ))
   }
 </ul>
+<style>
+  .two { margin-top: 14px; gap: 10px; }
+  .two .btn { padding: 9px 18px; }
+</style>

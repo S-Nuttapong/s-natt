@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import System from '../../components/System.astro';
+import { SYSTEMS } from '../../lib/systems';
+import type { Drawing } from '../../lib/systems/types';
+import type cards from '../../data/cards.json';
+
+export function getStaticPaths() {
+  return SYSTEMS.map(system => ({params: {slug: system.slug}, props: {system}}));
+}
+interface Props { system: Drawing }
+const { system } = Astro.props;
+const og = `system-${system.slug}` as keyof typeof cards;
+---
+<Layout title={`${system.title}: system design`} description={system.line} og={og}>
+  <div class="b">
+    <div class="in">
+      <p class="crumb"><a href="/tools/">All tools</a></p>
+      <h1>{system.title}</h1>
+      <p class="lead">{system.line}</p>
+      <p class="row two"><a class="btn" href={system.demo}>Open the demo</a></p>
+      <System system={system} />
+    </div>
+  </div>
+</Layout>
+<style>
+  .crumb { margin-bottom: 14px; }
+  .two { margin-top: 14px; }
+  .two .btn { padding: 9px 18px; }
+</style>

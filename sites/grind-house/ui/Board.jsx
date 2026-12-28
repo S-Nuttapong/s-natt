@@ -247,7 +247,7 @@ function Board() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-1">
             <h1 className="text-2xl font-semibold tracking-tight">Find your next role</h1>
-            <p className="text-sm text-muted-foreground">Browse jobs from <a className="text-primary underline" href="https://remoteok.com/" rel="noreferrer">Remote OK</a>. Add a résumé to check any job with Qwen in this tab.</p>
+            <p className="text-sm text-muted-foreground">Browse jobs from <a className="text-primary underline" href="https://remoteok.com/" rel="noreferrer">Remote OK</a>. Add a résumé to check any job with Qwen in this tab. <a className="text-primary underline" href="https://s-natt.dev/systems/grind-house/">System design</a></p>
             <p className="text-xs text-muted-foreground max-sm:min-h-8">{listing.meta ? `Snapshot ${listing.meta.refreshed} UTC · newest posting ${listing.meta.latest} · refreshed manually · listings expire here after 14 days.` : 'Loading the latest snapshot…'}</p>
           </div>
           <div className="flex flex-wrap gap-2">

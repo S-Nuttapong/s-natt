@@ -120,6 +120,12 @@ const PAGES = {
   '/tools/grind-house/': async (page) => need(await page.locator('main button:visible, main a.btn:visible').count(), 'the grind-house page has no button to press'),
   '/research/thai-query-correction/': (page) => runDemos(page, ['thai']),
   '/work/agent-triage/': (page) => runDemos(page, ['triage']),
+  '/systems/this-site/': async (page) => {
+    await page.locator('.sys .next').click();
+    need(await page.locator('.sys .steps-list:visible [aria-current="step"]').count() === 1, 'the drawing did not advance');
+    await page.locator('.sys .switch [value="later"]').check();
+    need(await page.locator('.sys .aim[data-mode="later"]').isVisible(), 'the plan did not open');
+  },
   '/live/': (page) => until('the live numbers didn’t load', async () => !/getting the numbers|didn’t load/i.test(await page.locator('#frame').innerText())),
 };
 
