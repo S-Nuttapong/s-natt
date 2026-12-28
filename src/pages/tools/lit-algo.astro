@@ -1,0 +1,44 @@
+---
+import Story from '../../components/Story.astro';
+import Leak from '../../demos/Leak.astro';
+import LeakFinder from '../../demos/LeakFinder.astro';
+import LuckCheck from '../../demos/LuckCheck.astro';
+import Layout from '../../layouts/Layout.astro';
+import { webApp } from '../../demos/web-app';
+
+const data = webApp({
+  name: 'lit-algo',
+  path: '/tools/lit-algo/',
+  description: 'Finds test rows that also appear in the training rows, and works out how often guessing would match the best score.',
+});
+---
+
+<Layout title="lit-algo: is this result real?" description="Check whether a result is real, or luck, or a peek at the answers. Paste your training and test rows, or see how often guessing would do just as well." og="lit-algo" data={data}>
+  <div class="b">
+    <div class="in g2">
+      <div>
+        <h1 style="view-transition-name:t-lit-algo">lit-algo: is this result real?</h1>
+        <p class="lead">I rebuild published studies in code to see which ones hold up. Of 16 taken on so far, 1 looks promising, 10 are parked, most because I can’t tell yet, and 5 are dead: I’ve stopped working on them. Simple versions of my checks are on this page.</p>
+        <p class="p" style="margin-top:14px">A model is a program that learns from examples. If some of the test slips into those examples, that’s called a leak. The model has seen the answers, so its score looks better than it should.</p>
+        <Story id="lit-algo" />
+      </div>
+      <Leak />
+    </div>
+  </div>
+  <section class="b pale" id="leak-finder" aria-labelledby="leak-title">
+    <div class="in">
+      <h2 id="leak-title">Leak finder</h2>
+      <p class="lead">Training rows are the examples your model learned from. Test rows are the ones you scored it on. Paste them here to find the ones that appear in both.</p>
+      <LeakFinder />
+    </div>
+  </section>
+  <section class="b hot" id="luck-check" aria-labelledby="luck-title">
+    <div class="in g2">
+      <div>
+        <h2 id="luck-title">Luck check</h2>
+        <p class="lead">You tried many models and kept the best. How often would guessing do just as well?</p>
+      </div>
+      <LuckCheck />
+    </div>
+  </section>
+</Layout>

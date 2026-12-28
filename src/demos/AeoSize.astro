@@ -1,0 +1,27 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { MAX_ANSWERS } from '../lib/maths/aeo';
+import { aeoSize } from './aeo-size';
+
+const [NOW, HOPED, ANSWERS] = [20, 25, 50];
+const r = aeoSize(NOW, HOPED, ANSWERS);
+---
+
+<div data-demo="aeo-size">
+  <Still />
+  <div class="g3">
+    <div><label for="aeo-now">Today’s rate, %</label><input id="aeo-now" type="number" inputmode="decimal" value={NOW} min="0" max="99.9" step="any" aria-describedby="aeo-help" autocomplete="off" /></div>
+    <div><label for="aeo-hoped">Rate you hope for, %</label><input id="aeo-hoped" type="number" inputmode="decimal" value={HOPED} min="0" max="100" step="any" aria-describedby="aeo-help" autocomplete="off" /></div>
+    <div><label for="aeo-have">Answers each time</label><input id="aeo-have" type="number" inputmode="numeric" value={ANSWERS} min="1" max={MAX_ANSWERS} aria-describedby="aeo-help" autocomplete="off" /></div>
+  </div>
+  <p class="big sp" data-big>{r.big}</p>
+  <p class="hold" style="margin-top:12px;--n:6;--l:4;--s:3;--m:7" id="aeo-help" data-text>{r.text}</p>
+  <p class="cap">Check something you left alone on the same days too. If it rose as well, your change may not be the reason. This assumes the answers don’t affect each other, and accepts a false alarm one time in twenty.</p>
+  <p class="sr" role="status"></p>
+</div>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './aeo-size';
+  mountAll('aeo-size', mount);
+</script>

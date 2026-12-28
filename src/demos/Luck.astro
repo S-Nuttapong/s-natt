@@ -1,0 +1,24 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { number } from '../lib/dom';
+import { guessers, TRIES } from '../lib/maths/luck';
+
+const START = 2;
+const tries = TRIES[START];
+const best = Math.max(...guessers().slice(0, tries));
+---
+
+<div class="demo" data-demo="luck">
+  <Still />
+  <label for="luck-tries">Models tried: <span>{number(tries)}</span></label>
+  <input type="range" id="luck-tries" min="0" max={TRIES.length - 1} step="1" value={START} aria-valuetext={`${number(tries)} models`} autocomplete="off" />
+  <p class="big">{best}%</p>
+  <p class="cap">Best score on a 100-question test when every model is guessing. Simulated.</p>
+  <p class="sr" role="status"></p>
+</div>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './luck';
+  mountAll('luck', mount);
+</script>

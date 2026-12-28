@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><title>Tree-shakeable modules (slide 24 of 25)</title><meta name="description" content="A talk by San Saelek at National Coding Day, Bangkok, February 2023. 25 slides that are also a web app."><link rel="canonical" href="https://s-natt.dev/national-coding-day/24/"><meta property="og:type" content="website"><meta property="og:title" content="Tree-shakeable modules (slide 24 of 25)"><meta property="og:description" content="A talk by San Saelek at National Coding Day, Bangkok, February 2023. 25 slides that are also a web app."><meta property="og:url" content="https://s-natt.dev/national-coding-day/24/"><meta property="og:image" content="https://s-natt.dev/og/talk.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The title of the talk beside two blocks of dots, one big and one small"><meta name="twitter:card" content="summary_large_image">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/_astro/index.a64c5d98.css" />
+<link rel="stylesheet" href="/_astro/24.47945653.css" />
+<link rel="stylesheet" href="/_astro/index.263ef0cc.css" /></head>
+  <body>
+    <div class="w-screen h-screen bg-black flex flex-col justify-between px-20 py-5 ">
+      <div>
+        <div>
+              <h1 class="text-7xl text-white">Tree-shakeable modules</h1>
+              <h2 class="w-full text-5xl text-white text-left">Codegen</h2>
+            </div>
+      </div>
+
+      
+      <style>astro-island,astro-slot{display:contents}</style><script>(self.Astro=self.Astro||{}).only=t=>{(async()=>await(await t())())()},window.dispatchEvent(new Event("astro:only"));var l;{const c={0:t=>t,1:t=>JSON.parse(t,o),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(JSON.parse(t,o)),5:t=>new Set(JSON.parse(t,o)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(JSON.parse(t)),9:t=>new Uint16Array(JSON.parse(t)),10:t=>new Uint32Array(JSON.parse(t))},o=(t,s)=>{if(t===""||!Array.isArray(s))return s;const[e,n]=s;return e in c?c[e](n):void 0};customElements.get("astro-island")||customElements.define("astro-island",(l=class extends HTMLElement{constructor(){super(...arguments);this.hydrate=()=>{if(!this.hydrator||this.parentElement&&this.parentElement.closest("astro-island[ssr]"))return;const s=this.querySelectorAll("astro-slot"),e={},n=this.querySelectorAll("template[data-astro-template]");for(const r of n){const i=r.closest(this.tagName);!i||!i.isSameNode(this)||(e[r.getAttribute("data-astro-template")||"default"]=r.innerHTML,r.remove())}for(const r of s){const i=r.closest(this.tagName);!i||!i.isSameNode(this)||(e[r.getAttribute("name")||"default"]=r.innerHTML)}const a=this.hasAttribute("props")?JSON.parse(this.getAttribute("props"),o):{};this.hydrator(this)(this.Component,a,e,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),window.removeEventListener("astro:hydrate",this.hydrate),window.dispatchEvent(new CustomEvent("astro:hydrate"))}}connectedCallback(){!this.hasAttribute("await-children")||this.firstChild?this.childrenConnectedCallback():new MutationObserver((s,e)=>{e.disconnect(),this.childrenConnectedCallback()}).observe(this,{childList:!0})}async childrenConnectedCallback(){window.addEventListener("astro:hydrate",this.hydrate);let s=this.getAttribute("before-hydration-url");s&&await import(s),this.start()}start(){const s=JSON.parse(this.getAttribute("opts")),e=this.getAttribute("client");if(Astro[e]===void 0){window.addEventListener(`astro:${e}`,()=>this.start(),{once:!0});return}Astro[e](async()=>{const n=this.getAttribute("renderer-url"),[a,{default:r}]=await Promise.all([import(this.getAttribute("component-url")),n?import(n):()=>()=>{}]),i=this.getAttribute("component-export")||"default";if(!i.includes("."))this.Component=a[i];else{this.Component=a;for(const d of i.split("."))this.Component=this.Component[d]}return this.hydrator=r,this.hydrate},s,this)}attributeChangedCallback(){this.hydrator&&this.hydrate()}},l.observedAttributes=["props"],l))}</script><div class="flex flex-col w-full h-full justify-center overflow-hidden relative">
+    <div class="flex w-full h-full justify-end items-start">
+      <astro-island uid="2kqb3r" component-url="/_astro/HowItWorks.17df7017.js" component-export="HowItWorks" renderer-url="/_astro/client.e152ac8f.js" props="{&quot;instruction&quot;:[0,{&quot;title&quot;:[0,&quot;This case study compares the product page&#39;s bundle shipped to browser between unmodular codegen, aka the dumping ground and modular codegen, observe the difference by following the steps below.&quot;],&quot;steps&quot;:[1,&quot;[[0,\&quot;wire \\\&quot;generate.tsx\\\&quot; to product page box by click the  handle (the vertical teal bar)\&quot;],[0,\&quot;Observe how much bundle size shipped to the browser in kb at the top of the product page box\&quot;],[0,\&quot;Unwire the \\\&quot;generate.tsx\\\&quot; and product page by pressing the \\\&quot;deleting\\\&quot; on keyboard\&quot;],[0,\&quot;Wire \\\&quot;generate.tsx\\\&quot; to the left of \\\&quot;mod-gen\\\&quot;, and wire the \\\&quot;index.ts\\\&quot; to the product page box\&quot;],[0,\&quot;Observe how much bundle size shipped to the browser in kb at the top of the product page box\&quot;],[0,\&quot;You may notice that the bundle size is now shipped 100 times less than the first way, that&#39;s because bundler now can statically analyze which export is being used\&quot;]]&quot;]}]}" ssr="" client="only" opts="{&quot;name&quot;:&quot;HowItWorks&quot;,&quot;value&quot;:true}"></astro-island>
+    </div>
+    <astro-island uid="1vuImK" component-url="/_astro/CodegenFlowChart.f2ab6b27.js" component-export="default" renderer-url="/_astro/client.e152ac8f.js" props="{}" ssr="" client="only" opts="{&quot;name&quot;:&quot;CodegenFlowChart&quot;,&quot;value&quot;:true}"></astro-island>
+  </div>
+      
+      <nav class="flex justify-center mt-4">
+        <div class="flex gap-2">
+          <a href="/national-coding-day/23" class="text-white ">
+            <svg viewBox="0 0 16 16" class="text-gray-500 fill-current w-20 hover:text-gray-50" astro-icon="charm:chevron-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.25 3.75 5.75 8l4.5 4.25"/></svg>
+          </a>
+          <a href="/national-coding-day/25" class="text-white ">
+            <svg viewBox="0 0 16 16" class="text-gray-500 fill-current w-20 hover:text-gray-50" astro-icon="charm:chevron-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.75 12.25 10.25 8l-4.5-4.25"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </body></html>

@@ -1,0 +1,1 @@
+import{j as e}from"./jsx-runtime.946c0149.js";import"./index.ba55fcf9.js";const i=({children:l=null})=>e.jsxs("div",{className:"w-full h-[32rem] flex flex-col p-4 border-2 border-white",children:[e.jsx("div",{className:"text-white text-3xl",children:"You may also like"}),e.jsx("div",{className:"flex justify-center",children:l})]});export{i as YouMayLikeSection};

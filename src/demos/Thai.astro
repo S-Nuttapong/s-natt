@@ -1,0 +1,73 @@
+---
+import { readFileSync } from 'node:fs';
+import './demos.css';
+import Still from './Still.astro';
+import { number } from '../lib/dom';
+import { EXAMPLES, readWords } from '../lib/maths/thai';
+import { answer } from './thai';
+
+const words = readWords(readFileSync('public/data/thai-words.txt', 'utf8'));
+const total = number(words.length);
+// Its answer has four words in it, so the ranking shows from the start.
+const first = EXAMPLES[1] ?? '';
+---
+
+<div data-demo="thai">
+  <Still />
+  <label for="thai-word">Type a Thai word with a mistake in it</label>
+  <input id="thai-word" value={first} lang="th" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" />
+  <div class="row tries">
+    {EXAMPLES.map((w) => <button type="button" class="o" lang="th">{w}</button>)}
+  </div>
+  <div class="room">
+    <ul class="cand" lang="th" set:html={answer(first, words).html} />
+    <p class="cap">
+      Compares your word with every word on the list and shows up to four within two typing mistakes, or one for a very short word. Business words win a tie.
+    </p>
+    <p class="cap hold" style="--n:1;--m:2" data-list>Looked through {total} words. The list itself loads when you use this.</p>
+    <p class="cap">
+      Words from <a href="https://github.com/PyThaiNLP/pythainlp">PyThaiNLP</a>, shared under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. <a href="/data/thai-words-source.txt">What I kept</a>
+    </p>
+  </div>
+  <p class="sr" role="status"></p>
+</div>
+<style>
+  .tries {
+    margin: 12px 0 20px;
+  }
+  /* Fixed columns, so the buttons don't wrap differently once the Thai font arrives. */
+  @media (max-width: 480px) {
+    .tries {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .tries button {
+      padding: 8px 2px;
+    }
+  }
+  @media (max-width: 379px) {
+    .tries {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  /* Room for four suggestions and the notes, so the page below stays put while someone types. */
+  .room {
+    min-height: calc(4 * 46.4px + 135px);
+  }
+  @media (max-width: 600px), (min-width: 821px) and (max-width: 1099px) {
+    .room {
+      min-height: calc(4 * 46.4px + 184px);
+    }
+  }
+  @media (max-width: 420px) {
+    .room {
+      min-height: calc(4 * 46.4px + 234px);
+    }
+  }
+</style>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './thai';
+  mountAll('thai', mount);
+</script>

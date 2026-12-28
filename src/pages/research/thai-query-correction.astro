@@ -1,0 +1,52 @@
+---
+import Thai from '../../demos/Thai.astro';
+import buttonFont from '../../assets/fonts/bai-jamjuree-thai-600-normal.woff2?url';
+import wordFont from '../../assets/fonts/anuphan-thai-400-normal.woff2?url';
+import { paper, paperData } from '../../components/pages/paper';
+import Story from '../../components/Story.astro';
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Fixing typos in Thai search" description="Mistype a Thai word, see which corrections come back, and read what our paper found about fixing typos in business search." og="thai" type="article" data={paperData}>
+  {/* The Thai letters arrive early, so the example buttons don’t rewrap. */}
+  {[buttonFont, wordFont].map((href) => <link slot="head" rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+  <div class="b">
+    <div class="in g2">
+      <div>
+        <h1 style="view-transition-name:t-thai">Fixing typos in Thai search</h1>
+        <p class="lead">Thai is written without spaces between words, so one wrong character can hide the word you meant. We tested which kinds of correction help in a business search.</p>
+        <Story id="thai" />
+      </div>
+      <Thai />
+    </div>
+  </div>
+  <div class="b hot">
+    <div class="in">
+      <h2>What we found</h2>
+      <div class="g3 sp">
+        <div>
+          <h3>Sound-alike fixes barely helped</h3>
+          <p>In a business setting, mixing up words that sound the same was less of a problem. So fixing those did little or nothing for the search.</p>
+        </div>
+        <div>
+          <h3>Rough matching can hurt</h3>
+          <p>Methods that only estimate the closest word can make search much worse. Matching parts of the word against a full dictionary is the better choice. The demo above checks every word on its list.</p>
+        </div>
+        <div>
+          <h3>Putting the best suggestions first helped</h3>
+          <p>We added a step that takes suggestions from several correctors and sorts them again, best first. Search got better in several of the setups we tried.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="b">
+    <div class="in g2">
+      <h2>Read the paper</h2>
+      <div class="p">
+        <h3>{paper.title}</h3>
+        <p>P. Kittiworapanya, <b>N. Saelek</b>, A. Lertpiya, T. Chalothorn. iSAI-NLP 2020.</p>
+        <p>It’s at <a href={paper.doi}>IEEE</a>, <a href={paper.researchGate}>ResearchGate</a> and <a href={paper.semanticScholar}>Semantic Scholar</a>.</p>
+      </div>
+    </div>
+  </div>
+</Layout>

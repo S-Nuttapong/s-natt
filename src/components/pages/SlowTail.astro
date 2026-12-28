@@ -1,0 +1,143 @@
+---
+// How slow visits hide in an average: simulated page loads with a slider for the percentile.
+import { at, average, BARS, beyond, END, heights, LOADS, PERCENTILES } from './loads';
+
+const START = 90;
+const values = PERCENTILES.map((p) => Number(at(p).toFixed(3)));
+const start = values[PERCENTILES.indexOf(START)] ?? 0;
+const s = (n: number) => `${n.toFixed(1)} s`;
+const ticks = Array.from({ length: Math.floor(END) }, (_, i) => i + 1);
+const table = [50, 75, 90, 95, 99];
+---
+
+<section id="percentile" aria-label="How slow visits hide in an average" data-tail={JSON.stringify(values)} data-end={END}>
+  <div class="b" style="padding-top:0;padding-bottom:0">
+    <div class="in">
+      <div class="ctl">
+        <div class="needs-js">
+          <label for="pc">Drag to a percentile</label>
+          <input type="range" id="pc" min="50" max="99.5" step=".5" value={START} autocomplete="off" aria-valuetext={`P${START}: ${start.toFixed(1)} seconds`} />
+        </div>
+        <div class="big" id="pv">P{START}: {s(start)}</div>
+      </div>
+      <p class="cap" style="margin:0 0 20px">
+        {LOADS.toLocaleString('en')} simulated page loads. A taller bar means more of them. Heights use a square-root scale so the rare ones stay visible.
+      </p>
+    </div>
+  </div>
+  <div class="chart" role="img" aria-label={`Bar chart of simulated page load times. Most take under 2 seconds. A long tail reaches past ${Math.floor(END)}. The numbers are written out below.`}>
+    <p class="avg" style={`--x:${((average / END) * 100).toFixed(2)}%`}><span>Average, {s(average)}</span></p>
+    <div class="hist" id="hist">
+      {heights.map((h, i) => <i class:list={{ x: ((i + 1) / BARS) * END > start }} style={`height:${h.toFixed(1)}%`} />)}
+    </div>
+  </div>
+  <div class="hot">
+    <div class="axis" aria-hidden="true">
+      {ticks.map((t) => <span style={`left:${((t / END) * 100).toFixed(2)}%`}>{t === 1 ? '1 second' : t}</span>)}
+    </div>
+    <div class="b" style="padding-top:22px;padding-bottom:0">
+      <div class="in">
+        <p class="lead" style="margin-top:0">The average load here takes {s(average)}, and that looks fine. The slowest tenth take {s(at(90))} or more, and the average never mentions them.</p>
+        <details class="why">
+          <summary><span>The chart in numbers</span></summary>
+          <dl>
+            {
+              table.map((p) => (
+                <div>
+                  <dt>P{p}</dt>
+                  <dd>
+                    {p === 50 ? 'Half' : `${p}%`} take {s(at(p))} or less.
+                  </dd>
+                </div>
+              ))
+            }
+            <div>
+              <dt>Longest</dt>
+              <dd>{beyond} take over {s(END)}, all in the last bar.</dd>
+            </div>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chart {
+    position: relative;
+    padding-top: 34px;
+    overflow: clip;
+  }
+  /* The readout changes width as it changes, so it gets a fixed place and the slider stays still. */
+  #pv {
+    min-width: 6.4em;
+    text-align: right;
+  }
+  .avg {
+    position: absolute;
+    inset: 0 auto 0 var(--x);
+    pointer-events: none;
+    border-left: 2px solid var(--ink);
+    line-height: 1.2;
+  }
+  .avg span {
+    position: absolute;
+    left: 8px;
+    top: 0;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .axis {
+    position: relative;
+    height: 34px;
+    overflow: clip;
+  }
+  .axis span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    padding-top: 9px;
+    line-height: 1.2;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .axis span::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 7px;
+    border-left: 2px solid var(--on);
+  }
+  .why div {
+    display: grid;
+    grid-template-columns: 5em 1fr;
+    gap: 4px 14px;
+  }
+  .why div + div {
+    margin-top: 6px;
+  }
+  @media (max-width: 820px) {
+    #pv {
+      text-align: left;
+    }
+  }
+  @media print {
+    .needs-js {
+      display: none;
+    }
+  }
+  @media (scripting: none) {
+    .needs-js {
+      display: none;
+    }
+    #pv {
+      min-width: 0;
+      text-align: left;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/histogram';
+</script>

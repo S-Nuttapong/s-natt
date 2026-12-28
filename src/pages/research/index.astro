@@ -1,0 +1,83 @@
+---
+import SlowTail from '../../components/pages/SlowTail.astro';
+import { paper } from '../../components/pages/paper';
+import Draft from '../../components/Draft.astro';
+import Story from '../../components/Story.astro';
+import Layout from '../../layouts/Layout.astro';
+import { postHref } from '../../lib/lists';
+import { site } from '../../lib/site';
+
+const REPO = 'https://github.com/S-Nuttapong/s-natt';
+const script = (file: string) => `${REPO}/blob/master/experiments/${file}`;
+const { research } = site;
+
+// Each experiment links to its post when this build has one, and to its script when it doesn’t.
+const experiments = await Promise.all(
+  [
+    { post: 2, text: 'What common imports really cost', file: 'bundle-test.mjs' },
+    { post: 4, text: 'How many answers you need before trusting an AEO result', file: 'stats.py' },
+    { post: 5, text: 'How far a leak inflates a score', file: 'stats.py' },
+  ].map(async (e) => ({ ...e, href: (await postHref(e.post)) ?? script(e.file) })),
+);
+---
+
+<Layout title="Systems you can trust at their worst" description="What I’m asking about rare failures, what I’ve done so far, and a published paper on Thai search." og="research">
+  <div class="b" style="padding-bottom:0">
+    <div class="in g2">
+      <h1>Systems you can trust at their worst</h1>
+      <div class="p">
+        <p class="lead" style="margin-top:0">I want to understand why systems fail in the rare cases, and to build ones whose worst case is known.</p>
+        <p>I’ve worked on web systems, AI tools and language search. They kept leading me to the same place: the average hides the problem.</p>
+      </div>
+    </div>
+  </div>
+  <SlowTail />
+  <div class="b hot">
+    <div class="in">
+      <h2>What I’m asking, and what I’ve done about it</h2>
+      <div class="g3 sp">
+        <div>
+          <h3>Where does the time go in the slowest runs?</h3>
+          <p><b>Done:</b> {research['web-perf'].done}</p>
+          <Draft when={research['web-perf'].draft} />
+          <p style="margin-top:12px"><b>Next:</b> a low-latency engine in C++20, with P50 and P99 published on every commit. Planned, not built.</p>
+        </div>
+        <div>
+          <h3>How far can you trust an AI agent?</h3>
+          <p><b>Done:</b> {research['sorting'].done}</p>
+          <Draft when={research['sorting'].draft} />
+          <p style="margin-top:12px"><b>Next:</b> measuring how often an agent fails, and how, when it runs on a small local model.</p>
+        </div>
+        <div>
+          <h3>Which results survive a rebuild?</h3>
+          <p><b>Done:</b> 16 published studies taken on, each with a recorded verdict.</p>
+          <p style="margin-top:12px"><b>Next:</b> a public checklist of the errors that made weak results look strong.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="b">
+    <div class="in g2">
+      <h2>Published paper</h2>
+      <div class="p">
+        <h3 style="view-transition-name:t-thai"><a href="/research/thai-query-correction/">{paper.title}</a></h3>
+        <p>P. Kittiworapanya, <b>N. Saelek</b>, A. Lertpiya, T. Chalothorn. iSAI-NLP 2020.</p>
+        <p>
+          <a href="/research/thai-query-correction/">Summary and live demo</a>. The paper is at <a href={paper.doi}>IEEE</a>, <a href={paper.researchGate}>ResearchGate</a> and <a href={paper.semanticScholar}>Semantic Scholar</a>.
+        </p>
+        <Story id="thai" />
+      </div>
+    </div>
+  </div>
+  <div class="b pale">
+    <div class="in g2">
+      <h2>Experiments you can rerun</h2>
+      <div class="p">
+        <p>The <a href={`${REPO}/tree/master/experiments`}>scripts are public</a>, so you can check my work or prove me wrong.</p>
+        <ul>
+          {experiments.map((e) => <li><a href={e.href}>{e.text}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</Layout>

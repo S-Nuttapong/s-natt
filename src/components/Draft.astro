@@ -1,0 +1,7 @@
+---
+interface Props {
+  when?: boolean | undefined;
+}
+---
+
+{Astro.props.when && <p class="draft">Not cleared yet: only in this review build</p>}

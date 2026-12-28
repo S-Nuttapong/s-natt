@@ -1,0 +1,62 @@
+{
+  "tested": "December 2026",
+  "tools": "esbuild 0.28.2",
+  "groups": [
+    {
+      "name": "One debounce function",
+      "rows": [
+        {
+          "label": "from lodash",
+          "kb": 73.8,
+          "heavy": true
+        },
+        {
+          "label": "from lodash/debounce",
+          "kb": 3.5
+        },
+        {
+          "label": "from lodash-es",
+          "kb": 2.9
+        }
+      ]
+    },
+    {
+      "name": "Format one date",
+      "rows": [
+        {
+          "label": "with Moment",
+          "kb": 64.0,
+          "heavy": true
+        },
+        {
+          "label": "with date-fns",
+          "kb": 19.6
+        },
+        {
+          "label": "with the browser",
+          "kb": 0.1
+        }
+      ]
+    },
+    {
+      "name": "One of 300 queries",
+      "rows": [
+        {
+          "label": "one big file",
+          "kb": 80.0,
+          "heavy": true
+        },
+        {
+          "label": "300 files and an index",
+          "kb": 81.2,
+          "heavy": true
+        },
+        {
+          "label": "same, with sideEffects: false",
+          "kb": 38.6
+        }
+      ]
+    }
+  ],
+  "libraryKb": 38.5
+}

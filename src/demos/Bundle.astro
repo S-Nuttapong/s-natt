@@ -1,0 +1,84 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import data from '../data/bundle.json';
+
+const groups = data.groups as { name: string; rows: { label: string; kb: number; heavy?: boolean }[] }[];
+const most = Math.max(...groups.flatMap((g) => g.rows.map((r) => r.kb))) * 1.01;
+const kb = (n: number) => n.toFixed(1);
+---
+
+<div class="demo" data-demo="bundle">
+  <Still />
+  <div class="row" role="group" aria-label="What to import">
+    {groups.map((g, i) => <button type="button" class="o" aria-pressed={i === 0 ? 'true' : 'false'}>{g.name}</button>)}
+  </div>
+  <div class="sets">
+    {
+      groups.map((g, i) => (
+        <div class="set" hidden={i > 0}>
+          <p class="name">{g.name}</p>
+          <ul class="bars" aria-label={`${g.name}, size in KB`}>
+            {g.rows.map((r) => (
+              <li>
+                <span>{r.label}</span>
+                <i class={r.heavy ? 'x' : undefined} style={`width:${Math.max(0.6, (r.kb / most) * 100).toFixed(2)}%`} />
+                <span>{kb(r.kb)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <p class="cap">
+    Minified size in KB, bundled with {data.tools}. <span class="lib" hidden>{groups.at(-1)?.name} includes a {data.libraryKb}KB library that every version needs.</span>
+  </p>
+</div>
+<style>
+  .sets {
+    display: grid;
+    margin-top: 18px;
+  }
+  /* All three sit in one place, so switching never changes the height. */
+  .set {
+    grid-area: 1/1;
+  }
+  .set[hidden] {
+    display: block;
+    visibility: hidden;
+  }
+  .lib[hidden] {
+    display: inline;
+    visibility: hidden;
+  }
+  .name {
+    display: none;
+    font-weight: 600;
+  }
+  .bars span:last-child {
+    text-align: right;
+  }
+  /* With no buttons to switch them, show all three. */
+  @media (scripting: none) {
+    .sets {
+      margin-top: 0;
+      gap: 18px;
+    }
+    .set {
+      grid-area: auto;
+    }
+    .set[hidden],
+    .lib[hidden] {
+      visibility: visible;
+    }
+    .name {
+      display: block;
+    }
+  }
+</style>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './bundle';
+  mountAll('bundle', mount);
+</script>

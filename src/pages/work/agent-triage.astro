@@ -1,0 +1,44 @@
+---
+import Draft from '../../components/Draft.astro';
+import Story from '../../components/Story.astro';
+import Triage from '../../demos/Triage.astro';
+import Layout from '../../layouts/Layout.astro';
+import { postHref } from '../../lib/lists';
+import { shows, site } from '../../lib/site';
+
+const argument = await postHref(6);
+---
+
+<Layout title="Decide what the agent may touch" description="Sort some made-up packages by plain rules, and see which ones reach an AI agent." og="triage">
+  <div class="b">
+    <div class="in">
+      <h1 style="view-transition-name:t-triage">Decide what the agent may touch</h1>
+      <p class="lead">Often a vulnerable package needs a version bump, not intelligence. Sort by rule first, and the agent only sees the cases that need code.</p>
+      <Story id="sorter" about="the work sorter" />
+      <div class="sp"><Triage /></div>
+    </div>
+  </div>
+  <div class="b pale">
+    <div class="in g2">
+      <h2>Why rules come first</h2>
+      <div class="p">
+        <p>A rule gives the same answer every time, costs almost nothing and can be read in review. An agent is worth its cost only where the fix means changing how code calls a library.</p>
+        {
+          argument && (
+            <p>
+              <a href={argument}>The longer argument</a>
+            </p>
+          )
+        }
+        {
+          shows('sorting') && (
+            <>
+              <Draft when={site.research['sorting'].draft} />
+              <Story id="sorting" />
+            </>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import List from '../../components/List.astro';
+import { getPosts, writing } from '../../lib/lists';
+
+const posts = await getPosts();
+const moves = posts.length > 0 && posts.every((p) => p.body?.includes('{{demo:'));
+const intro = posts.length === 0 ? 'What I learned, set out so you can try it too. Click through the talk, or follow the guide.' : `Things I tested, and what I got wrong.${moves ? ' Every post has something you can move.' : ''}`;
+---
+
+<Layout title="Writing" description={intro} og="writing">
+  <div class="b">
+    <div class="in">
+      <h1>Writing</h1>
+      <p class="lead">{intro}</p>
+      <h2 class="sr">Everything I’ve written</h2>
+      <List items={await writing()} />
+    </div>
+  </div>
+</Layout>

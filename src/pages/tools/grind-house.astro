@@ -1,0 +1,202 @@
+---
+import { existsSync, readFileSync } from 'node:fs';
+import Story from '../../components/Story.astro';
+import { webApp } from '../../demos/web-app';
+import { ASKED, HAVE } from '../../grind/example';
+import measured from '../../grind/measured.json';
+import { costText, MODELS, RUNTIME_MB } from '../../grind/models';
+import type { Recording } from '../../grind/run';
+import { split } from '../../grind/split';
+import { wrongLines } from '../../grind/wrong';
+import Layout from '../../layouts/Layout.astro';
+
+const { points, aside } = split(ASKED);
+const FILE = 'public/data/grind-run.json';
+const rec: Recording | undefined = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : undefined;
+const wrong = rec ? wrongLines(rec.points, rec.have) : [];
+const NAMES = { met: 'Met', partly: 'Partly', missing: 'Missing', unconfirmed: 'Not confirmed' };
+const { small, large } = measured;
+const data = {
+  ...webApp({
+    name: 'grind-house',
+    path: '/tools/grind-house/',
+    description: 'A small language model in the browser compares a request with what you have, one point at a time, and shows the line behind each match.',
+  }),
+  browserRequirements: 'Needs JavaScript and WebGPU',
+};
+---
+
+<Layout title="grind-house: one request, checked point by point" description="Paste what’s being asked for and what you have. A small AI in your browser checks one point at a time and shows the line behind each match." og="grind-house" data={data}>
+  <div class="b">
+    <div class="in g2" id="grind">
+      <div>
+        <h1 style="view-transition-name:t-grind-house">grind-house</h1>
+        <p class="lead">Paste what’s being asked for and what you have. A small AI in your browser checks one point at a time and shows the line behind each match.</p>
+        <p class="row gap" hidden={!rec}><button type="button" class="o" data-watch>Watch a recorded run</button><span class="m">Real answers, nothing to download.</span></p>
+        <noscript><p class="cap">The tool needs JavaScript. A recorded run is written out further down this page.</p></noscript>
+        <div class="gap">
+          <label for="asked">What’s being asked for</label>
+          <textarea id="asked" rows="7" spellcheck="false" autocomplete="off" aria-describedby="made-up">{ASKED}</textarea>
+        </div>
+        <div class="gap">
+          <label for="have">What you have</label>
+          <textarea id="have" rows="7" spellcheck="false" autocomplete="off" aria-describedby="made-up">{HAVE}</textarea>
+        </div>
+        <p class="cap" id="made-up">This example is made up. Put your own text in its place. What you type stays in your browser.</p>
+        <p class="gap" data-why hidden></p>
+        <fieldset class="gap" data-real>
+          <legend>Model</legend>
+          <label class="pick"><input type="radio" name="size" value="small" checked />{MODELS.small.name.replace('-', ' ')}, {MODELS.small.mb}MB</label>
+          <label class="pick"><input type="radio" name="size" value="large" />{MODELS.large.name.replace('-', ' ')}, {MODELS.large.mb.toLocaleString('en')}MB. Slower, and better at picking the right line</label>
+        </fieldset>
+        <div class="row gap">
+          <button type="button" data-go data-real>Download {MODELS.small.mb + RUNTIME_MB}MB and run</button>
+        </div>
+        <p class="cap" data-cost data-real>{costText('small')}</p>
+        <p class="gap" data-real><button type="button" class="o" data-remove hidden>Delete the model from this browser</button></p>
+        <Story id="grind-house" />
+      </div>
+      <div data-panel tabindex="-1" role="group" aria-label="Results">
+        <div class="top">
+          <div class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
+          <p class="cap told"><span role="status"></span> <span data-count></span></p>
+          <div class="row keys">
+            <button type="button" class="o" data-cancel hidden>Cancel</button>
+            <button type="button" class="o" data-faster aria-pressed="false" hidden>4× speed</button>
+            <button type="button" class="o" data-skip hidden>Skip to the end</button>
+          </div>
+        </div>
+        <div class="log">
+          <h2>One point at a time</h2>
+          <p class="m" data-note></p>
+          <ol data-points>
+            {points.map((p) => <li><label><input type="checkbox" checked />{p}</label></li>)}
+          </ol>
+          <div data-aside>
+            <h3>Check these yourself</h3>
+            <p class="m">Place, years and education are facts, so the model isn’t asked about them.</p>
+            <ul>{aside.map((a) => <li>{a.text} ({a.kind})</li>)}</ul>
+          </div>
+        </div>
+        <div class="out lines" data-lines tabindex="0" role="region" aria-label="What you have, with the lines it used" hidden></div>
+      </div>
+    </div>
+  </div>
+  <section class="b pale" aria-labelledby="well">
+    <div class="in g2">
+      <div class="p">
+        <h2 id="well">How well does it work?</h2>
+        <p class="lead">Not well enough to trust on its own. Read the line it shows you, then decide.</p>
+        <p class="gap">Both models got the same {small.points} new points, from three made-up examples, one of them in Thai. The right answers were written down before the run.</p>
+        <p>The smaller model says “met” far too easily: {small.met} times in {small.points}, when {small.metOk} would have been fair. The bigger one says “missing” too often, but when it did point to a line, it was the right line {large.lineRight} times out of {large.quoted}.</p>
+      </div>
+      <div>
+        <div class="scroll" tabindex="0" role="region" aria-label="Results for both models">
+          <table>
+            <thead><tr><td></td><th scope="col">Smaller, 0.8B</th><th scope="col">Bigger, 2B</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Right answer</th><td>{small.right} of {small.points}</td><td>{large.right} of {large.points}</td></tr>
+              <tr><th scope="row">Right line, when it gave one</th><td>{small.lineRight} of {small.quoted}</td><td>{large.lineRight} of {large.quoted}</td></tr>
+              <tr><th scope="row">Quotes the check turned down</th><td>{small.caught} of {small.checked}</td><td>{large.caught} of {large.checked}</td></tr>
+              <tr><th scope="row">Time for each point</th><td>{small.seconds} seconds</td><td>{large.seconds} seconds</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="cap">Measured on {measured.date} in Chrome, on an {measured.gpu}. This is a small test, so expect other results on your text.</p>
+      </div>
+      <div class="p">
+        <h3>What the check can’t do</h3>
+        <p>It proves that the quoted line is in your text, word for word. It can’t tell whether the line answers the point. A real line can still be the wrong line, and that was the smaller model’s most common mistake. For “missing”, any quote is ignored, so nothing is checked.</p>
+      </div>
+      {
+        rec && (
+          <details class="why" id="recorded">
+            <summary><span>The recorded run, written out</span></summary>
+            <p class="cap">{rec.model}, {rec.browser}, {rec.gpu}, {rec.date}. Nothing was changed afterwards.</p>
+            <ol class="written">
+              {rec.points.map((p, i) => (
+                <li>
+                  {p.point}: <b>{NAMES[p.result]}</b>
+                  {p.tries.at(-1)?.check === 'found' && <q>{p.tries.at(-1)?.quote}</q>}
+                  {wrong.includes(i + 1) && <span class="m">The line is real, but it doesn’t answer the point.</span>}
+                  {p.tries.length > 1 && <span class="m">(asked twice)</span>}
+                </li>
+              ))}
+            </ol>
+          </details>
+        )
+      }
+    </div>
+  </section>
+  <section class="b hot" aria-labelledby="public">
+    <div class="in">
+      <h2 id="public">What changed for the public version</h2>
+      <p class="lead">I also have a bigger private version. It uses a paid AI service, a database and programs running in the background. This page is a small one, written from scratch.</p>
+      <div class="g3 sp">
+        <div><h3>Your machine, not mine</h3><p>A small model runs in your browser, so there’s no server to pay for.</p></div>
+        <div><h3>Press once, then watch</h3><p>You press a button and watch one run from start to finish.</p></div>
+        <div><h3>Small model, checked quotes</h3><p>A small model makes mistakes, so each quote is checked and failures are shown.</p></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  #grind [hidden] { display: none; }
+  #grind .gap, .p .gap { margin-top: 18px; }
+  #grind textarea { display: block; resize: vertical; padding-bottom: 0; }
+  #grind fieldset { border: 0; margin-inline: 0; padding: 0; }
+  #grind legend { font-weight: 600; padding: 0; }
+  #grind [aria-invalid] { border-color: var(--hott); box-shadow: inset 0 0 0 2px var(--hott); }
+  #grind [data-panel] { scroll-margin-top: 20px; }
+  #grind [aria-disabled] { opacity: 0.55; cursor: default; }
+  .pick, #grind li label { display: flex; gap: 12px; align-items: baseline; font-weight: 400; margin: 0; padding: 8px 0; cursor: pointer; }
+  #grind input:is([type='radio'], [type='checkbox']) { flex: none; width: 20px; height: 20px; min-height: 0; margin: 0; padding: 0; accent-color: var(--hott); translate: 0 4px; }
+  /* On a very short or zoomed screen, a bar that stays put would hide the page. */
+  @media (min-height: 500px) {
+  #grind .top:has([role='progressbar']:not([hidden])) { position: sticky; top: var(--top); z-index: 2; background: var(--bg); padding: 12px 0 1px; margin-top: -12px; }
+  /* Keeps what the keyboard reaches clear of the part that stays put. */
+  #grind .log :is(summary, input) { scroll-margin: 170px 0 20px; }
+  }
+  #grind .told { margin: 0; }
+  #grind .told:has([role='status']:not(:empty)) { margin: 8px 0 14px; min-height: 2lh; }
+  .told [data-count] { font-variant-numeric: tabular-nums; }
+  .keys:has(> :not([hidden])) { margin-bottom: 14px; }
+  .log h2 { font-size: 22px; line-height: 1.2; }
+  .log h3 { font-size: 18px; margin-top: 22px; }
+  .log .m:empty { display: none; }
+  .log [data-note] { margin-top: 6px; }
+  .log ol { margin-top: 8px; counter-reset: point; }
+  .log ol > li { counter-increment: point; }
+  .log ol label::before { content: counter(point); flex: none; width: 1.3em; color: var(--mut); font-variant-numeric: tabular-nums; }
+  .log ol > li { border-top: 1px solid var(--line); padding: 2px 0; overflow-wrap: anywhere; }
+  #grind .log ol > li[data-is] label { font-weight: 600; }
+  .log ol > li[data-is='asking'] { border-top: 3px solid var(--hot); }
+  .log ul { margin-top: 8px; list-style: disc; padding-left: 20px; }
+  .said { padding: 0 0 12px calc(1.3em + 44px); }
+  .log [data-recorded] input { display: none; }
+  .log [data-recorded] .said { padding-left: calc(1.3em + 12px); }
+  .said p + p { margin-top: 6px; }
+  .said .wrong { border-left: 4px solid var(--hot); padding-left: 10px; font-weight: 600; }
+  .said b { color: var(--hott); margin-right: 4px; }
+  .said summary { cursor: pointer; color: var(--mut); min-height: 28px; margin-top: 4px; }
+  .said code { display: block; font: 14px/1.5 ui-monospace, Menlo, monospace; background: var(--pale); padding: 8px 10px; margin-top: 6px; white-space: pre-wrap; }
+  .lines { max-height: none; }
+  .lines h3 { margin-bottom: 6px; }
+  .lines p { padding: 3px 0; overflow-wrap: anywhere; }
+  .lines .m { font-size: 14px; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  .scroll table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .scroll :is(th, td) { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--mut); }
+  .scroll tbody th { font-weight: 400; }
+  .scroll td { font-weight: 600; }
+  @media (scripting: none) { #grind :is(button, [data-real], [data-points] input, p:has([data-watch])) { display: none; } }
+  .written { list-style: decimal; padding-left: 24px; }
+  .written li { padding: 4px 0; }
+</style>
+
+<script>
+  import { mount } from '../../grind/page';
+  import { find } from '../../lib/dom';
+  mount(find('#grind'));
+</script>

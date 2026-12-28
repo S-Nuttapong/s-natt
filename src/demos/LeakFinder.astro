@@ -1,0 +1,24 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { findLeaks } from '../lib/maths/rows';
+import { listHtml, summaryHtml, TEST, TRAIN } from './leak-finder';
+
+const report = findLeaks(TRAIN, TEST);
+---
+
+<div data-demo="leak-finder">
+  <Still />
+  <div class="eq sp">
+    <div><label for="leak-train">Training rows</label><textarea id="leak-train" rows="7" spellcheck="false" autocomplete="off">{TRAIN}</textarea></div>
+    <div><label for="leak-test">Test rows</label><textarea id="leak-test" rows="7" spellcheck="false" autocomplete="off">{TEST}</textarea></div>
+  </div>
+  <p class="row sp"><button type="button">Find leaks</button><span class="m">Up to 2,000 rows each. Nothing is uploaded.</span></p>
+  <div role="status" data-sum set:html={summaryHtml(report)} />
+  <div data-list set:html={listHtml(report)} />
+</div>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './leak-finder';
+  mountAll('leak-finder', mount);
+</script>

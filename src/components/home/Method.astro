@@ -1,0 +1,94 @@
+---
+import Draft from '../Draft.astro';
+import { site, type Method } from '../../lib/site';
+
+const STEPS = ['The question', 'My guess', 'The test', 'What I learned'];
+
+const problems: Method[] = [
+  site.method['web-perf'],
+  {
+    name: 'AI answers',
+    steps: [
+      'How do you get an AI assistant to recommend you? Nobody agrees.',
+      'The popular advice says to add machine-readable labels.',
+      'Compare changed pages with untouched ones, over enough answers to rule out luck.',
+      'In <a href="https://ahrefs.com/blog/schema-ai-citations/">one large public test</a>, labels barely moved anything on pages AI already quoted. So I measure before I follow advice.',
+    ],
+  },
+  site.method.signups,
+  {
+    name: 'A published study',
+    steps: [
+      'Does this result hold up?',
+      'It should, if the method is all there.',
+      'Rebuild it from scratch, then ask: did the computer see the answers early, and would luck do as well?',
+      '16 taken on. One still looks promising.',
+    ],
+  },
+];
+---
+
+<div class="b">
+  <div class="in">
+    <h2>How I work on something with no recipe</h2>
+    <div class="pick">
+      <p class="lead m">Pick a problem.</p>
+      <div class="row sp" id="problems" role="group" aria-label="Problems">
+        {problems.map((p, i) => <button class="o" type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{p.name}</button>)}
+      </div>
+    </div>
+    <div id="answers" class="sp" aria-live="polite">
+      {
+        problems.map((p, i) => (
+          <div class:list={{ on: i === 0 }}>
+            <h3>{p.name}</h3>
+            <Draft when={p.draft} />
+            <ol class="g4 steps">
+              {p.steps.map((text, k) => (
+                <li>
+                  <h3>{STEPS[k]}</h3>
+                  <p set:html={text} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Without JavaScript all four are listed, each under its name. */
+  .pick {
+    display: none;
+  }
+  #answers > div + div {
+    margin-top: 44px;
+  }
+  #answers > div > h3 {
+    margin-bottom: 18px;
+  }
+  /* With it, they share one place. The tallest sets the height, so the page never jumps. */
+  @media (scripting: enabled) {
+    .pick {
+      display: block;
+    }
+    #answers {
+      display: grid;
+    }
+    #answers > div {
+      grid-area: 1/1;
+      visibility: hidden;
+    }
+    #answers > .on {
+      visibility: visible;
+    }
+    #answers > div + div {
+      margin-top: 0;
+    }
+    #answers > div > h3 {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { number } from '../lib/dom';
+import { lcp, PARTS, seconds } from '../lib/maths/lcp';
+
+const { total, worst, advice } = lcp(PARTS.map((p) => p.start));
+---
+
+<div class="demo" data-demo="lcp">
+  <Still />
+  <p class="big">{seconds(total)}</p>
+  <div class="part" aria-hidden="true">{PARTS.map((p, k) => <i class={k === worst ? 'x' : undefined} style={`flex:${p.start}`} />)}</div>
+  <p class="cap">The bar shows the four waits in order. Orange is the one to fix first.</p>
+  <p class="hold" style="margin:14px 0;--n:2;--s:2;--m:4" data-advice>{advice}</p>
+  {
+    PARTS.map((p, k) => (
+      <>
+        <label for={`lcp-${k}`}>
+          {p.name}: <span>{number(p.start)} ms</span>
+        </label>
+        <input type="range" id={`lcp-${k}`} min="50" max="3000" step="50" value={p.start} aria-valuetext={`${number(p.start)} milliseconds`} autocomplete="off" />
+      </>
+    ))
+  }
+  <p class="sr" role="status"></p>
+</div>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './lcp';
+  mountAll('lcp', mount);
+</script>

@@ -1,0 +1,10 @@
+Thai word list used by the typo fixer on s-natt.dev
+
+Words:    23613
+Source:   PyThaiNLP, https://github.com/PyThaiNLP/pythainlp/blob/47b12eff7c8fb7e807230e69534e00ff723df779/pythainlp/corpus/words_th.txt
+Order:    tnc_freq.txt and ttc_freq.txt in the same folder, which count how often each word is used
+Licence:  CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+Stated in https://github.com/PyThaiNLP/pythainlp/blob/47b12eff7c8fb7e807230e69534e00ff723df779/pythainlp/corpus/corpus_license.md
+
+Changes: kept words of 2 to 20 Thai letters that were counted at least 3 times, left out
+abbreviations and a few crude words, and grouped the rest by how often they're used.

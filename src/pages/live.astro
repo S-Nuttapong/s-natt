@@ -1,0 +1,188 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Story from '../components/Story.astro';
+import { PLAN, PROMISE, STAGES, TOTAL_CALLS, VISIT, growth, visitsAt } from '../lib/counting/budget.ts';
+import { WINDOW } from '../lib/counting/stats.ts';
+
+const START = 5;
+const visits = visitsAt(START);
+const now = growth(visits);
+---
+
+<Layout title="This site, watched live" description="How this site is doing: tool runs, load times, what I watch, and what would break first if more people came." og="live">
+  <div class="b">
+    <div class="in">
+      <h1>This site, watched live</h1>
+      <p class="lead">I promise that three times in four, a page shows its main content within 2.5 seconds. Here’s how I’d know if I broke that, and what I’d change as more people came.</p>
+      <Story id="live" />
+      <p class="sr" role="status" id="say"></p>
+      <div class="sp" id="frame" data-state="wait">
+        <h2 class="sr">The numbers so far</h2>
+        <div class="g4">
+          <div><p class="big" id="runs"><span>How many</span></p><h3 id="runs-label">tool runs this month</h3><p class="m">My own test visits aren’t in here.</p></div>
+          <div><p class="big" id="p75"><span>How long</span></p><h3>load time, 75th percentile</h3><p class="m" id="p75-note">Three page loads in four showed their main content in this time or less.</p><p class="m" id="verdict">I promised {PROMISE / 1000} s.</p></div>
+          <div><p class="big" id="p99"><span>How long</span></p><h3>load time, 99th percentile</h3><p class="m" id="p99-note">99 in 100 took this long or less.</p></div>
+          <div><p class="big" id="loads"><span>How many</span></p><h3>page loads measured</h3><p class="m">In the last {WINDOW} days, like the two load times.</p></div>
+        </div>
+        <div class="plot sp">
+          <div class="day" id="day" role="img" aria-label="Tool runs per day">{Array.from({ length: WINDOW }, () => <i />)}</div>
+          <p class="busy" id="title">Getting the numbers</p>
+          <noscript><p>Showing the numbers needs JavaScript. You can also read <a href="/api/stats">the same numbers as plain data</a>.</p></noscript>
+        </div>
+        <p class="ends m" aria-hidden="true"><span id="from">&nbsp;</span><span id="to">&nbsp;</span></p>
+        <p class="cap" id="cap">I add them up once a day.</p>
+        <details class="why" id="table">
+          <summary><span>The same numbers as a table</span></summary>
+          <p id="tools"></p>
+          <div class="wide" tabindex="0" role="region" aria-label="Numbers for each day">
+            <table>
+              <thead><tr><th scope="col">Day</th><th scope="col">Tool runs</th><th scope="col">Page loads</th><th scope="col">75th percentile</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+  <div class="b hot">
+    <div class="in g2">
+      <div>
+        <h2>What breaks first?</h2>
+        <p class="lead"><span class="slide">Drag the number of visitors.</span> Each step is a change I’d make before it’s needed.</p>
+        <div class="sp slide">
+          <label for="vs">Visitors a month: <span id="vn">{now.visits}</span></label>
+          <input type="range" id="vs" min="3" max="7" step="0.5" value={START} aria-valuetext={now.visits} autocomplete="off" />
+        </div>
+        <noscript><p class="sp"><b>With {now.visits} visitors a month:</b></p></noscript>
+        <p class="big" id="ve">{now.rate}</p>
+        <p class="cap">Average counting calls a second. <span id="use">{now.use}</span> <span id="due">{now.due}</span></p>
+      </div>
+      <ul class="stack" id="vk">
+        {STAGES.map((s) => <li class:list={{ on: visits >= s.at }} data-at={s.at}><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ul>
+      <p class="cap maths">
+        I assume one visit each, {VISIT.pages} pages a visit, and nothing saved from last time. Leaving out the 2023 slides, the heaviest visit I measured was {VISIT.KB}KB before using a tool, with {VISIT.calls} counting calls. The site runs on a free plan. If its traffic, calls or form messages run out, every site on my account is paused. The nightly total isn’t on the list: with five spare tries a night, it’s about {TOTAL_CALLS} calls a month out of {PLAN.functionCalls.toLocaleString('en')}, however many people come.
+      </p>
+    </div>
+  </div>
+  <div class="b">
+    <div class="in g2">
+      <h2>What I watch, and why</h2>
+      <dl class="time">
+        <dt>Can people use it?</dt>
+        <dd>A test visit opens the site about once an hour and runs every tool except the AI one, which it only opens. If something fails, it tries once more. If that fails too, GitHub emails me.</dd>
+        <dt>Is it slow for anyone?</dt>
+        <dd>Load times from real visits, kept in buckets so they add up correctly.</dd>
+        <dt>Is it being used?</dt>
+        <dd>Runs per day, and per tool each month. The counts hold no cookies, addresses or names. If your browser asks not to be tracked, it sends nothing. Anyone could send false counts with a script, so read these as a rough guide.</dd>
+        <dt>What I ignore</dt>
+        <dd>Processor load. Nobody visits a site to admire my processor.</dd>
+      </dl>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  /* The chart and the line that stands in for it share one place, so nothing moves when either appears. */
+  .plot {
+    display: grid;
+  }
+  .plot > * {
+    grid-area: 1 / 1;
+    align-self: end;
+  }
+  #title {
+    font: 600 28px/1.2 var(--h);
+    align-self: center;
+    justify-self: start;
+    background: var(--bg);
+    padding: 8px 18px 8px 0;
+  }
+  #frame:not([data-state='ready']) :is(.ends, #table),
+  #frame[data-state='wait'] #day,
+  #frame[data-state='ready'] #title {
+    visibility: hidden;
+  }
+  /* Without numbers, the chart is drawn empty. */
+  #frame[data-state='none'] #day i {
+    height: 100%;
+    background: var(--pale);
+  }
+  .g4 .big + h3 {
+    margin-top: 8px;
+  }
+  .g4 .m {
+    font-size: 15.5px;
+  }
+  /* Until there is a number, its place says what it will be. */
+  .g4 .big span {
+    font-size: 24px;
+    color: var(--mut);
+  }
+  #verdict :global(b),
+  #cap :global(b) {
+    color: var(--ink);
+  }
+  #cap {
+    min-height: 3lh;
+  }
+  @media (max-width: 820px) {
+    #verdict {
+      min-height: 2lh;
+    }
+  }
+  .maths {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .day i {
+    min-height: 2px;
+  }
+  .day i.few {
+    background: none;
+    border: 2px solid var(--ink);
+    min-height: 5px;
+  }
+  .day i.few:last-child {
+    border-color: var(--hot);
+  }
+  .day i.none {
+    visibility: hidden;
+  }
+  .ends {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+    font-size: 15.5px;
+  }
+  .wide {
+    overflow-x: auto;
+    margin-top: 14px;
+  }
+  table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .wide :global(th),
+  .wide :global(td) {
+    text-align: left;
+    padding: 6px 24px 6px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: baseline;
+  }
+  .wide :global(td:first-child) {
+    white-space: nowrap;
+  }
+  @media (scripting: none) {
+    .busy,
+    #cap,
+    .slide {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import '../scripts/live';
+</script>

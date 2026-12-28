@@ -1,43 +1,56 @@
 ---
-import { Icon } from "astro-icon";
+import Layout from '../layouts/Layout.astro';
+import List from '../components/List.astro';
+import DotStory from '../components/home/DotStory.astro';
+import Method from '../components/home/Method.astro';
+import Results from '../components/home/Results.astro';
+import { tools, writing } from '../lib/lists';
+import { person } from '../lib/person';
+
+const latest = (await writing()).slice(0, 3);
+const hasPost = latest.some((i) => i.href.startsWith('/writing/'));
+const INTERESTS = ['Low-level systems', 'Climate and farming data', 'Quantitative finance', 'System design', 'Reliability'];
+const website = {
+  '@type': 'WebSite',
+  '@id': 'https://s-natt.dev/#site',
+  url: 'https://s-natt.dev/',
+  name: 'San Saelek',
+  inLanguage: 'en',
+  author: { '@id': person['@id'] },
+};
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>S-natt</title>
-  </head>
-  <body>
-    <div class="flex justify-center items-center w-screen h-screen bg-black">
-      <div
-        class="flex flex-col gap-4 w-fit justify-center text-white text-center"
-      >
-        <div class="text-inherit text-5xl">Working on one...</div>
-        <div class="flex gap-2">
-          <div class="text-inherit text-2xl">In the meantime, checkout</div>
-          <a
-            href="https://s-nuttapong.github.io/portfolio/"
-            target="_blank"
-            class="hover:text-black hover:bg-yellow-300 text-yellow-300"
-          >
-            <div class="text-inherit text-2xl underline">my old site</div>
-          </a>
-        </div>
-        <div class="flex gap-10 justify-center">
-          <a href="https://github.com/S-Nuttapong" target="_blank">
-            <Icon name="cib:github" class="text-inherit fill-current w-14" />
-          </a>
-          <a href="https://www.linkedin.com/in/s-nuttapong" target="_blank">
-            <Icon name="cib:linkedin" class="text-inherit fill-current w-14" />
-          </a>
-          <a href="https://medium.com/@nuttapong_s/google-colab-guide-detecting-badass-one-punch-man-heroes-on-android-333c9d4149" target="_blank">
-            <Icon name="cib:medium" class="text-inherit fill-current w-14" />
-          </a>
-        </div>
-      </div>
+<Layout
+  title="San Saelek, senior software engineer"
+  description="I’m San, a senior software engineer. How I work, how I tackle a problem with no recipe, and free tools that run in your browser."
+  data={[person, website]}
+>
+  <DotStory />
+  <Results />
+  <Method />
+  <div class="b pale">
+    <div class="in">
+      <h2>Free to use</h2>
+      <p class="lead">I build these on my own time. They run in your browser, and they cost nothing.</p>
+      <List items={tools} />
     </div>
-  </body>
-</html>
+  </div>
+  <div class="b">
+    <div class="in">
+      <h2>{hasPost ? 'Latest writing' : 'Writing'}</h2>
+      <List items={latest} />
+    </div>
+  </div>
+  <div class="b hot">
+    <div class="in">
+      <h2>Where I want to take this</h2>
+      <p class="fields sp">{INTERESTS.map((i) => <><span>{i}</span> </>)}</p>
+      <p class="lead">They look unrelated. To me each one is a noisy system, a tight budget, and a question you can test.</p>
+      <p class="row sp"><a class="btn" href="/research/">What I’m asking next</a> <a class="btn" href="/about/#write">Write to me</a></p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import '../scripts/home';
+</script>

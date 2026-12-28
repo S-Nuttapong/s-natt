@@ -1,0 +1,44 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import Body from '../../components/posts/Body.astro';
+import { getPosts, minutes } from '../../lib/lists';
+import { person } from '../../lib/person';
+
+// With no reviewed posts this returns an empty list, and no page is built.
+export const getStaticPaths = (async () => (await getPosts()).map((post) => ({ params: { slug: post.data.slug }, props: { post } }))) satisfies GetStaticPaths;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { post } = Astro.props;
+const { title, summary, topic, slug, published, reviewed } = post.data;
+const url = new URL(`/writing/${slug}/`, Astro.site).href;
+const day = published?.toISOString().slice(0, 10);
+
+const article = {
+  '@type': 'Article',
+  '@id': `${url}#post`,
+  headline: title,
+  description: summary,
+  articleSection: topic,
+  inLanguage: 'en',
+  url,
+  mainEntityOfPage: url,
+  author: person,
+  ...(day && { datePublished: day }),
+};
+---
+
+<Layout title={title} description={summary} type="article" data={article}>
+  <div class="b">
+    <article class="post">
+      <h1 style={`view-transition-name:t-${slug}`}>{title}</h1>
+      <p class="lead">{summary}</p>
+      <p class="m">
+        {topic}, {minutes(post.body)} minute read{published && <>, <time datetime={day}>{published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></>}
+      </p>
+      {!reviewed && <p class="draft">Not reviewed yet: only in this review build</p>}
+      <Body post={post} />
+      <p class="sp"><a class="btn" href="/writing/">All writing</a></p>
+    </article>
+  </div>
+</Layout>

@@ -1,0 +1,29 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { number } from '../lib/dom';
+import { MAX_SICK, servers } from '../lib/maths/percentile';
+import { percentileText, REQUESTS, TYPICAL } from './percentile';
+
+const r = servers()(REQUESTS, TYPICAL);
+const ms = (n: number) => `${number(Math.round(n))} ms`;
+---
+
+<div class="demo" data-demo="percentile">
+  <Still />
+  <div class="eq">
+    <div><p>Average of the three P95s</p><p class="big">{ms(r.average)}</p></div>
+    <div><p>Real P95 of every request</p><p class="big">{ms(r.p95)}</p></div>
+  </div>
+  <label for="percentile-requests" style="margin-top:18px">Requests on the sick server: <span>{number(REQUESTS)}</span></label>
+  <input type="range" id="percentile-requests" min="100" max={MAX_SICK} step="100" value={REQUESTS} aria-valuetext={`${number(REQUESTS)} requests`} autocomplete="off" />
+  <label for="percentile-typical">Its typical response: <span>{number(TYPICAL)} ms</span></label>
+  <input type="range" id="percentile-typical" min="100" max="2000" step="100" value={TYPICAL} aria-valuetext={`${number(TYPICAL)} milliseconds`} autocomplete="off" />
+  <p class="cap hold" style="--n:2;--s:2;--m:4" data-text>{percentileText(r)}</p>
+  <p class="sr" role="status"></p>
+</div>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './percentile';
+  mountAll('percentile', mount);
+</script>

@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import headFont from '../assets/fonts/bai-jamjuree-latin-600-normal.woff2?url';
+import textFont from '../assets/fonts/anuphan-latin-400-normal.woff2?url';
+import { REVIEW, site } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Picture for link previews, in public/og/. */
+  og?: string;
+  type?: 'website' | 'article' | 'profile';
+  /** Structured data, one object or several. */
+  data?: object | object[];
+  noindex?: boolean;
+}
+const { title, description, og = 'home', type = 'website', data, noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const full = path === '/' ? title : `${title} | San Saelek`;
+const canonical = new URL(path, Astro.site).href;
+const nav = [
+  ['Work', '/work/'],
+  ['Tools', '/tools/'],
+  ['Writing', '/writing/'],
+  ['Research', '/research/'],
+  ['Live', '/live/'],
+  ['About', '/about/'],
+] as const;
+const FOOTER = ['GitHub', 'LinkedIn', 'Medium', 'Semantic Scholar'];
+const blocks = data ? (Array.isArray(data) ? data : [data]) : [];
+const json = (o: object) => JSON.stringify({ '@context': 'https://schema.org', ...o }).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(REVIEW || noindex) && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={headFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textFont} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title="San Saelek, writing" href="/rss.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1A1513" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="San Saelek" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(`/og/${og}.png`, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title}, on a picture made of dots`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {blocks.map((b) => <script is:inline type="application/ld+json" set:html={json(b)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+    <header>
+      <a href="/">San Saelek</a>
+      <nav aria-label="Main">
+        {nav.map(([name, href]) => <a href={href} aria-current={path === href ? 'page' : path.startsWith(href) ? 'true' : undefined}>{name}</a>)}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer>
+      <span>Nuttapong (San) Saelek</span>
+      {site.links.filter((l) => FOOTER.includes(l.name)).map((l) => <a href={l.url} rel="me">{l.name}</a>)}
+      <a href="/live/">Live numbers</a>
+      <a href="/about/#write">Contact</a>
+    </footer>
+    <script>
+      import '../scripts/beacon';
+    </script>
+  </body>
+</html>

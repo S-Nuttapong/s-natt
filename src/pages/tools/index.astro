@@ -1,0 +1,51 @@
+---
+import List from '../../components/List.astro';
+import AeoSize from '../../demos/AeoSize.astro';
+import Layout from '../../layouts/Layout.astro';
+import { tools } from '../../lib/lists';
+import { webApp } from '../../demos/web-app';
+
+const data = webApp({
+  name: 'Is my AI result real?',
+  path: '/tools/#aeo',
+  description: 'Works out how many AI answers to check before and after a change, and how often luck alone would show the same gap.',
+});
+---
+
+<Layout title="Free tools" description="Free tools that run in your browser: check a result for leaks and luck, fix Thai typos, and see how many AI answers you need before you trust a change." og="tools" data={data}>
+  <div class="b">
+    <div class="in">
+      <h1>Free tools</h1>
+      <p class="lead">No accounts. Your data stays in your browser. If one of them helps you, <a href="/about/#write">tell&nbsp;me</a> what you used it for.</p>
+      <h2 class="sr">All the tools</h2>
+      <List items={tools} />
+    </div>
+  </div>
+  <section class="b pale" id="aeo" aria-labelledby="aeo-title">
+    <div class="in g2">
+      <div>
+        <h2 id="aeo-title">Is my AI result real?</h2>
+        <p class="lead">When people ask an AI assistant, does it mention you? Working on that is called AEO, short for answer engine optimisation. The answers change from one try to the next, so check enough of them before you believe a rise.</p>
+      </div>
+      <AeoSize />
+    </div>
+  </section>
+  <div class="b hot">
+    <div class="in g2">
+      <h2>Built to grow</h2>
+      <div class="p">
+        <p>Each tool does its work on your device, so a thousand more people cost me almost nothing. I count how often each one is used, without cookies and without knowing who you are.</p>
+        <p><a href="/live/">See the numbers</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="b">
+    <div class="in g2">
+      <h2>Older experiments</h2>
+      <ul class="p">
+        <li><a href="https://github.com/S-Nuttapong/OnePunchMan-detection">One Punch Man detector</a>. I wanted my phone to recognise the heroes, so I trained a model to do it.&nbsp;2019.</li>
+        <li><a href="https://github.com/S-Nuttapong/ObjectDetection-Play-TRex-Runner">A model that plays the dinosaur game</a>. It watches the screen, then jumps or ducks.&nbsp;2019.</li>
+      </ul>
+    </div>
+  </div>
+</Layout>

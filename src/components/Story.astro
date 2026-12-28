@@ -1,0 +1,46 @@
+---
+import { site, STORY_PARTS, withNotes } from '../lib/site';
+
+interface Props {
+  id: string;
+  /** Home page: only why it mattered and the idea, with a link to the full story. */
+  short?: boolean;
+  more?: string;
+  /** What the story is about, read aloud so the label makes sense on its own. */
+  about?: string;
+}
+const { id, short = false, more, about } = Astro.props;
+const story = site.stories[id];
+const parts = STORY_PARTS.filter(([k]) => story?.[k] && (!short || k === 'need' || k === 'idea'));
+const whole = Boolean(story?.idea);
+const label = short ? 'Why it mattered' : whole ? 'Why it was needed, and how I solved it' : 'Why it was needed';
+---
+
+{
+  story && parts.length > 0 && (
+    <details class="why" data-story={id}>
+      <summary>
+        <span>
+          {label}
+          {about && <span class="sr">: {about}</span>}
+        </span>
+      </summary>
+      <dl>
+        {parts.map(([k, name]) => (
+          <>
+            <dt class={parts.length === 1 ? 'sr' : undefined}>{name}</dt>
+            <dd set:html={withNotes(story[k] ?? '')} />
+          </>
+        ))}
+      </dl>
+      {more && (
+        <p>
+          <a href={more}>
+            {whole ? 'The full story' : 'See it with my other work'}
+            {about && <span class="sr">: {about}</span>}
+          </a>
+        </p>
+      )}
+    </details>
+  )
+}

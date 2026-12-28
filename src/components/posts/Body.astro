@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Aeo from '../../demos/Aeo.astro';
+import Bundle from '../../demos/Bundle.astro';
+import Fanout from '../../demos/Fanout.astro';
+import Lcp from '../../demos/Lcp.astro';
+import Leak from '../../demos/Leak.astro';
+import Luck from '../../demos/Luck.astro';
+import Percentile from '../../demos/Percentile.astro';
+import Triage from '../../demos/Triage.astro';
+import { splitPost } from './split';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+}
+const { post } = Astro.props;
+
+// Importing a demo costs nothing: Astro adds its script only to pages where it is drawn.
+const demos = { lcp: Lcp, bundle: Bundle, percentile: Percentile, fanout: Fanout, aeo: Aeo, leak: Leak, luck: Luck, triage: Triage };
+const parts = splitPost(post.rendered?.html ?? '', post.data.slug, demos);
+---
+
+{
+  parts.map((part) => {
+    if ('html' in part) return <Fragment set:html={part.html} />;
+    const Demo = demos[part.demo];
+    return <Demo />;
+  })
+}

@@ -1,54 +1,21 @@
-# Astro Starter Kit: Basics
+# s-natt.dev
 
-```
-npm create astro@latest -- --template basics
-```
+The source of [s-natt.dev](https://s-natt.dev): a static [Astro](https://astro.build) site with demos in plain TypeScript, three small Netlify functions that count tool runs and load times, and a talk from 2023 that still works at its old address.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
-
-![basics](https://user-images.githubusercontent.com/4677417/186188965-73453154-fdec-4d6b-9c34-cb35c248ae5b.png)
-
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```
-/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm install
+npm run dev      # work on it
+npm run build    # the public site, in dist/
+npm test         # the maths behind the demos, and what the site may say
+npm run check    # types
+npx playwright test                # smoke tests in three browsers, after a build
+node scripts/serve.mjs dist 4321   # serve dist/ with the same headers as the real site
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+`npm run sync`, `npm run review` and `npm run gate` read private notes that aren't in this repo, so they only do something on my computer.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                | Action                                           |
-| :--------------------- | :----------------------------------------------- |
-| `npm install`          | Installs dependencies                            |
-| `npm run dev`          | Starts local dev server at `localhost:3000`      |
-| `npm run build`        | Build your production site to `./dist/`          |
-| `npm run preview`      | Preview your build locally, before deploying     |
-| `npm run astro ...`    | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/demos/` has the interactive parts. The maths is in `src/lib/`, so it can be tested without a browser.
+- `netlify/` counts tool runs and load times, without cookies or anything that identifies a visitor. See [the live page](https://s-natt.dev/live/).
+- `experiments/` has the scripts behind the numbers on the site. Run them and prove me wrong.
+- `public/national-coding-day/` is the talk, kept as it was built in 2023, apart from three small fixes, page titles and link previews. Its source is at commit `88530a0`.
+- Fonts are Bai Jamjuree and Anuphan, both under the SIL Open Font License.

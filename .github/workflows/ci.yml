@@ -1,0 +1,63 @@
+name: CI
+on:
+  push:
+    branches: [master, rebuild]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Types
+        run: npm run check
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Links inside the site
+        run: node scripts/qa/links.mjs dist --no-outside
+      - name: Headers, titles and policies
+        run: node scripts/qa/deploy-check.mjs dist
+      - name: JavaScript per page
+        run: node scripts/qa/size.mjs dist
+
+      # Browsers take a while to download, so they are kept until Playwright's version changes.
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        id: browsers
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Browsers
+        if: steps.browsers.outputs.cache-hit != 'true'
+        run: npx playwright install --with-deps
+      - name: System libraries for the browsers
+        if: steps.browsers.outputs.cache-hit == 'true'
+        run: npx playwright install-deps
+      - name: Smoke tests in three browsers
+        run: npx playwright test
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: smoke-tests
+          path: node_modules/.cache/e2e/
+          include-hidden-files: true
+          retention-days: 7

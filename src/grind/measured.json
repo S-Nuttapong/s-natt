@@ -1,0 +1,30 @@
+{
+  "date": "28 December 2026",
+  "gpu": "Apple M2 Max",
+  "small": {
+    "points": 27,
+    "sets": 3,
+    "right": 18,
+    "quoted": 23,
+    "lineRight": 11,
+    "checked": 24,
+    "caught": 1,
+    "unconfirmed": 0,
+    "met": 23,
+    "metOk": 16,
+    "seconds": 1.6
+  },
+  "large": {
+    "points": 27,
+    "sets": 3,
+    "right": 17,
+    "quoted": 9,
+    "lineRight": 9,
+    "checked": 9,
+    "caught": 0,
+    "unconfirmed": 0,
+    "met": 9,
+    "metOk": 16,
+    "seconds": 2.1
+  }
+}

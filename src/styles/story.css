@@ -1,0 +1,167 @@
+/* The dot story on the home page. Without JavaScript the words still tell it. */
+.story {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.story canvas {
+  display: none;
+}
+.story ol {
+  grid-area: 1/1;
+  position: relative;
+}
+.story li {
+  padding: 34px var(--edge);
+}
+.story li > div {
+  max-width: 720px;
+}
+.story h1 {
+  font-size: clamp(40px, 5.6vw, 80px);
+}
+.story h2 {
+  font-size: clamp(32px, 4.4vw, 60px);
+}
+.story .when {
+  font: 600 18px var(--h);
+  color: var(--hott);
+  margin-bottom: 10px;
+  display: block;
+}
+.story .btn.o {
+  display: inline-flex;
+  align-items: center;
+}
+.story .cap,
+.story .picture {
+  display: none;
+}
+/* The orange band is the target of "Skip the story". It lands right under the header (15px is the
+   page's own scroll padding), and takes focus without a box around it. */
+#results {
+  scroll-margin-top: -19px;
+}
+#results:focus {
+  outline: none;
+}
+
+@media (scripting: enabled) {
+  /* svh, so nothing jumps when a phone hides its address bar. The canvas starts 4px under the
+     header, so a header that rounds to a shorter height never leaves a gap. */
+  .story {
+    --screen: 100vh;
+    --tall: calc(var(--screen) - var(--top));
+    --picture: var(--tall);
+    /* Read by story.ts: 1 means the words sit beside the picture. */
+    --beside: 1;
+  }
+  @supports (height: 100svh) {
+    .story {
+      --screen: 100svh;
+    }
+  }
+  .story canvas {
+    display: block;
+    grid-area: 1/1;
+    position: sticky;
+    top: calc(var(--top) - 4px);
+    width: 100%;
+    height: calc(var(--picture) + 4px);
+    pointer-events: none;
+  }
+  .story li {
+    min-height: var(--tall);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .story li > div {
+    max-width: min(40vw, 560px);
+  }
+  /* Keeps the words 48px clear of the picture, which starts at 47% of the width. */
+  @media (min-width: 1100px) {
+    .story li:not(:first-child) > div {
+      max-width: min(40vw, 560px, 47vw - max(5vw, (100vw - 1240px) / 2) - 48px);
+    }
+  }
+  .story .cap {
+    display: block;
+  }
+  .story .picture {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* A phone on its side. */
+  @media (max-height: 500px) {
+    .story li {
+      padding-block: 18px;
+    }
+    .story h1,
+    .story h2 {
+      font-size: clamp(26px, 4vw, 40px);
+    }
+    .story .lead {
+      font-size: 17px;
+      margin-top: 10px;
+    }
+    .story .when {
+      margin-bottom: 4px;
+    }
+    .story .cap {
+      font-size: 14px;
+      line-height: 1.4;
+      margin-top: 8px;
+    }
+    .story .sp {
+      margin-top: 18px;
+    }
+    .story .btn,
+    .story .btn.o {
+      padding: 8px 9px;
+      font-size: 15px;
+    }
+  }
+
+  /* Upright: the picture stays on top and the words slide away under it, so they never cover it. */
+  @media (max-width: 820px) and (orientation: portrait), (max-width: 560px) {
+    .story {
+      --beside: 0;
+      --picture: calc(var(--tall) * 0.48);
+    }
+    .story canvas {
+      z-index: 1;
+      background: var(--bg);
+    }
+    .story li {
+      justify-content: flex-end;
+      padding-block: calc(var(--picture) + 12px) 34px;
+    }
+    /* Only as tall as the picture and the words, so the next words follow at once. */
+    .story li:not(:first-child) {
+      min-height: 0;
+    }
+    .story li > div {
+      max-width: none;
+    }
+    .story a {
+      scroll-margin-top: calc(var(--picture) - 3px);
+    }
+    /* A small phone needs the room for words. */
+    @media (max-height: 700px) {
+      .story {
+        --picture: calc(var(--tall) * 0.42);
+      }
+      .story .sp {
+        margin-top: 18px;
+      }
+    }
+  }
+}

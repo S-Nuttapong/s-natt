@@ -1,0 +1,25 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { number } from '../lib/dom';
+import { noiseGap, percentText, SIZES } from '../lib/maths/aeo';
+import { aeoAdvice } from './aeo';
+
+const START = 1;
+const n = SIZES[START];
+---
+
+<div class="demo" data-demo="aeo">
+  <Still />
+  <label for="aeo-size">Answers checked before, and again after: <span>{number(n)}</span></label>
+  <input type="range" id="aeo-size" min="0" max={SIZES.length - 1} value={START} aria-valuetext={`${number(n)} answers each time`} autocomplete="off" />
+  <p class="big">{percentText(noiseGap(n, 0.2, 0.05))}</p>
+  <p>chance of a gap of 5 points or more when <b>nothing changed</b> and you’re mentioned 20% of the time</p>
+  <p class="cap hold" style="--n:2;--s:2;--m:3" data-text>{aeoAdvice(n)}</p>
+  <p class="sr" role="status"></p>
+</div>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './aeo';
+  mountAll('aeo', mount);
+</script>

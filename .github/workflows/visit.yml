@@ -1,0 +1,77 @@
+# Opens the live site about once an hour and runs every tool except the AI one. GitHub emails San only when a run fails.
+# GitHub switches this off after 60 days without a commit. Turn it back on under Actions > Test visit.
+name: Test visit
+
+on:
+  schedule:
+    - cron: '37 * * * *' # not on the hour, when GitHub is busiest and drops runs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: visit
+  cancel-in-progress: false
+
+jobs:
+  visit:
+    if: github.repository == 'S-Nuttapong/s-natt'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15 # the visit gives up by itself after 7
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # A note from the first run that saw the rebuilt site. Without it, a site that doesn't answer is
+      # still the 2023 one having a bad moment, and San gets no email about that.
+      - name: Was the rebuilt site ever live?
+        id: launched
+        uses: actions/cache/restore@v6
+        with:
+          path: .visit-launched
+          key: rebuilt-site-was-live
+
+      # While the 2023 site is still up there is nothing to test, so the run ends here, green.
+      - name: Is the rebuilt site live?
+        id: site
+        env:
+          LAUNCHED: ${{ steps.launched.outputs.cache-hit == 'true' }}
+        run: |
+          node scripts/visit/visit.mjs --ready
+          date > .visit-launched
+      - name: Remember that it is
+        if: steps.site.outputs.seen == 'true' && steps.launched.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .visit-launched
+          key: rebuilt-site-was-live
+
+      - name: Install
+        if: steps.site.outputs.ready == 'true'
+        id: install
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          echo "playwright=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+      - name: Keep the browser between runs
+        if: steps.site.outputs.ready == 'true'
+        id: browser
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ steps.install.outputs.playwright }}
+      - name: Download the browser
+        if: steps.site.outputs.ready == 'true' && steps.browser.outputs.cache-hit != 'true'
+        run: npx playwright install --only-shell chromium
+      - name: Install what the browser needs
+        if: steps.site.outputs.ready == 'true'
+        run: npx playwright install-deps chromium
+
+      - name: Visit
+        if: steps.site.outputs.ready == 'true'
+        run: node scripts/visit/visit.mjs

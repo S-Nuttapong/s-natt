@@ -1,0 +1,27 @@
+---
+import Draft from '../Draft.astro';
+import Story from '../Story.astro';
+import { site } from '../../lib/site';
+
+/** The heading promises results only when there's a number to show. */
+const numbers = site.home.some((r) => r.big);
+---
+
+<div class="b hot" id="results" tabindex="-1">
+  <div class="in">
+    <h2>{numbers ? 'What that has led to at work' : 'How that shows up at work'}</h2>
+    {site.employers && <p class="lead">{site.employers}</p>}
+    <div class="g3 sp nums">
+      {
+        site.home.map((r) => (
+          <div>
+            {r.big ? <h3><span class="big" data-count>{r.big}</span> {r.title}</h3> : <h3 class="say">{r.title}</h3>}
+            <p>{r.text}</p>
+            <Draft when={r.draft} />
+            <Story id={r.id} short about={[r.big, r.title].filter(Boolean).join(' ')} more={`/work/#${r.id}`} />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</div>

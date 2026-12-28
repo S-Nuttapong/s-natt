@@ -1,0 +1,32 @@
+---
+import thaiFont from '../assets/fonts/bai-jamjuree-thai-600-normal.woff2?url';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Nothing here" description="This page doesn’t exist." noindex>
+  <meta slot="head" http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'" />
+  <link slot="head" rel="preload" href={thaiFont} as="font" type="font/woff2" crossorigin />
+  <div class="b">
+    <div class="in g2">
+      <div>
+        <h1>There’s nothing at this address</h1>
+        <p class="lead">The page may have moved, or the link has a typo in it. I know a little about <a href="/research/thai-query-correction/">fixing those</a>.</p>
+        <p class="row sp"><a class="btn" href="/">Start from the beginning</a> <a class="btn o" href="/tools/">Free tools</a></p>
+      </div>
+      <figure>
+        <p class="word m" lang="th">สินเชือ</p>
+        <p class="word right" lang="th">สินเชื่อ</p>
+        <figcaption class="cap">One tone mark was missing.</figcaption>
+      </figure>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .word {
+    font: 600 clamp(48px, 8vw, 104px) / 1.5 var(--h);
+  }
+  .right {
+    color: var(--hott);
+  }
+</style>

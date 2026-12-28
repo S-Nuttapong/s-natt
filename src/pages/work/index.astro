@@ -1,0 +1,75 @@
+---
+import { describe, rows, SORTER } from '../../components/pages/cases';
+import DotPicture from '../../components/pages/DotPicture.astro';
+import type { Picture } from '../../components/pages/dots';
+import Draft from '../../components/Draft.astro';
+import Story from '../../components/Story.astro';
+import Layout from '../../layouts/Layout.astro';
+import { site, withNotes } from '../../lib/site';
+
+const cases = rows(site.cases);
+const { intro, description } = describe(cases, site.stories);
+
+/** Carries a title across to the page it opens. */
+const MORPH: Record<string, string> = { [SORTER]: 't-triage', '/work/web-performance/': 't-web-perf' };
+
+/** Rows that open something get a picture from the home page's story. */
+const PICTURES: Record<string, Picture> = { 'web-perf': 'tail', sorter: 'gate', sorting: 'gate', 'unused-code': 'shed' };
+---
+
+<Layout title="Problems I’ve worked on" description={description} og="work">
+  <div class="b">
+    <div class="in">
+      <div class="g2">
+        <h1>Problems I’ve worked on</h1>
+        <div>
+          <p class="lead" style="margin-top:0">Each has a short version. {intro}</p>
+          <p class="sp needs-js"><button type="button" class="o" id="open-all">Open every story</button></p>
+        </div>
+      </div>
+      <div class="sp" id="cases">
+        {
+          cases.map((c) => {
+            const scene = c.href ? PICTURES[c.id] : undefined;
+            return (
+              <section class="case" id={c.id}>
+                <div>
+                  <h2 style={c.href && MORPH[c.href] ? `view-transition-name:${MORPH[c.href]}` : undefined}>{c.href ? <a href={c.href}>{c.title}</a> : c.title}</h2>
+                  {c.where && (
+                    <p class="m" style="margin-top:10px">
+                      {c.where}
+                    </p>
+                  )}
+                  <Draft when={c.draft} />
+                  {scene && <DotPicture scene={scene} />}
+                </div>
+                <div>
+                  <p>{c.what}</p>
+                  <p class="res" set:html={withNotes(c.result)} />
+                  <Story id={c.id} about={c.title} />
+                </div>
+              </section>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  @media (scripting: none) {
+    .needs-js {
+      display: none;
+    }
+  }
+  @media print {
+    .needs-js {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/cases';
+</script>

@@ -1,0 +1,109 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { batch, FIRST_BATCH, RULES } from '../lib/maths/triage';
+import { lanesHtml, opening, PROMPT, reason, summary } from './triage';
+
+const first = batch(FIRST_BATCH);
+const chosen = opening(first, false);
+---
+
+<div class="tri" data-demo="triage">
+  <Still />
+  <div class="row">
+    <button type="button" class="o">New batch</button>
+    <button type="button" class="o" aria-pressed="false">Send everything to the agent</button>
+  </div>
+  <p class="ask" style="margin-top:20px">{PROMPT}</p>
+  <p class="hold why-line" style="--n:2;--s:2;--m:4" data-why>{chosen && reason(chosen, false)}</p>
+  <div class="lane" style="margin-top:14px" set:html={lanesHtml(first, false, chosen)} />
+  <p class="cap" data-sum>{summary(first, false)}</p>
+  <p class="cap">Each task is a made-up package with a security hole. The rules are simplified.</p>
+  <noscript>
+    <p class="cap">The rules, in order:</p>
+    <ol class="cap rules">{RULES.map((r) => <li>{r.why}</li>)}</ol>
+  </noscript>
+  <p class="sr" role="status"></p>
+</div>
+<style is:global>
+  .tri .t {
+    font: 600 22px/1.2 var(--h);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .tri .t + p {
+    margin-top: 8px;
+  }
+  .tri .lane li {
+    padding: 0;
+  }
+  .tri .pick {
+    display: block;
+    width: 100%;
+    min-height: 41px;
+    padding: 8px 10px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .tri .pick:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .tri .pick[aria-pressed='true'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .tri .why-line {
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  /* The board is taller than a phone, so the answer stays under the header while the board is in view. */
+  @media (scripting: enabled) and (max-width: 820px) and (min-height: 500px) {
+    .tri .why-line {
+      position: sticky;
+      top: var(--top);
+      z-index: 1;
+      margin-top: 0;
+      padding-block: 8px;
+      background: var(--bg);
+      margin-inline: -6px;
+      padding-inline: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .post .tri .why-line {
+      background: var(--pale);
+    }
+    /* Tabbing to a package stops below the answer, not behind it. */
+    .tri .pick {
+      scroll-margin-top: 155px;
+    }
+  }
+  .tri .rules {
+    margin-top: 4px;
+    padding-left: 22px;
+    list-style: decimal;
+  }
+  /* In a post it sits in a box, like the other demos there. On its own page it doesn't. */
+  .post .tri {
+    background: var(--pale);
+    padding: 22px clamp(16px, 3vw, 28px);
+  }
+  .post > .tri {
+    margin: 30px 0;
+  }
+  .post .tri .lane li {
+    background: var(--bg);
+  }
+  .post .tri .lane .ai {
+    box-shadow: 0 -1px 0 var(--ink), inset 0 1px 0 var(--ink);
+  }
+</style>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './triage';
+  mountAll('triage', mount);
+</script>

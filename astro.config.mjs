@@ -1,35 +1,32 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+import headers from './src/integrations/headers.mjs';
 
-// https://astro.build/config
-import react from "@astrojs/react";
+// Two builds from one codebase. The public one reads only what is committed here.
+// The review one also reads .private/, runs on San's computer only, and never leaves it.
+const review = process.env.REVIEW === '1';
 
-// https://astro.build/config
-import tailwind from "@astrojs/tailwind";
+// Lets several builds run at once without sharing a cache.
+const scratch = process.env.SCRATCH;
 
-// https://astro.build/config
-import mdx from "@astrojs/mdx";
+const slides = ['', ...Array.from({ length: 25 }, (_, i) => `${i + 1}/`)];
 
-// https://astro.build/config
-import image from "@astrojs/image";
-
-// https://astro.build/config
 export default defineConfig({
-  integrations: [react(), tailwind(), mdx(), image()],
-  vite: {
-    ssr: {
-      /**
-       * @see https://github.com/withastro/astro/issues/3174
-       */
-      noExternal: ['@radix-ui/react-hover-card']
-    }
-  },
-  markdown: {
-    shikiConfig: {
-      // Choose from Shiki's built-in themes (or add your own)
-      // https://github.com/shikijs/shiki/blob/main/docs/themes.md
-      theme: 'one-dark-pro',
-      // Enable word wrap to prevent horizontal scrolling
-      wrap: true,
-    },
-  },
+  site: 'https://s-natt.dev',
+  output: 'static',
+  trailingSlash: 'always',
+  build: { format: 'directory', inlineStylesheets: 'never' },
+  outDir: review ? './.private/review' : './dist',
+  cacheDir: scratch ? `${scratch}/astro` : review ? './.private/.astro-review' : './node_modules/.astro',
+  compressHTML: true,
+  devToolbar: { enabled: false },
+  integrations: [
+    sitemap({
+      filter: (page) => !page.endsWith('/about/thanks/'),
+      customPages: slides.map((s) => `https://s-natt.dev/national-coding-day/${s}`),
+    }),
+    headers(),
+  ],
+  markdown: { syntaxHighlight: false },
+  vite: { build: { assetsInlineLimit: 0 }, ...(scratch && { cacheDir: `${scratch}/vite` }) },
 });

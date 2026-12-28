@@ -1,0 +1,28 @@
+---
+import type { ListItem } from '../lib/lists';
+import Story from './Story.astro';
+
+interface Props {
+  items: ListItem[];
+}
+const { items } = Astro.props;
+---
+
+<ul class="list sp">
+  {
+    items.map((i) => (
+      <li>
+        <span class="m">{i.kind}</span>
+        <div>
+          <h3>
+            <a href={i.href} style={i.morph ? `view-transition-name:t-${i.morph}` : undefined}>{i.title}</a>
+          </h3>
+          <p class="m">{i.text}</p>
+          {i.draft && <p class="draft">Not reviewed yet</p>}
+          {i.story && <Story id={i.story} about={i.title} />}
+        </div>
+        <span class="v">{i.badge}</span>
+      </li>
+    ))
+  }
+</ul>

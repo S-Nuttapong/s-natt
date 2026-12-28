@@ -1,0 +1,23 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { DOT_ORDER, slowPages } from '../lib/maths/fanout';
+
+const CALLS = 20;
+const slow = Math.round(slowPages(CALLS));
+---
+
+<div class="demo" data-demo="fanout">
+  <Still />
+  <label for="fanout-calls">Calls one page makes: <span>{CALLS}</span></label>
+  <input type="range" id="fanout-calls" min="1" max="100" value={CALLS} aria-valuetext={`${CALLS} calls`} autocomplete="off" />
+  <p class="big">{slow}% of page loads</p>
+  <div class="dots" aria-hidden="true">{DOT_ORDER.map((o) => <i class={o < slow ? 'x' : undefined} />)}</div>
+  <p class="cap">100 page loads. Orange ones hit at least one slow call, when 1% of calls are slow.</p>
+  <p class="sr" role="status"></p>
+</div>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './fanout';
+  mountAll('fanout', mount);
+</script>

@@ -1,0 +1,29 @@
+---
+// A small still picture made of the home page's dots. Decoration only, drawn at build time.
+import { picture, type Picture } from './dots';
+
+interface Props {
+  scene: Picture;
+}
+const p = picture(Astro.props.scene);
+---
+
+<svg class="dots-pic" viewBox={`0 0 ${p.width} ${p.height}`} width={p.width} height={p.height} fill="none" stroke-width={p.stroke} stroke-linecap="round" aria-hidden="true" focusable="false" style={`width:${p.width}px`}>
+  <path stroke="currentColor" d={p.ink}></path>
+  <path class="hot-dots" d={p.hot}></path>
+</svg>
+
+<style>
+  .dots-pic {
+    max-width: 100%;
+    margin-top: 20px;
+  }
+  .hot-dots {
+    stroke: var(--hot);
+  }
+  @media (forced-colors: active) {
+    .hot-dots {
+      stroke: Highlight;
+    }
+  }
+</style>

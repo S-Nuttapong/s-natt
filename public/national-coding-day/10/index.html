@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"><title>Fixing 3rd party packages (slide 10 of 25)</title><meta name="description" content="A talk by San Saelek at National Coding Day, Bangkok, February 2023. 25 slides that are also a web app."><link rel="canonical" href="https://s-natt.dev/national-coding-day/10/"><meta property="og:type" content="website"><meta property="og:title" content="Fixing 3rd party packages (slide 10 of 25)"><meta property="og:description" content="A talk by San Saelek at National Coding Day, Bangkok, February 2023. 25 slides that are also a web app."><meta property="og:url" content="https://s-natt.dev/national-coding-day/10/"><meta property="og:image" content="https://s-natt.dev/og/talk.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The title of the talk beside two blocks of dots, one big and one small"><meta name="twitter:card" content="summary_large_image">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="/_astro/index.a64c5d98.css" />
+<link rel="stylesheet" href="/_astro/10.34747f44.css" /></head>
+  <body>
+    <div class="w-screen h-screen bg-black flex flex-col justify-between px-20 py-5 ">
+      <div>
+        <div>
+              <h1 class="text-7xl text-white">Fixing 3rd party packages</h1>
+              <h2 class="w-full text-5xl text-white text-left">Lodash: The Solution</h2>
+            </div>
+      </div>
+
+      
+      
+
+<div class="flex w-full h-full justify-around items-center flex-wrap">
+      <div class="flex flex-col gap-1">
+        <pre is:raw="" class="astro-code" style="background-color: #282c34; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;"><code><span class="line"></span>
+<span class="line"><span style="color: #7F848E">//src/index.js</span></span>
+<span class="line"></span>
+<span class="line"><span style="color: #C678DD">import</span><span style="color: #ABB2BF"> </span><span style="color: #E06C75">pad</span><span style="color: #ABB2BF"> </span><span style="color: #C678DD">from</span><span style="color: #ABB2BF"> </span><span style="color: #98C379">'lodash/pad'</span><span style="color: #ABB2BF">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color: #E5C07B">console</span><span style="color: #ABB2BF">.</span><span style="color: #61AFEF">log</span><span style="color: #ABB2BF">(</span><span style="color: #61AFEF">pad</span><span style="color: #ABB2BF">(</span><span style="color: #98C379">'adc'</span><span style="color: #ABB2BF">, </span><span style="color: #D19A66">8</span><span style="color: #ABB2BF">, </span><span style="color: #98C379">'_'</span><span style="color: #ABB2BF">))</span></span>
+<span class="line"></span></code></pre>
+        <div class="text-white text-xl text-center">Direct import</div>
+      </div>
+      <div class="flex flex-col gap-1">
+        <pre is:raw="" class="astro-code" style="background-color: #282c34; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;"><code><span class="line"></span>
+<span class="line"><span style="color: #7F848E">//src/index.js</span></span>
+<span class="line"></span>
+<span class="line"><span style="color: #C678DD">import</span><span style="color: #ABB2BF"> { </span><span style="color: #E06C75">pad</span><span style="color: #ABB2BF"> } </span><span style="color: #C678DD">from</span><span style="color: #ABB2BF"> </span><span style="color: #98C379">'lodash/es'</span><span style="color: #ABB2BF">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="color: #E5C07B">console</span><span style="color: #ABB2BF">.</span><span style="color: #61AFEF">log</span><span style="color: #ABB2BF">(</span><span style="color: #61AFEF">pad</span><span style="color: #ABB2BF">(</span><span style="color: #98C379">'adc'</span><span style="color: #ABB2BF">, </span><span style="color: #D19A66">8</span><span style="color: #ABB2BF">, </span><span style="color: #98C379">'_'</span><span style="color: #ABB2BF">))</span></span>
+<span class="line"></span></code></pre>
+        <div class="text-white text-xl text-center">Lodash ES module</div>
+      </div>
+    </div>
+      
+      <nav class="flex justify-center mt-4">
+        <div class="flex gap-2">
+          <a href="/national-coding-day/9" class="text-white ">
+            <svg viewBox="0 0 16 16" class="text-gray-500 fill-current w-20 hover:text-gray-50" astro-icon="charm:chevron-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.25 3.75 5.75 8l4.5 4.25"/></svg>
+          </a>
+          <a href="/national-coding-day/11" class="text-white ">
+            <svg viewBox="0 0 16 16" class="text-gray-500 fill-current w-20 hover:text-gray-50" astro-icon="charm:chevron-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5.75 12.25 10.25 8l-4.5-4.25"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </body></html>

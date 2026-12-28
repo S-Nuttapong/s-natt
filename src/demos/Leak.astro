@@ -1,0 +1,29 @@
+---
+import './demos.css';
+import Still from './Still.astro';
+import { gridPath, leakTest, tally } from '../lib/maths/leak';
+import { leakText, SEED, SHARE } from './leak';
+
+const { cells, score } = leakTest(SEED, SHARE);
+const text = leakText(tally(cells));
+---
+
+<div class="demo" data-demo="leak">
+  <Still />
+  <label for="leak-share">Test questions the model has already seen: <span>{SHARE}%</span></label>
+  <input type="range" id="leak-share" min="0" max="100" step="5" value={SHARE} aria-valuetext={`${SHARE}% of the test`} autocomplete="off" />
+  <p class="big">{Math.round(score)}% correct</p>
+  <svg style="margin:14px 0" viewBox="0 0 640 320" role="img" aria-label={`Grid of 200 test questions. ${text}`}>
+    <path d={gridPath(cells, 'leaked')} fill="var(--hot)" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke"></path>
+    <path d={gridPath(cells, 'lucky')} fill="var(--ink)" stroke="var(--ink)" stroke-width="2"></path>
+    <path d={gridPath(cells, 'wrong')} fill="none" stroke="var(--mut)" stroke-width="2"></path>
+  </svg>
+  <button type="button">New random data</button>
+  <p class="cap">200 questions with random answers. The model copies the nearest example it knows. <span data-text>{text}</span></p>
+  <p class="sr" role="status"></p>
+</div>
+<script>
+  import { mountAll } from '../lib/dom';
+  import { mount } from './leak';
+  mountAll('leak', mount);
+</script>

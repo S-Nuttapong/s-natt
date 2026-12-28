@@ -1,0 +1,102 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { person } from '../../lib/person';
+import { site } from '../../lib/site';
+
+const linkedIn = site.links.find((l) => l.name === 'LinkedIn')?.url;
+const data = { '@type': 'ProfilePage', url: 'https://s-natt.dev/about/', name: 'About San Saelek', mainEntity: person };
+---
+
+<Layout title="The longer version" description="Who San Saelek is, where he has worked and studied, and how to write to him." og="about" type="profile" data={data}>
+  <div class="b">
+    <div class="in g2">
+      <h1>The longer version</h1>
+      <div class="p">
+        <p class="lead" style="margin-top:0">I’m Nuttapong Saelek. Most people call me San.</p>
+        <p>I studied electrical engineering, moved into language processing, and stayed for the web. Today I build AI tools and study how things fail.</p>
+        <dl class="time sp">
+          <dt>2023 to 2026</dt>
+          <dd>EarnIn, frontend engineer, then senior software engineer</dd>
+          <dt>2021 to 2023</dt>
+          <dd>Brikl, software engineer</dd>
+          <dt>2020</dt>
+          <dd>Kasikorn Business-Technology Group, NLP intern</dd>
+          <dt>2020</dt>
+          <dd>Khon Kaen University, B.Eng in Electrical Engineering</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+  <div class="b pale">
+    <div class="in g2">
+      <h2>Find me elsewhere</h2>
+      <dl class="time">
+        {
+          site.links.map((l) => (
+            <>
+              <dt>
+                <a href={l.url} rel={l.sameAs ? 'me' : undefined}>
+                  {l.name}
+                </a>
+              </dt>
+              <dd>{l.note.replace(/'/g, '’')}</dd>
+            </>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+  <div class="b hot" id="write">
+    <div class="in g2">
+      <div>
+        <h2>Write to me</h2>
+        <p class="lead">A hard problem, an idea for a tool, or a mistake you found on this site.</p>
+      </div>
+      <form id="contact" name="contact" method="POST" action="/about/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact" />
+        <p hidden>
+          <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+        <label for="cn">Your name</label>
+        <input id="cn" name="name" autocomplete="name" required maxlength="100" />
+        <label for="ce">Your email</label>
+        <input id="ce" name="email" type="email" autocomplete="email" required maxlength="200" />
+        <label for="cm">Message</label>
+        <textarea id="cm" name="message" rows="4" autocomplete="off" required maxlength="5000"></textarea>
+        <p class="cap">I ask for your email so I can write back.</p>
+        <p style="margin-top:16px"><button>Send message</button></p>
+        {
+          linkedIn && (
+            <noscript>
+              <p class="cap">
+                If you land on an error page, your message didn’t reach me. <a href={linkedIn}>LinkedIn</a> works too.
+              </p>
+            </noscript>
+          )
+        }
+        <p id="contact-status" role="status" tabindex="-1" data-linkedin={linkedIn}></p>
+      </form>
+    </div>
+  </div>
+</Layout>
+
+<style>
+  form :is(input, textarea) + label {
+    margin-top: 14px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  #contact-status {
+    scroll-margin-bottom: 16px;
+  }
+  #contact-status:not(:empty) {
+    margin-top: 16px;
+    border-top: 3px solid var(--on);
+    padding-top: 12px;
+  }
+</style>
+
+<script>
+  import '../../scripts/contact';
+</script>

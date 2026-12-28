@@ -1,0 +1,128 @@
+{
+ "date": "28 December 2026",
+ "browser": "Chrome 159.0.8154.113",
+ "gpu": "Apple M2 Max",
+ "model": "Qwen3.5-0.8B-q4f16_1-MLC",
+ "asked": "Our village bread day needs a stall:\n- Sourdough made by hand\n- Set up by 7 in the morning\n- Someone to serve the visitors\n- Iced cakes for the children\n- Pizza from a wood-fired oven\n- Food kept clean and safe\n- A van to carry the tables\n- Music in the afternoon\n- A tent in case it rains\n- Within 5 miles of the village\n- An oven checked in the last two years",
+ "have": "I make sourdough at home and sell ten loaves a week at the church market.\nI get up before dawn every day to let the hens out.\nI poured tea for the guests at the flower show.\nI iced the cupcakes for my sister’s wedding.\nI built a clay oven that burns oak logs, and I cook pizza in it most weekends.\nI have a food hygiene certificate.\nI ride a bicycle everywhere, because I never learned to drive.\nI play the trumpet in the village band.",
+ "loadMs": 1226,
+ "points": [
+  {
+   "point": "Sourdough made by hand",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 1,\n  \"quote\":\"I make sourdough at home and sell ten loaves a week at the church market.\",\n  \"answer\":\"met\"\n}",
+     "answer": "met",
+     "quote": "I make sourdough at home and sell ten loaves a week at the church market.",
+     "check": "found",
+     "ms": 2270
+    }
+   ]
+  },
+  {
+   "point": "Set up by 7 in the morning",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 1,\n  \"quote\":\"I make sourdough at home and sell ten loaves a week at the church market.\",\n  \"answer\":\"met\"\n}",
+     "answer": "met",
+     "quote": "I make sourdough at home and sell ten loaves a week at the church market.",
+     "check": "found",
+     "ms": 1795
+    }
+   ]
+  },
+  {
+   "point": "Someone to serve the visitors",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 3,\n  \"quote\": \"I poured tea for the guests at the flower show.\",\n  \"answer\": \"met\"\n}",
+     "answer": "met",
+     "quote": "I poured tea for the guests at the flower show.",
+     "check": "found",
+     "ms": 1775
+    }
+   ]
+  },
+  {
+   "point": "Iced cakes for the children",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 4,\n  \"quote\":\"I iced the cupcakes for my sister’s wedding.\",\n  \"answer\":\"met\"\n}",
+     "answer": "met",
+     "quote": "I iced the cupcakes for my sister’s wedding.",
+     "check": "found",
+     "ms": 1694
+    }
+   ]
+  },
+  {
+   "point": "Pizza from a wood-fired oven",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 5,\n  \"quote\":\"I built a clay oven that burns oak logs, and I cook pizza in it most weekends.\",\n  \"answer\":\"met\"\n}",
+     "answer": "met",
+     "quote": "I built a clay oven that burns oak logs, and I cook pizza in it most weekends.",
+     "check": "found",
+     "ms": 1889
+    }
+   ]
+  },
+  {
+   "point": "Food kept clean and safe",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 6,\n  \"quote\":\"I have a food hygiene certificate.\",\n  \"answer\":\"met\"\n}",
+     "answer": "met",
+     "quote": "I have a food hygiene certificate.",
+     "check": "found",
+     "ms": 1567
+    }
+   ]
+  },
+  {
+   "point": "A van to carry the tables",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 1,\n  \"quote\":\"I make sourdough at home and sell ten loaves a week at the church market.\",\n  \"answer\":\"met\"\n}",
+     "answer": "met",
+     "quote": "I make sourdough at home and sell ten loaves a week at the church market.",
+     "check": "found",
+     "ms": 1900
+    }
+   ]
+  },
+  {
+   "point": "Music in the afternoon",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 3,\n  \"quote\": \"I poured tea for the guests at the flower show.\",\n  \"answer\": \"met\"\n}",
+     "answer": "met",
+     "quote": "I poured tea for the guests at the flower show.",
+     "check": "found",
+     "ms": 1731
+    }
+   ]
+  },
+  {
+   "point": "A tent in case it rains",
+   "result": "met",
+   "tries": [
+    {
+     "raw": "<think>\n\n</think>\n\n{\n  \"line\": 3,\n  \"quote\": \"I poured tea for the guests at the flower show.\",\n  \"answer\": \"met\"\n}",
+     "answer": "met",
+     "quote": "I poured tea for the guests at the flower show.",
+     "check": "found",
+     "ms": 1749
+    }
+   ]
+  }
+ ]
+}
