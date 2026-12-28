@@ -1,0 +1,171 @@
+[hidden] {
+  display: none !important;
+}
+body:has(#fallback) #own-link {
+  display: none;
+}
+.in:has(> #game[hidden]) {
+  min-height: 65vh;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.steps > li {
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  gap: 10px;
+}
+.steps .r {
+  max-width: 9ch;
+  font-size: clamp(19px, 3vw, 26px);
+}
+.steps details,
+.steps figure,
+.steps .bars,
+.steps progress {
+  grid-column: 1/-1;
+  margin: 0;
+}
+details {
+  font-size: 16px;
+}
+summary {
+  cursor: pointer;
+  color: var(--hott);
+  font-weight: 600;
+  padding: 8px 0;
+}
+progress {
+  width: 100%;
+  accent-color: var(--ink);
+  height: 18px;
+}
+figure svg {
+  display: block;
+  width: 100%;
+  max-height: 155px;
+  fill: var(--ink);
+}
+figure .winner {
+  fill: var(--hott);
+}
+figcaption,
+.scale {
+  font-size: 15px;
+  color: var(--mut);
+}
+.scale,
+.bars {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bars span {
+  flex: 1;
+}
+.bars progress {
+  display: block;
+}
+.bars span:last-child progress {
+  accent-color: var(--hott);
+}
+.dots.twenty {
+  grid-template-columns: repeat(20, 1fr);
+}
+.dots.ten {
+  grid-template-columns: repeat(10, 1fr);
+}
+.dots i {
+  border-color: var(--mut);
+}
+.dots i.l {
+  border: 2px dashed var(--on);
+}
+.verdict p + p {
+  margin-top: 8px;
+}
+.drop {
+  outline-offset: 5px;
+}
+.drop.over {
+  outline: 3px dashed var(--hott);
+}
+input[type="file"] {
+  font-size: 16px;
+  margin: 6px 0 16px;
+}
+input[type="checkbox"] {
+  width: 20px;
+  min-height: auto;
+  height: 20px;
+  vertical-align: middle;
+  accent-color: var(--ink);
+}
+button:hover:not(:disabled) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .steps > li {
+    grid-template-columns: 1fr;
+  }
+  .steps .r {
+    text-align: left;
+    max-width: none;
+  }
+  .steps p {
+    grid-column: 1/-1;
+  }
+  .steps .off .r {
+    display: none;
+  }
+  .dots {
+    gap: 2px;
+  }
+  .big {
+    font-size: 30px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes across {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes scan {
+    from {
+      background: var(--pale);
+      border-color: var(--hot);
+    }
+  }
+  .rebuild i,
+  .inspect i {
+    animation: scan 0.6s ease-out;
+  }
+  .inspect i.l {
+    animation-duration: 1s;
+  }
+  .reveal rect {
+    animation: rise 0.55s ease-out;
+    transform-origin: bottom;
+    transform-box: fill-box;
+  }
+  .reveal progress {
+    animation: across 0.6s ease-out;
+    transform-origin: left;
+  }
+}

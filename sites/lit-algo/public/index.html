@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>lit-algo: Great score. Is it real?</title>
+    <link rel="canonical" href="https://lit-algo.netlify.app/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:title" content="lit-algo: Great score. Is it real?" />
+    <meta property="og:description" content="Try six invented studies and check your own data for leaks." />
+    <meta property="og:url" content="https://lit-algo.netlify.app/" />
+    <meta property="og:image" content="https://lit-algo.netlify.app/share.png" />
+    <meta property="og:image:alt" content="lit-algo checks results for luck and a peek at the answers." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"lit-algo","url":"https://lit-algo.netlify.app/","author":{"@type":"Person","name":"San Saelek","url":"https://s-natt.dev/","sameAs":["https://github.com/S-Nuttapong"]}}</script>
+    <meta
+      name="description"
+      content="Rebuild six invented studies. Check your own rows for leaks and see how often guessing beats your score."
+    />
+    <link
+      rel="preload"
+      href="fonts/anuphan-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/bai-jamjuree-latin-600-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="modulepreload" href="sample.mjs" />
+    <link rel="modulepreload" href="studies.mjs" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="lab.css" />
+    <script type="module" src="lab.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <b>lit-algo</b><a href="#own" id="own-link">Check your own</a
+      ><a href="#shelf">What I found</a
+      ><a href="https://s-natt.dev/tools/">Made by San</a>
+    </header>
+    <main>
+      <div class="b hot">
+        <div class="in">
+          <h1>Great score. Is it real?</h1>
+          <p class="lead">
+            Here are six studies. Every one of them reports a good result, and
+            most of them are wrong. Rebuild one, watch what the checks turn up,
+            and decide when to stop believing it.
+          </p>
+          <p class="cap">
+            The studies are invented. The maths isn’t. Your browser generates
+            examples selected to show six ways a study can turn out.
+          </p>
+        </div>
+      </div>
+      <div class="b">
+        <div class="in">
+          <noscript
+            ><div id="fallback">
+              <h2>Seed colour predicts sprouting</h2>
+              <p class="lead">
+                “Our model knows which seeds will sprout.” Here’s one finished
+                example. Enable JavaScript to try the others.
+              </p>
+              <ol class="steps sp">
+                <li>
+                  <h3>Rebuild it the way they did</h3>
+                  <p>74%. 148 of 200 right. The reported score is real.</p>
+                </li>
+                <li>
+                  <h3>Look for leaks</h3>
+                  <p>
+                    120 test rows were also in the training data. Without them
+                    the score is 35%.
+                  </p>
+                </li>
+                <li>
+                  <h3>Count the tries</h3>
+                  <p>
+                    Under 0.1%. They tried one model. Guessing alone rarely
+                    scores this well.
+                  </p>
+                </li>
+                <li>
+                  <h3>Test it on fresh data</h3>
+                  <p>
+                    48%. 193 of 400 new answers right. A coin usually scores
+                    about 45% to 55% here.
+                  </p>
+                </li>
+              </ol>
+              <p class="verdict dead">
+                Dead. The score was real. The finding wasn’t.
+              </p>
+            </div></noscript
+          >
+          <div id="game" data-demo="leak" hidden>
+            <h2>Pick a study</h2>
+            <div
+              class="pick sp"
+              id="pick"
+              role="group"
+              aria-label="Studies"
+            ></div>
+            <div class="lab sp">
+              <div>
+                <h2 id="title" tabindex="-1"></h2>
+                <p class="lead" id="claim"></p>
+                <div
+                  class="dots"
+                  id="dots"
+                  role="img"
+                  aria-label="Test results"
+                ></div>
+                <p class="cap" id="legend"></p>
+              </div>
+              <div>
+                <h3>Do you believe it?</h3>
+                <div
+                  class="belief"
+                  id="belief"
+                  role="group"
+                  aria-label="Do you believe it?"
+                >
+                  <button>Yes</button><button>Not sure</button
+                  ><button>No</button>
+                </div>
+                <ol class="steps sp" id="steps"></ol>
+                <div class="actions sp">
+                  <button id="next" disabled>Run the first check</button
+                  ><button class="o" id="reset">New data</button
+                  ><a id="share">Link to this study</a>
+                </div>
+                <p id="announcement" role="status" class="sr"></p>
+                <div id="verdict"></div>
+              </div>
+            </div>
+            <p class="big sp" id="score"></p>
+            <p class="cap" id="summary"></p>
+          </div>
+        </div>
+      </div>
+      <div class="b pale" id="own" hidden>
+        <div class="in">
+          <div id="leak-finder" data-demo="leak-finder">
+            <h2 id="leak-title">Now check your own</h2>
+            <p class="lead">
+              Paste the rows your model learned from and the rows you tested it
+              on. No account needed. Your rows stay in this browser.
+            </p>
+            <p class="cap">
+              Paste or drop one CSV per box, up to 5 MB each. A file replaces
+              the paste. I ignore case and surrounding spaces. A near copy
+              differs in one value across at least three columns.
+            </p>
+            <div class="eq sp">
+              <div class="drop">
+                <label for="a">Training rows</label>
+                <textarea id="a" rows="7" spellcheck="false" autocomplete="off">
+bird,beak_mm,wing_mm,weight_g
+A12,39,181,3750
+A13,40,195,3250
+B07,46,217,5200
+B08,50,196,3900
+C21,37,185,3400</textarea>
+                <input
+                  type="file"
+                  accept=".csv,text/csv"
+                  aria-label="Training CSV"
+                />
+              </div>
+              <div class="drop">
+                <label for="z">Test rows</label>
+                <textarea id="z" rows="7" spellcheck="false" autocomplete="off">
+bird,beak_mm,wing_mm,weight_g
+B07,46,217,5200
+C22,48,210,4600
+A13,40,195,3300
+D02,42,190,3950</textarea>
+                <input
+                  type="file"
+                  accept=".csv,text/csv"
+                  aria-label="Test CSV"
+                />
+              </div>
+            </div>
+            <label
+              ><input type="checkbox" id="header" checked /> Both sets start
+              with a header row (suggested from matching first rows when you paste)</label
+            >
+            <button id="go">Look for leaks</button>
+            <div id="output" role="status"></div>
+          </div>
+          <div id="luck-check" data-demo="luck-check" class="sp">
+            <h2 id="luck-title">Luck check</h2>
+            <div class="g3 sp">
+              <div>
+                <label for="models">Models you tried</label
+                ><input
+                  id="models"
+                  type="number"
+                  value="100"
+                  min="1"
+                  required
+                />
+              </div>
+              <div>
+                <label for="questions">Test questions</label
+                ><input
+                  id="questions"
+                  type="number"
+                  value="100"
+                  min="1"
+                  max="5000"
+                  required
+                />
+              </div>
+              <div>
+                <label for="percent">Best score, %</label
+                ><input
+                  id="percent"
+                  type="number"
+                  value="62"
+                  min="0"
+                  max="100"
+                  step="any"
+                  required
+                />
+              </div>
+            </div>
+            <p class="big sp" id="chance" role="status"></p>
+            <p class="cap" id="hint"></p>
+          </div>
+        </div>
+      </div>
+      <div class="b hot" id="shelf">
+        <div class="in">
+          <h2>What I found when I did this for real</h2>
+          <p class="lead">
+            I’ve taken on 16 published studies so far. One looks promising. Ten
+            are parked, mostly because I can’t tell yet. Five are dead.
+          </p>
+          <div
+            class="shelf sp"
+            role="img"
+            aria-label="16 studies: 1 promising, 10 parked, 5 dead"
+          >
+            <i class="p"></i><i class="k"></i><i class="k"></i><i class="k"></i
+            ><i class="k"></i><i class="k"></i><i class="k"></i><i class="k"></i
+            ><i class="k"></i><i class="k"></i><i class="k"></i><i></i><i></i
+            ><i></i><i></i><i></i>
+          </div>
+          <p class="cap">
+            Solid: promising. Striped: parked. Empty: dead. I don’t name them,
+            because a failed rebuild can be my mistake as easily as theirs.
+          </p>
+        </div>
+      </div>
+      <div class="b">
+        <div class="in lab">
+          <h2>What these checks can’t do</h2>
+          <p>
+            They can’t prove a result is true. They only remove some common ways
+            of being wrong. A leak can also hide in time, when the future slips
+            into the past, or in a column that gives the answer away under
+            another name. If a study passes everything here, the next step is
+            still somebody else’s data.
+          </p>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <span>lit-algo</span><a href="https://s-natt.dev/tools/">More tools</a
+      ><a href="https://s-natt.dev/">s-natt.dev</a>
+    </footer>
+  </body>
+</html>

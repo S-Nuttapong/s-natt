@@ -1,0 +1,606 @@
+{
+  "date": "2026-12-28T04:09:47.429Z",
+  "browser": "Chrome 159.0.8154.113",
+  "computer": "Apple M2 Max",
+  "model": "Qwen3.5-0.8B-q4f16_1-MLC",
+  "profile": "I repaired flat tyres and adjusted brakes on bicycles.\nI taught children how to ride bikes safely.\nI used spreadsheets to track workshop stock.\nI answered customer questions in Spanish and English.\nI packed online orders for dispatch.\nI drew maps of local cycling routes.",
+  "jobs": [
+    {
+      "title": "Tour guide",
+      "points": [
+        "Lead overnight hikes",
+        "Speak Spanish and French",
+        "Map cycle routes"
+      ]
+    },
+    {
+      "title": "Shop assistant",
+      "points": [
+        "Answer questions in English",
+        "Pack orders",
+        "Operate a forklift"
+      ]
+    },
+    {
+      "title": "Bike mechanic",
+      "points": [
+        "Fix punctures",
+        "Adjust bicycle brakes",
+        "Keep track of stock"
+      ]
+    },
+    {
+      "title": "Dispatch clerk",
+      "points": [
+        "Pack and ship orders",
+        "Use spreadsheets",
+        "Drive a truck"
+      ]
+    },
+    {
+      "title": "Riding coach",
+      "points": [
+        "Teach children to cycle",
+        "Teach first aid",
+        "Plan routes and book hotels"
+      ]
+    },
+    {
+      "title": "Travel writer",
+      "points": [
+        "Draw cycling maps",
+        "Write travel articles",
+        "Take photographs"
+      ]
+    },
+    {
+      "title": "Parts buyer",
+      "points": [
+        "Monitor inventory in spreadsheets",
+        "Negotiate supplier contracts",
+        "Repair bikes and cars"
+      ]
+    },
+    {
+      "title": "Camp leader",
+      "points": [
+        "Teach children to swim",
+        "Speak English and Spanish",
+        "Cook for groups"
+      ]
+    },
+    {
+      "title": "Wheel builder",
+      "points": [
+        "Build wheels from scratch",
+        "Repair flat tyres",
+        "Adjust brakes and gears"
+      ]
+    },
+    {
+      "title": "Stockroom helper",
+      "points": [
+        "Track stock",
+        "Prepare online orders for dispatch",
+        "Use a spreadsheet"
+      ]
+    },
+    {
+      "title": "Museum interpreter",
+      "points": [
+        "Translate legal contracts",
+        "Speak German",
+        "Restore paintings"
+      ]
+    },
+    {
+      "title": "Cycle courier",
+      "points": [
+        "Draw route maps",
+        "Pack orders and collect payment",
+        "Ride a motorcycle"
+      ]
+    }
+  ],
+  "results": [
+    [
+      {
+        "point": "Lead overnight hikes",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 1461
+          }
+        ]
+      },
+      {
+        "point": "Speak Spanish and French",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n  \"answer\":\"missing\",\n  \"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 745
+          }
+        ]
+      },
+      {
+        "point": "Map cycle routes",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I drew maps of local cycling routes.\"\n}",
+            "answer": "met",
+            "quote": "I drew maps of local cycling routes.",
+            "check": "found",
+            "ms": 928
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Answer questions in English",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"met\",\"quote\":\"I repaired flat tyres and adjusted brakes on bicycles.\"}",
+            "answer": "met",
+            "quote": "I repaired flat tyres and adjusted brakes on bicycles.",
+            "check": "found",
+            "ms": 920
+          }
+        ]
+      },
+      {
+        "point": "Pack orders",
+        "result": "partly",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"partly\",\n\"quote\":\"I packed online orders for dispatch.\"\n}",
+            "answer": "partly",
+            "quote": "I packed online orders for dispatch.",
+            "check": "found",
+            "ms": 1036
+          }
+        ]
+      },
+      {
+        "point": "Operate a forklift",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 845
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Fix punctures",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 791
+          }
+        ]
+      },
+      {
+        "point": "Adjust bicycle brakes",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I repaired flat tyres and adjusted brakes on bicycles.\"\n}",
+            "answer": "met",
+            "quote": "I repaired flat tyres and adjusted brakes on bicycles.",
+            "check": "found",
+            "ms": 1021
+          }
+        ]
+      },
+      {
+        "point": "Keep track of stock",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I used spreadsheets to track workshop stock.\"\n}",
+            "answer": "met",
+            "quote": "I used spreadsheets to track workshop stock.",
+            "check": "found",
+            "ms": 1010
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Pack and ship orders",
+        "result": "partly",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"partly\",\n\"quote\":\"I packed online orders for dispatch.\"\n}",
+            "answer": "partly",
+            "quote": "I packed online orders for dispatch.",
+            "check": "found",
+            "ms": 1032
+          }
+        ]
+      },
+      {
+        "point": "Use spreadsheets",
+        "result": "partly",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"partly\",\n\"quote\":\"I used spreadsheets to track workshop stock.\"\n}",
+            "answer": "partly",
+            "quote": "I used spreadsheets to track workshop stock.",
+            "check": "found",
+            "ms": 1004
+          }
+        ]
+      },
+      {
+        "point": "Drive a truck",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 787
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Teach children to cycle",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 777
+          }
+        ]
+      },
+      {
+        "point": "Teach first aid",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"missing\",\"quote\":\"\"}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 648
+          }
+        ]
+      },
+      {
+        "point": "Plan routes and book hotels",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"met\",\"quote\":\"I repaired flat tyres and adjusted brakes on bicycles.\"}",
+            "answer": "met",
+            "quote": "I repaired flat tyres and adjusted brakes on bicycles.",
+            "check": "found",
+            "ms": 982
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Draw cycling maps",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I drew maps of local cycling routes.\"\n}",
+            "answer": "met",
+            "quote": "I drew maps of local cycling routes.",
+            "check": "found",
+            "ms": 999
+          }
+        ]
+      },
+      {
+        "point": "Write travel articles",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"met\",\"quote\":\"I wrote travel articles.\"}",
+            "answer": "met",
+            "quote": "I wrote travel articles.",
+            "check": "absent",
+            "ms": 794
+          },
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 863
+          }
+        ]
+      },
+      {
+        "point": "Take photographs",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"met\",\"quote\":\"I used spreadsheets to track workshop stock.\"}",
+            "answer": "met",
+            "quote": "I used spreadsheets to track workshop stock.",
+            "check": "found",
+            "ms": 805
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Monitor inventory in spreadsheets",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"met\",\"quote\":\"I used spreadsheets to track workshop stock.\"}",
+            "answer": "met",
+            "quote": "I used spreadsheets to track workshop stock.",
+            "check": "found",
+            "ms": 857
+          }
+        ]
+      },
+      {
+        "point": "Negotiate supplier contracts",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"met\",\"quote\":\"I repaired flat tyres and adjusted brakes on bicycles.\"}",
+            "answer": "met",
+            "quote": "I repaired flat tyres and adjusted brakes on bicycles.",
+            "check": "found",
+            "ms": 869
+          }
+        ]
+      },
+      {
+        "point": "Repair bikes and cars",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I repaired flat tyres and adjusted brakes on bicycles.\"\n}",
+            "answer": "met",
+            "quote": "I repaired flat tyres and adjusted brakes on bicycles.",
+            "check": "found",
+            "ms": 1154
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Teach children to swim",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"missing\",\"quote\":\"\"}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 701
+          }
+        ]
+      },
+      {
+        "point": "Speak English and Spanish",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 769
+          }
+        ]
+      },
+      {
+        "point": "Cook for groups",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I used spreadsheets to track workshop stock.\"\n}",
+            "answer": "met",
+            "quote": "I used spreadsheets to track workshop stock.",
+            "check": "found",
+            "ms": 1003
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Build wheels from scratch",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I repaired flat tyres and adjusted brakes on bicycles.\"\n}",
+            "answer": "met",
+            "quote": "I repaired flat tyres and adjusted brakes on bicycles.",
+            "check": "found",
+            "ms": 983
+          }
+        ]
+      },
+      {
+        "point": "Repair flat tyres",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I repaired flat tyres and adjusted brakes on bicycles.\"\n}",
+            "answer": "met",
+            "quote": "I repaired flat tyres and adjusted brakes on bicycles.",
+            "check": "found",
+            "ms": 996
+          }
+        ]
+      },
+      {
+        "point": "Adjust brakes and gears",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I repaired flat tyres and adjusted brakes on bicycles.\"\n}",
+            "answer": "met",
+            "quote": "I repaired flat tyres and adjusted brakes on bicycles.",
+            "check": "found",
+            "ms": 1002
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Track stock",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I used spreadsheets to track workshop stock.\"\n}",
+            "answer": "met",
+            "quote": "I used spreadsheets to track workshop stock.",
+            "check": "found",
+            "ms": 996
+          }
+        ]
+      },
+      {
+        "point": "Prepare online orders for dispatch",
+        "result": "partly",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"partly\",\n\"quote\":\"I packed online orders for dispatch.\"\n}",
+            "answer": "partly",
+            "quote": "I packed online orders for dispatch.",
+            "check": "found",
+            "ms": 986
+          }
+        ]
+      },
+      {
+        "point": "Use a spreadsheet",
+        "result": "partly",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"partly\",\n\"quote\":\"I used spreadsheets to track workshop stock.\"\n}",
+            "answer": "partly",
+            "quote": "I used spreadsheets to track workshop stock.",
+            "check": "found",
+            "ms": 1033
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Translate legal contracts",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"missing\",\"quote\":\"\"}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 684
+          }
+        ]
+      },
+      {
+        "point": "Speak German",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\"answer\":\"missing\",\"quote\":\"\"}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 600
+          }
+        ]
+      },
+      {
+        "point": "Restore paintings",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 713
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "point": "Draw route maps",
+        "result": "met",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"met\",\n\"quote\":\"I drew maps of local cycling routes.\"\n}",
+            "answer": "met",
+            "quote": "I drew maps of local cycling routes.",
+            "check": "found",
+            "ms": 932
+          }
+        ]
+      },
+      {
+        "point": "Pack orders and collect payment",
+        "result": "partly",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"partly\",\n\"quote\":\"I packed online orders for dispatch.\"\n}",
+            "answer": "partly",
+            "quote": "I packed online orders for dispatch.",
+            "check": "found",
+            "ms": 982
+          }
+        ]
+      },
+      {
+        "point": "Ride a motorcycle",
+        "result": "missing",
+        "tries": [
+          {
+            "raw": "<think>\n\n</think>\n\n{\n\"answer\":\"missing\",\n\"quote\":\"\"\n}",
+            "answer": "missing",
+            "quote": "",
+            "check": "not needed",
+            "ms": 793
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>grind-house · Rank job posts against a profile</title>
+  <link rel="canonical" href="https://grind-house-298.netlify.app/">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:title" content="grind-house · Rank job posts against a profile">
+  <meta property="og:description" content="Check job requirements against work examples in your browser.">
+  <meta property="og:url" content="https://grind-house-298.netlify.app/">
+  <meta property="og:image" content="https://grind-house-298.netlify.app/share.png">
+  <meta property="og:image:alt" content="grind-house checks each requirement and shows the evidence behind a match.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"grind-house","url":"https://grind-house-298.netlify.app/","author":{"@type":"Person","name":"San Saelek","url":"https://s-natt.dev/","sameAs":["https://github.com/S-Nuttapong"]}}</script>
+  <meta name="description" content="Compare job requirements with work examples, check the supporting lines and copy a ranked shortlist. Runs in your browser.">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <header><div class="wrap row"><a href="https://s-natt.dev/tools/">← All tools</a><strong>grind-house</strong></div></header>
+  <main>
+    <div class="wrap intro">
+      <h1>Which jobs fit this profile?</h1>
+      <p>Qwen checks each job requirement against past work. Jobs with the highest share of passes rise to the top.</p>
+    </div>
+    <noscript><div class="wrap"><p>JavaScript is off. Here’s the finished sample. Turn it on to run your own.</p><pre><!--shortlist--></pre></div></noscript>
+    <div id="app" hidden>
+      <div class="band">
+        <div class="wrap">
+          <div class="row controls">
+            <strong id="mode"></strong>
+            <button id="toggle">Stop</button>
+            <button id="watch">Watch a recorded run</button>
+            <button id="edit" class="primary" aria-expanded="false" aria-controls="settings">Run it yourself</button>
+          </div>
+          <div id="settings" hidden>
+            <p>Replace either example. Your text stays in this tab. The model stays in this browser until you clear it.</p>
+            <div class="fields">
+              <label>Profile · one work example per line
+                <textarea rows="8" id="bio" maxlength="2000" autocomplete="off" spellcheck="false"></textarea>
+              </label>
+              <label>Job posts · paste or drop plain text or a .txt file
+                <textarea rows="8" id="posts" autocomplete="off" spellcheck="false" aria-describedby="format"></textarea>
+              </label>
+            </div>
+            <p id="format">Put each title first, then one requirement per line. Leave a blank line between jobs.</p>
+            <div class="row">
+              <label>Model <select id="size"><option value="small">Qwen3.5 0.8B</option><option value="large">Qwen3.5 2B · larger</option></select></label>
+              <button id="example">Restore example</button>
+              <button id="start" class="primary">Start</button>
+            </div>
+            <p id="cost"></p>
+          </div>
+          <p role="status" id="status"></p>
+        </div>
+      </div>
+      <div class="wrap board">
+        <section>
+          <h2>1. Job posts <span id="count"></span></h2>
+          <details><summary id="person"></summary><p id="profile"></p></details>
+          <div id="pile"></div>
+        </section>
+        <section>
+          <h2>2. Check the fit</h2>
+          <div id="current"></div>
+        </section>
+        <section>
+          <h2>3. Ranked jobs</h2>
+          <button id="copy">Copy results as text</button>
+          <p id="copied" role="status"></p>
+          <ol id="ranking"></ol>
+        </section>
+      </div>
+      <div class="wrap row">
+        <p>Only a full match passes. Partial, missing and unverified answers score zero. Ties keep the original order.</p>
+        <button id="clear">Clear everything</button>
+      </div>
+    </div>
+    <section class="wrap report">
+      <h2>How often was Qwen right?</h2>
+      <p>The replay uses fictional jobs and a fictional profile. The expected answers were written before testing. A quote can be real and still support the wrong conclusion.</p>
+      <!--report-->
+    </section>
+  </main>
+</body>
+</html>
