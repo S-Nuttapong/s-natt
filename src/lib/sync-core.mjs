@@ -92,6 +92,7 @@ export function buildSite({ review, facts, stories, full, open }) {
     method: parts('method'),
     research: parts('research'),
     question: parts('question'),
+    opening: Object.values(parts('opening'))[0],
     pages: parts('page'),
     // An uncleared story that no page shows is left out altogether.
     stories: Object.fromEntries(

@@ -1,16 +1,16 @@
 ---
 import Draft from '../Draft.astro';
 import { site, type Method } from '../../lib/site';
-import { fromChart } from '../pages/loads';
 
+const COUNT = ['No', 'One', 'Two', 'Three', 'Four'];
 const STEPS = ['The question', 'My guess', 'The test', 'What I learned'];
 
 const problems: Method[] = [
-  site.method['web-perf'],
+  ...(site.method['web-perf'] ? [site.method['web-perf']] : []),
   {
     name: 'AI answers',
     steps: [
-      'How do you get an AI assistant to recommend you? Nobody agrees.',
+      'Can you make an AI assistant mention a page more often? Nobody agrees.',
       'The popular advice says to add machine-readable labels.',
       'Compare changed pages with untouched ones, over enough answers to rule out luck.',
       'In <a href="https://ahrefs.com/blog/schema-ai-citations/">a large public test by Ahrefs</a>, labels barely moved anything on pages AI already quoted. So I measure before I follow advice.',
@@ -23,7 +23,7 @@ const problems: Method[] = [
       'Does this result hold up?',
       'It should, if the method is all there.',
       'Rebuild it, then ask: did the computer see the answers early, and would luck do as well?',
-      '16 taken on. One still looks promising.',
+      'Of 16 taken on, one still looks promising. Ten are parked and five are dead.',
     ],
   },
 ];
@@ -31,7 +31,7 @@ const problems: Method[] = [
 
 <div class="b">
   <div class="in">
-    <h2>Four questions that needed a test</h2>
+    <h2>{COUNT[problems.length]} questions that needed a test</h2>
     <div class="pick">
       <p class="lead m">Pick one. See the guess, the test and what was left.</p>
       <div class="row sp" id="problems" role="group" aria-label="Questions">
@@ -48,7 +48,7 @@ const problems: Method[] = [
               {p.steps.map((text, k) => (
                 <li>
                   <h3>{STEPS[k]}</h3>
-                  <p set:html={fromChart(text)} />
+                  <p set:html={text} />
                 </li>
               ))}
             </ol>

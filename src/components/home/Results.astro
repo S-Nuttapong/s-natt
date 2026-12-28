@@ -15,7 +15,7 @@ import { site } from '../../lib/site';
             {r.big ? <h3><span class="big" data-count>{r.big}</span> {r.title}</h3> : <h3 class="say">{r.title}</h3>}
             <p>{r.text}</p>
             <Draft when={r.draft} />
-            <Story id={r.id} short about={[r.big, r.title].filter(Boolean).join(' ')} more={`/work/#${r.id}`} />
+            <Story id={r.id} short about={[r.big, r.title].filter(Boolean).join(' ')} {...(site.stories[r.id]?.idea && { more: `/work/#${r.id}` })} />
           </div>
         ))
       }

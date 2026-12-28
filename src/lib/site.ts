@@ -62,8 +62,10 @@ interface Site {
   employers: string;
   cases: Case[];
   scenes: Record<'web-perf' | 'unused-code', Scene>;
-  method: Record<'web-perf' | 'signups', Method>;
-  research: Record<'web-perf', Scene>;
+  method: { 'web-perf'?: Method; signups: Method };
+  research: Record<'web-perf', Scene & { ask: string }>;
+  /** Under the headline: three things the rest of the site shows. */
+  opening: { text: string } & Marked;
   /** The home page's question about averages. */
   question: Record<'web-perf', { text: string; href: string } & Marked>;
   pages: { 'web-perf'?: PerfPage };

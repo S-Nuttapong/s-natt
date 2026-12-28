@@ -174,7 +174,8 @@ export function mount(root: HTMLElement): void {
       draw(rec.asked);
       list.dataset['recorded'] = '';
       setBusy(true, true);
-      cancel.focus({ preventScroll: true });
+      // Someone may already have moved to Skip or 4× while it loaded. Leave them there.
+      if (![faster, skip].includes(document.activeElement as HTMLButtonElement)) cancel.focus({ preventScroll: true });
       note.textContent = `Recorded on ${rec.date} with the ${rec.model.startsWith(MODELS.small.name) ? 'smaller' : 'bigger'} model. Real answers.${asked.value === rec.asked && have.value === rec.have ? '' : ' It uses the example, not your text.'}`;
       const prefix = (): string => (player?.speed === 4 ? 'Recording, at 4× speed. ' : 'Recording, at real speed. ');
       player = replay(rec, { ...view([...list.children] as HTMLElement[], rec.have), say: (t) => say(prefix() + t) }, (whole) => {

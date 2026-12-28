@@ -1,5 +1,6 @@
 ---
 import SlowTail from '../../components/pages/SlowTail.astro';
+import bundle from '../../data/bundle.json';
 import { paper } from '../../components/pages/paper';
 import Draft from '../../components/Draft.astro';
 import Story from '../../components/Story.astro';
@@ -10,6 +11,10 @@ import { site } from '../../lib/site';
 const REPO = 'https://github.com/S-Nuttapong/s-natt';
 const script = (file: string) => `${REPO}/blob/master/experiments/${file}`;
 const slowest = site.research['web-perf'];
+
+// The sizes come from the last run of experiments/bundle-test.mjs.
+const [whole, one] = bundle.groups[0]?.rows.map((r) => r.kb.toFixed(1)) ?? [];
+const fromBundle = (text: string) => text.replace('{whole}', whole ?? '').replace('{one}', one ?? '');
 
 // Each experiment links to its post when this build has one, and to its script when it doesn’t.
 const experiments = await Promise.all(
@@ -37,8 +42,8 @@ const experiments = await Promise.all(
       <h2>What I asked, and what I found</h2>
       <div class="g3 sp">
         <div>
-          <h3>Where does the time go in the slowest runs?</h3>
-          <p>{slowest.text}</p>
+          <h3>{slowest.ask}</h3>
+          <p>{fromBundle(slowest.text)}</p>
           <Draft when={slowest.draft} />
           <p style="margin-top:12px"><a href={slowest.href}>{slowest.link}</a></p>
         </div>

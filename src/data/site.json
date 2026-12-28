@@ -33,7 +33,7 @@
       "text": "When a release check is slow, I find out what everyone is waiting for."
     }
   ],
-  "employers": "From my time at EarnIn.",
+  "employers": "From my time at EarnIn, a US fintech.",
   "cases": [
     {
       "id": "web-perf",
@@ -82,7 +82,7 @@
   ],
   "scenes": {
     "web-perf": {
-      "text": "An average can look fine while one visit in ten crawls. I start with that one.",
+      "text": "An average can look fine while one visit in ten takes far longer. I start with that one.",
       "href": "/research/#percentile",
       "link": "Drag the chart"
     },
@@ -101,22 +101,14 @@
         "Put up a button that leads nowhere, and count who presses it.",
         "What people do tells me more than what they say. So I ask first, then build."
       ]
-    },
-    "web-perf": {
-      "name": "A slow site",
-      "steps": [
-        "Who is waiting, when the average looks fine?",
-        "A few people, for much longer than everyone else.",
-        "Look at the slowest tenth on its own, instead of the average.",
-        "In <a href=\"/research/#percentile\">a simulated chart you can drag</a>, the average is {average} seconds. The slowest tenth take {tail} or longer."
-      ]
     }
   },
   "research": {
     "web-perf": {
-      "text": "Not where the average points. Look at the slowest tenth on its own, because the average alone won’t show you who’s in it.",
-      "href": "#percentile",
-      "link": "Drag the chart"
+      "ask": "How much can one borrowed function add to a page?",
+      "text": "{whole}KB when the whole library comes along, {one}KB when only the function does. I built the smallest file I could, both ways, and measured it.",
+      "href": "https://github.com/S-Nuttapong/s-natt/blob/master/experiments/bundle-test.mjs",
+      "link": "Run the test yourself"
     }
   },
   "question": {
@@ -124,6 +116,9 @@
       "text": "In this simulated chart, the average is {average} seconds. The slowest tenth take {tail} or longer.",
       "href": "/research/#percentile"
     }
+  },
+  "opening": {
+    "text": "An app full of code nobody ran. A result too good to be true. An average that left somebody out."
   },
   "pages": {},
   "stories": {
